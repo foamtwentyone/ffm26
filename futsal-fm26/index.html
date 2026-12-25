@@ -3054,6 +3054,32 @@ html.tch #app { overflow-x:clip; }
 .board .tm {text-shadow:0 1px 5px #01061999}
 .board .tm .scorers {color:#eef2ff}
 
+/* Кубок России · бронзовый матч */
+.cup-third {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
+  margin: 0 0 18px; padding: 15px 18px; border: 1px solid #df995354;
+  border-radius: var(--r); background: linear-gradient(110deg,#bc662322,transparent 76%),var(--panel);
+}
+.cup-third.mine { border-color: #edaf72; }
+.cup-third-title { display: flex; align-items: center; gap: 12px; }
+.cup-third-title .ic { width: 30px; height: 30px; color: #f5b279; }
+.cup-third-title h3 { margin: 0 0 3px; }
+.cup-third-game {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto auto minmax(0,1fr);
+  align-items: center; flex: 1 1 400px; gap: 9px; padding: 6px; min-width: 0;
+  background: transparent; color: inherit; border: 0; border-radius: var(--r-sm);
+  font-weight: 600; font-size: var(--fs-md); text-align: left;
+}
+.cup-third-game:disabled { opacity: 1; cursor: default; }
+.cup-third-game:enabled:hover { background: #ffffff0c; cursor: pointer; }
+.cup-third-game > span:first-child { text-align: right; }
+.cup-third-game > span { overflow-wrap: anywhere; }
+.cup-third-game b { text-align: center; font: 700 var(--fs-xl) var(--f-display); padding: 0 5px; }
+.cup-third-game small { display: block; font: 600 var(--fs-xs) var(--f-body); color: #f5b279; white-space: nowrap; }
+.rv-bronze { color: #f5b279; font-weight: 600; font-size: var(--fs-sm); }
+div.rv-bronze { margin-top: 8px; }
+@media (max-width: 520px) { .cup-third { padding: 12px; } .cup-third-game { gap: 5px; padding: 0; } }
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -8535,6 +8561,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.players = state.players;
       this.teams = state.teams;
       this._tables = {};
+      // У старой карьеры между полуфиналами и финалом уже есть финальная пара.
+      this.scheduleCupThird();
     }
 
     static unpackPlayer(p) {
@@ -8961,7 +8989,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // ================== кубок России ==================
     // 1-й этап: 8 групп по 4 (4 на Западе, 4 на Востоке) — все клубы Высшей лиги, кроме дублей, и сильнейшие клубы
     // Первой лиги; группа играет турниром в один круг, дальше проходит победитель. 2-й этап: две группы по 4
-    // (Запад и Восток), выходят по двое. 3-й этап: эти 4 клуба и все 12 клубов Суперлиги, жеребьёвка — 1/8, 1/4, 1/2, финал.
+    // (Запад и Восток), выходят по двое. 3-й этап: эти 4 клуба и все 12 клубов Суперлиги, 1/8, 1/4, 1/2, матч за 3-е место и финал.
     setupCup() {
       const s = this.s;
       const y = s.season;
@@ -8982,7 +9010,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         g4.forEach((g, gi) => groups.push(this.cupGroup('ABCDEFGH'[si * 4 + gi], g, start, '1-й этап')));
       });
       s.cup = {
-        stage: 1, groups, groups2: [],
+        stage: 1, groups, groups2: [], third: null, bronze: null,
         rounds: CUP_ROUNDS.map((r) => ({ name: r.name, date: FM.nextWeekday(`${y + r.y}-${r.date}`, 2), matches: [] })),
         cur: 0, byes: top, alive: W.concat(E).map((t) => t.id).concat(top), winner: null,
       };
@@ -9022,10 +9050,40 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
     }
 
+    // Отдельный матч за бронзу не входит в массив финала и не определяет обладателя Кубка.
+    scheduleCupThird() {
+      const s = this.s, c = s.cup;
+      if (!c || c.third || c.winner || s.seasonOver || c.cur !== c.rounds.length - 1) return;
+      const final = s.matches[c.rounds[c.cur].matches[0]];
+      const semis = c.rounds[c.cur - 1]?.matches.map(id => s.matches[id]);
+      if (!final || final.played || final.date < s.date || semis?.length !== 2 ||
+          !semis.every(m => m?.played && (m.winner === m.h || m.winner === m.a))) return;
+      const [h, a] = semis.map(m => m.winner === m.h ? m.a : m.h);
+      if (new Set([h, a, final.h, final.a]).size !== 4) return;
+      const busy = new Set(Object.values(s.matches)
+        .filter(m => m.h === h || m.a === h || m.h === a || m.a === a).map(m => m.date));
+      let date = final.date;
+      while (busy.has(date)) date = FM.addDays(date, 1);
+      c.third = this.addMatch({ comp: 'cup', label: 'Матч за 3-е место', date, h, a, ko: true, neutral: true });
+      if (s.user === h || s.user === a) {
+        const opp = this.teams[s.user === h ? a : h];
+        this.msg('Кубок России · Матч за 3-е место', `${FM.fmtDate(date)} сыграем за бронзу с командой «${opp.name}» на нейтральной площадке.`, 'cup');
+      }
+    }
+
     progressCup() {
       const s = this.s;
       const c = s.cup;
-      if (!c || c.winner) return;
+      if (!c) return;
+      const third = s.matches[c.third];
+      if (third?.played && third.winner && !c.bronze) {
+        c.bronze = third.winner;
+        this.news(`«${this.teams[c.bronze].name}» занимает 3-е место в Кубке России.`);
+        if (third.h === s.user || third.a === s.user) {
+          this.msg('Кубок России', c.bronze === s.user ? 'Мы выиграли матч за 3-е место и завоевали бронзу!' : 'Команда заняла 4-е место в Кубке России.', 'cup');
+        }
+      }
+      if (c.winner) return;
       const done = (gs) => gs.every((g) => g.mids.every((id) => s.matches[id].played));
       const table = (g) => this.tableFrom(g.teams, g.mids).map((r) => r.id);
       const outMsg = (gs, n, stage) => {
@@ -9070,12 +9128,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         return;
       }
       const losers = R.matches.map((id) => { const m = s.matches[id]; return m.winner === m.h ? m.a : m.h; });
-      if (losers.includes(s.user)) this.msg('Вылет из Кубка', `Команда выбыла из Кубка России (${R.name}).`, 'cup');
       let next = winners;
       if (c.cur === 0 && !c.stage) next = winners.concat(c.byes); // сохранения со старым форматом Кубка
       c.alive = next;
       c.cur++;
       this.drawCup(next, c.cur);
+      this.scheduleCupThird();
+      if (!c.third && losers.includes(s.user)) this.msg('Вылет из Кубка', `Команда выбыла из Кубка России (${R.name}).`, 'cup');
     }
 
     // ================== национальные кубки иностранных лиг ==================
@@ -9596,6 +9655,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const top = (f) => this.squad(u).map((p) => [p, f(all(p))]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1])[0] || null;
       return {
         year: s.season, leagues, euro, cup: s.cup && s.cup.winner || null, cupFinal, moves,
+        cupBronze: s.cup?.bronze || null, cupThird: s.cup?.bronze ? fin(s.matches[s.cup.third]) : null,
         user: { team: u.id, league: u.league, pos: row.pos, row, expect: s.board.expect, coach: this.coachSeason(),
           scorer: top((x) => x.g), assist: top((x) => x.a), best: top((x) => (x.apps >= 8 ? x.r : 0)) },
       };
@@ -9653,7 +9713,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
     hallSeason() {
       const s=this.s, H=this.hall();
-      const entry={year:s.season, champs:{},scorers:{},cups:{RUS:s.cup?.winner},euro:{}};
+      const entry={year:s.season, champs:{},scorers:{},cups:{RUS:s.cup?.winner},cupBronze:s.cup?.bronze || null,euro:{}};
       for(const lid of s.order) {
         const L=s.leagues[lid];
         const tid=L.tier===1 && L.country==='RUS' ? s.playoff?.sl?.winner : s.lastTables[lid]?.[0];
@@ -9911,6 +9971,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
       const label = m.label || (m.comp === 'cup' && s.cup && s.cup.rounds[m.round - 1] ? s.cup.rounds[m.round - 1].name : '');
       e.comps[m.comp] = { label: label.replace(/, (1-й|ответный) матч$/, ''), md: !!m.md, ko: !!m.winner, won: m.winner === uid, final: /^финал$/i.test(label) };
+      if (m.comp === 'cup' && m.id === s.cup?.third) e.comps.cup.place = m.winner === uid ? 3 : 4;
     }
 
     // ================== рынок тренеров ==================
@@ -11986,7 +12047,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <div class="row" style="margin:14px 0"><h3 class="grow" style="margin:0">Победители</h3><button class="btn sm" id="rv-award">${icon('medal')} Золотой мяч</button></div>
       <div class="rv-grid">
         ${R.euro.map((e) => `<div class="rv-card gold">${badge(T(e.winner), 'lg')}<div><div class="rv-comp">${esc(e.name)}</div><b>${esc(T(e.winner).name)}</b><div class="small muted">${score(e.final)}</div></div></div>`).join('')}
-        ${R.cup ? `<div class="rv-card gold">${badge(T(R.cup), 'lg')}<div><div class="rv-comp">Кубок России</div><b>${esc(T(R.cup).name)}</b><div class="small muted">${score(R.cupFinal)}</div></div></div>` : ''}
+        ${R.cup ? `<div class="rv-card gold">${badge(T(R.cup), 'lg')}<div><div class="rv-comp">Кубок России</div><b>${esc(T(R.cup).name)}</b><div class="small muted">${score(R.cupFinal)}</div>
+          ${R.cupBronze ? `<div class="rv-bronze">3-е место · ${esc(T(R.cupBronze).name)}</div><div class="small muted">${score(R.cupThird)}</div>` : ''}</div></div>` : ''}
         ${R.leagues.map((x) => `<div class="rv-card ${x.top[0].id === U.team ? 'mine' : ''}">${badge(T(x.top[0].id), 'lg')}<div class="grow"><div class="rv-comp">${esc(L[x.lid].name)}</div><b>${esc(T(x.top[0].id).name)}</b> <span class="muted small">${x.top[0].pts} очк.</span>
           <div class="small muted">${x.top.slice(1).map((r, i) => `${medal(i + 1)} ${esc(T(r.id).name)}`).join(' · ')}</div></div></div>`).join('')}
       </div>
@@ -12072,7 +12134,20 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // Кубки показываем, только если клуб в них участвует
     const euroMine = s.euro && FM.EURO.find((E) => s.euro[E.id] && s.euro[E.id].teams.includes(u.id));
     const cupRows = [];
-    if (G.isRussian(u) && c) cupRows.push(`<div class="kvl"><span>Кубок России</span><b>${c.winner ? (c.winner === u.id ? `${icon('trophyF','tro')} победа!` : `победил ${esc(T(c.winner).name)}`) : inCup ? (c.stage === 1 || c.stage === 2 ? (c.byes.includes(u.id) ? 'старт с 1/8 финала' : `${c.stage}-й этап`) : esc(c.rounds[c.cur].name)) : c.stage && !c.byes.includes(u.id) && !c.groups.some((gr) => gr.teams.includes(u.id)) ? 'не участвуем' : 'выбыли'}</b></div>`);
+    if (G.isRussian(u) && c) {
+      const third = s.matches[c.third];
+      let status;
+      if (third && [third.h, third.a].includes(u.id)) {
+        status = !third.played ? 'Матч за 3-е место' : third.winner === u.id ? '3-е место · бронза' : '4-е место';
+      } else if (c.winner) {
+        status = c.winner === u.id ? `${icon('trophyF','tro')} победа!` : `победил ${esc(T(c.winner).name)}`;
+      } else if (inCup) {
+        status = c.stage === 1 || c.stage === 2 ? (c.byes.includes(u.id) ? 'старт с 1/8 финала' : `${c.stage}-й этап`) : esc(c.rounds[c.cur].name);
+      } else {
+        status = c.stage && !c.byes.includes(u.id) && !c.groups.some(gr => gr.teams.includes(u.id)) ? 'не участвуем' : 'выбыли';
+      }
+      cupRows.push(`<div class="kvl"><span>Кубок России</span><b>${status}</b></div>`);
+    }
     const nc = !G.isRussian(u) && s.ncups && s.ncups[G.countryOf(u.league)];
     if (nc) {
       const R = nc.rounds[nc.cur];
@@ -12672,10 +12747,21 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${G.tableFrom(gr.teams, gr.mids).map((r) => `<tr class="${r.id === u.id ? 'me' : ''}"><td class="num"><span class="zone ${r.pos <= adv ? 'up' : ''}"></span>${r.pos}</td><td>${tname(T(r.id))}</td><td class="hide-m small muted">${esc(s.leagues[T(r.id).league].short)}</td><td class="num">${r.p}</td><td class="num">${r.w}</td><td class="num">${r.ow}</td><td class="num">${r.ol}</td><td class="num">${r.l}</td><td class="num">${r.gf}–${r.ga}</td><td class="num"><b>${r.pts}</b></td></tr>`).join('')}</table></div>
       <div style="padding:8px 12px">${gr.mids.map(game).join('')}</div></div>`;
     const stage = (title, note, gs, adv) => (gs && gs.length ? `<h2>${title}</h2><div class="small muted" style="margin:-6px 0 12px">${note}</div><div class="grid" style="margin-bottom:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))">${gs.map((gr) => group(gr, adv)).join('')}</div>` : '');
+    const third = s.matches[c.third];
+    const bronze = third ? `<div class="cup-third ${[third.h, third.a].includes(u.id) ? 'mine' : ''}">
+      <div class="cup-third-title">${icon('medal')}<div><h3>Матч за 3-е место</h3>
+        <div class="small muted">${third.played ? `Бронза · ${esc(T(third.winner).name)}` : `${FM.fmtDate(third.date)} · Нейтральная площадка`}</div></div></div>
+      <button type="button" class="cup-third-game" ${third.played ? `data-match="${third.id}"` : 'disabled'}>
+        <span>${esc(T(third.h).name)}</span>${badge(T(third.h), 'sm')}
+        <b>${third.played ? `${third.hg}:${third.ag}` : '–:–'}${third.pens ? `<small>пен. ${third.pens[0]}:${third.pens[1]}</small>` : ''}</b>
+        ${badge(T(third.a), 'sm')}<span>${esc(T(third.a).name)}</span>
+      </button></div>` : '';
     const ko = cupGrid(c,'cup');
     return stage('1-й этап', 'Клубы Высшей лиги (без дублей) и Первой лиги, по 4 группы на Западе и Востоке. Турнир в один круг, дальше проходит победитель группы.', c.groups, 1)
       + stage('2-й этап', 'Победители групп 1-го этапа: группы «Запад» и «Восток», в 1/8 финала выходят по два клуба.', c.groups2, 2)
-      + (c.stage ? '<h2>Финальный этап</h2>' : '') + ko;
+      + (c.stage ? '<h2>Финальный этап</h2>' : '')
+      + (!third && !c.winner ? '<p class="small muted">Победители полуфиналов сыграют в финале, проигравшие встретятся в матче за 3-е место.</p>' : '')
+      + bronze + ko;
   }
 
   // национальный кубок иностранной лиги: сетка на вылет
@@ -13894,6 +13980,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const c in x.cups) if (x.cups[c] === u.id) tro.cup.push([x.year, FM.NCUPS[c] || 'Кубок России']);
       for (const e in x.euro) if (x.euro[e] === u.id) tro.euro.push([x.year, euroOf(e) ? euroOf(e).name : e]);
     }
+    const bronzeSeasons = (H.seasons || []).filter(x => x.cupBronze === u.id).map(x => `${x.year}/${String(x.year + 1).slice(2)}`);
     const nT = tro.league.length + tro.cup.length + tro.euro.length + tro.sup.length + tro.cwc.length;
     const shelf = [['Чемпионат',tro.league,'league','shield'],['Кубок',tro.cup,'cup','cup'],['Лига чемпионов',tro.euro,'euro','bigcup']];
     // места по сезонам (история тренера в этом клубе)
@@ -13916,7 +14003,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           <div class="small muted">Доверие растёт от побед и выполненной задачи, падает от поражений, вылета из кубков и долгов больше 300 тыс. €. Ниже 8% после 8 туров — увольнение.</div></div>
         ${dressCard(G, u)}
         <div class="card"><h3>Трофеи <span class="muted small">· за карьеру: ${nT}</span></h3>
-          <div class="shelf">${shelf.map(([n, list, cls, e]) => `<div class="sh-col ${list.length ? '' : 'empty'}"><div class="sh-cups">${list.length ? list.map(([y, nm]) => `<span class="sh-cup t-${cls}" title="${esc(nm)} · ${y}/${String(y + 1).slice(2)}">${emb(e)}</span>`).join('') : `<span class="sh-cup none">${emb(e)}</span>`}</div><b>${list.length}</b><span>${n}</span></div>`).join('')}</div></div>
+          <div class="shelf">${shelf.map(([n, list, cls, e]) => `<div class="sh-col ${list.length ? '' : 'empty'}"><div class="sh-cups">${list.length ? list.map(([y, nm]) => `<span class="sh-cup t-${cls}" title="${esc(nm)} · ${y}/${String(y + 1).slice(2)}">${emb(e)}</span>`).join('') : `<span class="sh-cup none">${emb(e)}</span>`}</div><b>${list.length}</b><span>${n}</span></div>`).join('')}</div>
+          ${bronzeSeasons.length ? `<div class="rv-bronze">Кубок России · 3-е место · ${bronzeSeasons.join(', ')}</div>` : ''}</div>
         <div class="card club-chart" style="--chc:${glow(u)}"><h3>Места по сезонам</h3>${lineChart(pts, { id: 'cl', invert: true, min: 1, max: Math.max(...pts.map((p) => p.y), 6), fmt: (v) => `${Math.round(v)}-е`, ticks: [1, Math.round((1 + Math.max(...pts.map((p) => p.y), 6)) / 2), Math.max(...pts.map((p) => p.y), 6)], area: false, title: 'Места по сезонам', empty: 'Здесь появятся места команды по итогам ваших сезонов в клубе.' })}</div>
         <div class="card"><h3>Рекорды клуба при вас</h3>
           <div class="recs">${[['Бомбардиры', 'g', 'гол.'], ['Больше всех матчей', 'a', 'матч.'], ['Ассистенты', 'as', 'пас.']].map(([n, k, u2]) => `<div class="rec"><span class="label">${n}</span>${best(k).map((x, i) => `<div class="rec-r"><i>${i + 1}</i>${flag(x.nat)}<span title="${esc(x.n)}">${esc(x.n.split(' ').slice(-1)[0])}</span><b>${x[k]}</b><em>${u2}</em></div>`).join('') || '<div class="muted small">Пока нет данных</div>'}</div>`).join('')}</div></div>
@@ -14031,6 +14119,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const row = cur && s.euro && s.euro[comp] && G.euroTable(comp).find((r) => r.id === s.user);
         if (row) return `общий этап · ${row.pos}-е место`;
         return cur ? 'общий этап' : `<span class="bad">вылет · общий этап${c.pos ? `, ${c.pos}-е место` : ''}</span>`;
+      }
+      if (comp === 'cup') {
+        if (c.place) return c.place === 3 ? '<span class="rv-bronze">3-е место · бронза</span>' : '4-е место';
+        const third = cur && s.matches[s.cup?.third];
+        if (third && !third.played && [third.h, third.a].includes(s.user)) return 'Матч за 3-е место';
       }
       const base = c.label || 'стыки';
       if (!c.ko) return `${base} · в борьбе`;
