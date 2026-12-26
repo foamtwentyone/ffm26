@@ -3269,6 +3269,71 @@ html.rot .q-left .q-pitch{max-height:368px}
 html.rot .q-right{gap:7px}
 html.rot .q-actions{padding-bottom:10px}
 
+
+
+/* Gameplay 2.0 */
+.gp-profile,.gp-scout,.gp-lab{border:1px solid var(--stroke);border-radius:16px;background:linear-gradient(125deg,#202f59a8,#0c1530a6);margin:12px 0;padding:16px}
+.gp-profile,.gp-scout,.gp-tactic,.gp-lab{font-size:var(--fs-md);line-height:1.42;min-width:0}
+.gp-attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 17px;margin:12px 0}
+.gp-attrs>div{display:grid;align-items:end;grid-template-columns:auto max-content;gap:3px;font-size:var(--fs-sm);color:var(--muted)}
+.gp-attrs b{font:700 var(--fs-lg)/1 var(--f-display);color:var(--text)}
+.gp-attrs i{grid-column:span 2;background:var(--glass3);border-radius:6px;overflow:hidden;height:5px}
+.gp-attrs em{display:block;height:100%;background:#79b8ff;border-radius:6px}
+.gp-attrs .gp-best b{color:var(--good)}
+.gp-attrs .gp-best em{background:var(--good)}
+.gp-scout{padding:10px 15px}
+.gp-scout summary,.gp-head,.gp-scout-row,.gp-key,.gp-scale,.gp-caption{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gp-scout summary{cursor:pointer;list-style:none}
+.gp-scout summary span:not(.badge){margin-left:auto;color:var(--muted)}
+.gp-scout summary:after{content:'＋';color:var(--muted);font-size:16px}
+.gp-scout[open] summary:after{content:'−'}
+.gp-scout-row{margin-top:10px;padding-top:10px;border-top:1px solid var(--stroke);gap:10px 28px}
+.gp-scout p{margin:9px 0 3px;color:#dce7ff}
+.gp-tactic{background:var(--glass);padding:10px;border-radius:12px;margin:10px 0 12px}
+.gp-choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:8px}
+.gp-choose label{color:var(--muted);font-size:var(--fs-sm);min-width:0;display:block}
+.gp-choose select,.gp-head select{width:100%;display:block;min-width:0;max-width:100%;margin-top:3px;padding:7px 8px;color:var(--text);font-size:var(--fs-md);height:36px;border-radius:9px;text-overflow:ellipsis}
+.gp-hint{margin:8px 0 2px;color:#d9e8ff;font-size:var(--fs-sm)}
+.q-right .gp-choose{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q-body:has(.gp-choose) .q-pitch{max-height:430px}
+.gp-lab{background:linear-gradient(145deg,color-mix(in srgb,var(--gp) 10%,#101930),#0b1431 75%);container-type:inline-size}
+.gp-head h3{margin:0}
+.gp-head .btn{display:flex;align-items:center;gap:5px;text-transform:none;font-family:var(--f-head);letter-spacing:0;font-size:var(--fs-sm)}
+.gp-head .btn.on{border-color:var(--gp);background:color-mix(in srgb,var(--gp) 19%,transparent);color:white}
+.gp-head select{width:auto;max-width:min(100%,255px);font-size:var(--fs-sm)}
+.gp-coach{margin:12px 0;background:var(--glass);border-radius:12px;padding:10px 14px;box-shadow:inset 3px 0 0 var(--accent)}
+.gp-coach p,.gp-read,.gp-mistake{font-size:var(--fs-sm);line-height:1.55;color:#cddafa;margin:4px 0 0}
+.gp-mistake{color:#ffd3b4;margin-bottom:8px}
+.gp-kpis{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:6px;margin-bottom:12px}
+.gp-kpis div{display:flex;flex-direction:column;justify-content:space-between;background:#ffffff0b;border-radius:10px;padding:8px 10px;font-size:var(--fs-xs);color:var(--muted)}
+.gp-kpis b{font:600 var(--fs-lg)/1.22 var(--f-display);color:white;margin-top:3px}
+.gp-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gp-caption{justify-content:space-between;color:var(--muted);margin:12px 0 6px;font-size:var(--fs-sm)}
+.gp-caption b{font-size:var(--fs-md);color:var(--text)}
+.gp-pitch{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--stroke)}
+.gp-pitch [data-point]{cursor:pointer;outline:none}
+.gp-pitch [data-point]:hover circle:first-of-type,.gp-pitch [data-point]:focus circle:first-of-type{stroke:white;stroke-width:2px}
+.gp-key,.gp-scale{font-size:var(--fs-xs);color:#c6d3ed;gap:4px 10px;margin-top:7px}
+.gp-key span{display:inline-flex;align-items:center;gap:4px}
+.gp-key i{width:8px;height:8px;display:inline-block;border-radius:100%}
+.gp-scale i{background:linear-gradient(90deg,#388dff,#30d8bd,#ffbf57,#ff785a);height:5px;flex:1;border-radius:4px}
+.gp-chart{background:#060d23a3;padding:10px;border-radius:10px}
+.gp-chart>div{display:flex;gap:4px;text-align:center}
+.gp-chart>div>div{flex:1;position:relative;min-width:0}
+.gp-chart i{display:block;position:absolute;left:8%;width:84%;border-radius:4px;opacity:.76}
+.gp-chart b{position:absolute;left:0;right:0;font-size:11px;color:white;text-shadow:0 1px 3px #000}
+.gp-home,.gp-away{height:56px}
+.gp-home i,.gp-home b{bottom:0}
+.gp-away i,.gp-away b{top:0}
+.gp-intervals{font-size:var(--fs-xs);padding:4px 0;color:var(--muted)}
+#body .gp-lab{padding:0;margin:0;border:none;background:none}
+@container(max-width:540px){.gp-kpis,.gp-maps{grid-template-columns:repeat(2,minmax(0,1fr))}.gp-maps{grid-template-columns:1fr}.gp-intervals{font-size:9px}.gp-chart>div{gap:2px}.gp-chart{padding:6px}}
+@media(max-width:660px){.gp-profile,.gp-lab{padding:11px}.gp-attrs{grid-template-columns:repeat(2,minmax(0,1fr))}.gp-choose select{font-size:12px}}
+
+.gp-walk{display:flex;align-items:center;gap:6px;float:right;margin:4px 0 2px 6px;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;color:var(--muted)}
+.gp-walk button{display:grid;place-items:center;cursor:pointer;width:26px;height:26px;font-size:19px;line-height:1;color:white;background:var(--glass2);border:1px solid var(--stroke);border-radius:8px}
+.gp-walk button:hover,.gp-walk button:focus-visible{border-color:var(--gp);background:var(--glass3)}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -3388,6 +3453,49 @@ FM.FORMATIONS = {
   '2-2': [['GK', 50, 92], ['DF', 70, 70], ['DF', 30, 70], ['FW', 72, 26], ['FW', 28, 26]],
   '4-0': [['GK', 50, 92], ['UN', 86, 42], ['UN', 62, 56], ['UN', 38, 56], ['UN', 14, 42]],
 };
+
+// Gameplay 2.0. Профиль игрока вычисляется из постоянного идентификатора.
+// Повторная загрузка, трансфер или просмотр карточки не меняют генератор матча.
+FM.fields={speed:'Скорость',finish:'Удар',passing:'Пас',dribble:'Дриблинг',defend:'Отбор',stamina:'Выносливость',vision:'Видение площадки',calm:'Хладнокровие',decision:'Принятие решений'};
+FM.drills=p=>p.pos==='GK'?{keeper:'Реакция',passing:'Пас',vision:'Видение площадки',calm:'Хладнокровие',decision:'Принятие решений'}:FM.fields;
+FM.styles=[
+ ['Баланс','Ровный темп без специализации.','Ищи слабую позицию и меняй темп по ходу матча.'],
+ ['Высокий прессинг','Чаще отбираем мяч у чужих ворот. Быстрее устаём, оставляем пространство за спиной.','Выходи из прессинга через короткий пас или быструю контратаку.'],
+ ['Низкий блок','Закрываем центр и вынуждаем бить издали. Уступаем владение, реже атакуем.','Растягивай оборону позиционными атаками и подключай пивота.'],
+ ['Быстрые контратаки','Ускоряемся после отбора. Нужны скорость и точный первый пас. Против низкого блока меньше пространства.','Оставь страховку сзади и избегай лишнего риска при розыгрыше.'],
+ ['Позиционный футзал','Дольше держим мяч и ищем удар вблизи ворот. Медленный розыгрыш уязвим при потере.','Прессингуй слабых распасовщиков, после отбора сразу атакуй.'],
+ ['Через пивота','Ищем нападающего в центре. Опека пивота и игра без столба снижают эффективность.','Возьми под опеку пивота и перекрой центр.']
+];
+FM.risks=['Осторожно','Умеренно','Ва-банк'];
+FM.styleOf=(team,t=team.tactics)=>{
+  if(Number.isInteger(t?.style)&&FM.styles[t.style])return t.style;
+  let n=7;
+  for(const ch of String(team.id))n=(Math.imul(n,31)+ch.charCodeAt(0))>>>0;
+  const styles=team.formation==='4-0'?[4,0,1,3]:team.formation==='3-1'?[5,2,3,0,4,1]:[0,1,2,3,4,5];
+  return styles[((n^(n>>>9))>>>0)%styles.length];
+};
+FM.profile=(()=>{
+  const keys=Object.keys(FM.fields).concat('keeper'),cache=new WeakMap();
+  const bias={DF:[-2,-7,3,-4,9,3,1,0,4,0],FW:[3,9,-2,4,-9,-2,0,4,-1,0],
+    UN:[3,-1,4,5,-2,2,3,-2,1,0],GK:[-8,-21,-4,-14,-8,-4,0,4,3,3]};
+  return p=>{
+    const sk=p.skills,stamp=p.ovr+'|'+p.age+'|'+p.pos+'|'+(sk?keys.map(k=>sk[k]||0).join(','):'');
+    const old=cache.get(p);if(old?.stamp===stamp)return old.value;
+    let seed=(Math.imul(p.id,2654435761)^17923)>>>0;
+    const offsets=keys.map((k,i)=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return ((seed>>>16)%19)-9+(bias[p.pos]||bias.UN)[i];
+    });
+    const center=p.pos==='GK'?0:Math.round(offsets.slice(0,9).reduce((a,b)=>a+b)/9);
+    const age=FM.clamp(p.age-29,0,10),value={};
+    keys.forEach((k,i)=>{
+      const phys=i===0||i===5,exp=i>=6&&i<=8;
+      const adj=phys?-Math.round(age*.8):exp?FM.clamp(Math.floor((p.age-23)/3),-3,3):0;
+      value[k]=FM.clamp(p.ovr+offsets[i]-center+adj+(sk?.[k]||0),1,99);
+    });
+    cache.set(p,{stamp,value});return value;
+  };
+})();
 
 // Порядок звеньев общий для заявки, матча и протокола.
 FM.UNITS=['Первая','Вторая','Третья','Большинство','Меньшинство','Ударная'];
@@ -8216,6 +8324,9 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.sp={...team.sp,cap:game.captainOf(team)};
       this.isHome = isHome;
       this.tactics = Object.assign({ ment: 0, press: 1, tempo: 1 }, team.tactics);
+      this.tactics.style=FM.styleOf(team);
+      this.tactics.risk??=1;
+      this.mark=team.tactics.mark?-1:0;
       this.onPitch = xi.map(({ pid, slot }) => ({ p: game.players[pid], slot }));
       this.bench = bench.map((pid) => game.players[pid]);
       this.used = new Set(xi.map((x) => x.pid));
@@ -8239,7 +8350,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.skills = new Map();
       for(const p of this.onPitch.map(o=>o.p).concat(this.bench)){
         this.fitness[p.id]=this.startFit[p.id]=p.fit;
-        this.skills.set(p,{base:game.rating(p),GK:0,DF:0,UN:0,FW:0});
+        this.skills.set(p,{attr:FM.profile(p),base:game.rating(p),GK:0,DF:0,UN:0,FW:0});
       }
       this.slotMinutes={};
       this.recalc();
@@ -8262,28 +8373,43 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         this.onPitch.reduce((best,o)=>!best||FM.authority(o.p)>FM.authority(best)?o.p:best,null);
     }
 
+    attr(p){return this.skills.get(p).attr;}
+    bias(p,k){return this.attr(p)[k]-p.ovr;}
+    markTarget(mark){
+      if(!mark)return null;
+      if(mark>0)return this.onPitch.some(x=>x.p.id===mark&&x.slot!=='GK')?mark:null;
+      let best=-1,id=null;
+      for(const row of this.onPitch)if(row.slot!=='GK'){
+        const v=this.attr(row.p).finish+(row.slot==='FW'?6:0);
+        if(v>best){best=v;id=row.p.id;}
+      }
+      return id;
+    }
     recalc() {
       let d=0,m=0,a=0, wd=0,wm=0,wa=0;
       let gk = 30, field = 0;
       for (const o of this.onPitch) {
         const line = FM.lineOf(o.slot, this.unitShape||this.team.formation);
-        if (line === 'G') { gk = this.eff(o)+(o.p.skills?.keeper||0); continue; }
+        if (line === 'G') { gk = this.eff(o)+.55*this.bias(o.p,'keeper')+.22*this.bias(o.p,'decision'); continue; }
         field++;
         const e = this.eff(o);
-        const skills=o.p.skills;
+        const p=o.p,v=this.attr(p),base=p.ovr;
         const w=W[line];
-        d+=w[0]*(e+(skills?.defend||0));wd+=w[0];
-        m+=w[1]*(e+(skills?.passing||0));wm+=w[1];
-        a+=w[2]*(e+(skills?.finish||0));wa+=w[2];
+        d+=w[0]*(e+.48*(v.defend-base)+.23*(v.decision-base)+.1*(v.speed-base));wd+=w[0];
+        m+=w[1]*(e+.36*(v.passing-base)+.28*(v.vision-base)+.2*(v.dribble-base));wm+=w[1];
+        a+=w[2]*(e+.31*(v.finish-base)+.21*(v.dribble-base)+.18*(v.speed-base)+.12*(v.decision-base));wa+=w[2];
       }
       const cap=this.captain();
       const leadership=cap?.pers==='leader'?1.02:cap&&cap.morale>=50?1.01:1;
       const lack = leadership*(1+(this.cohesion||0)*.0002)*Math.pow(field / 4, 0.9);
       const t = this.tactics;
       this.gk = gk;
-      this.def = (0.78 * (wd?d/wd:30) + 0.22 * gk) * lack * (1 - 0.04 * t.ment) * (this.pp ? 0.72 : 1);
-      this.mid = (wm?m/wm:30) * lack * (1 + 0.025 * (t.press - 1)) * (this.pp ? 1.12 : 1);
-      this.att = (wa?a/wa:30) * lack * (1 + 0.05 * t.ment) * (this.pp ? 1.3 : 1);
+      this.def = (0.78 * (wd?d/wd:30) + 0.22 * gk) * lack * (1 - 0.04 * t.ment) * (this.pp ? (.84-.12*t.risk) : 1);
+      if(t.style===2)this.def*=1.042;
+      this.mid = (wm?m/wm:30) * lack * (1 + 0.025 * (t.press - 1)) * (this.pp ? (1.07+.05*t.risk) : 1);
+      if(t.style===4)this.mid*=1.052;
+      if(t.style===2||t.style===3)this.mid*=.961;
+      this.att = (wa?a/wa:30) * lack * (1 + 0.05 * t.ment) * (this.pp ? (1.16+.12*t.risk) : 1);
     }
 
     gkPlayer() {
@@ -8309,6 +8435,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.pens = null;
       this.goalsList = [];
       this.userSide = opts.userTeam === home.id ? this.home : opts.userTeam === away.id ? this.away : null;
+      // Только игры тренера сохраняют подробный протокол.
+      if(this.userSide)this.gp={team:this.userSide.team.id,mins:0,shots:[],touch:[{},{}],danger:[[],[]],loss:[0,0],recover:[0,0],styles:[[],[]]};
+      for(const side of [this.home,this.away]){
+        const setup=side.team.tactics;
+        if(side===this.userSide&&setup.markClub===this.other(side).team.id&&setup.markId&&setup.markMatch===opts.matchId)
+          side.mark=setup.markId;
+      }
       const units=this.userSide===this.home?lh.units:this.userSide===this.away?la.units:null;
       if(units){
         const s=this.userSide;
@@ -8370,7 +8503,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       r.key=key;r.elapsed=0;
       if(key<3)r.regular=key;
       s.unitShape=line.shape;
-      s.tactics={ment:line.ment,press:line.press,tempo:line.tempo};
+      s.tactics={style:line.style,risk:line.risk,ment:line.ment,press:line.press,tempo:line.tempo};
       this.refreshCohesion(s);
       s.recalc();
       if(!initial)this.log('sub','«'+s.team.name+'» · '+FM.UNITS[key]+(key<3||key===5?' четвёрка':'')+' · '+group.map(o=>o.p.name.split(' ').pop()).join(', ')+'.',s,{unit:key,rot:quiet});
@@ -8481,6 +8614,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
     simMinute() {
       const H = this.home, A = this.away;
+      if(this.gp){
+        this.gp.mins=this.minute;
+        for(const [side,i] of [[H,0],[A,1]]){
+          const styles=this.gp.styles[i],k=side.tactics.style;
+          styles[k]=(styles[k]||0)+1;
+        }
+      }
       const homeEdge = this.opts.neutral ? 0 : 0.018;
       const possH = .5 + .21 * Math.tanh(3.6 * (H.mid - A.mid) / Math.max(40,H.mid+A.mid)) + homeEdge;
       H.stats.possTicks += possH;
@@ -8494,14 +8634,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const edge = Math.tanh((s.att-o.def)/21);
         const lead = s.goals-o.goals;
         const manage = lead>=3 ? (this.minute>25 ? .79 : .90) : lead>=2 && this.minute>32 ? .89 : 1;
-        const space = .04*o.tactics.ment + (s.pp?.07:0) + (o.short?.08:0);
+        const space = .04*o.tactics.ment + (s.pp?.038+.031*t.risk:0) + (o.short?.08:0);
         const rate = FM.clamp((.446 + .37*(poss-.5) + .108*edge + space + .03*(t.tempo-1) + .018*t.ment) * manage, .19, .76);
-        if (Math.random() < rate) {
-          this.chance(s, o);
-          happened = true;
-        }
+        if(this.possession(s,o,rate))happened=true;
         // атака в пустые ворота, пока соперник играет вратарём-игроком
-        if (o.pp && Math.random() < 0.083) {
+        if (o.pp && Math.random() < (.022+.035*o.tactics.risk)) {
           this.emptyNet(s, o);
           happened = true;
         }
@@ -8522,61 +8659,144 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.aiDecisions();
     }
 
-    pickShooter(s) {
-      return FM.weighted(s.onPitch, (o) => (SHOOT_W[o.slot] ?? 1) * Math.pow(s.skills.get(o.p).base / 60, 3)).p;
+    touch(s,p,x,y){
+      if(!this.gp||!p)return;
+      const side=s===this.home?0:1,all=this.gp.touch[side],cells=all[p.id]||=(new Array(32)).fill(0);
+      cells[FM.clamp(Math.floor(x/5),0,7)*4+FM.clamp(Math.floor(y/5),0,3)]++;
     }
-
-    pickAssist(s, shooter) {
-      const pool = s.onPitch.filter((o) => o.p !== shooter);
-      if (!pool.length || Math.random() < 0.25) return null;
-      return FM.weighted(pool, (o) => (o.p.id===s.sp.pm?2.2:1) * (ASSIST_W[o.slot] || 1) * Math.pow(s.skills.get(o.p).base / 60, 2)).p;
+    danger(s){
+      if(!this.gp)return;
+      const bins=this.gp.danger[s===this.home?0:1],i=Math.floor((Math.max(1,this.minute)-1)/5);
+      bins[i]=(bins[i]||0)+1;
     }
-
-    chance(s, o) {
-      const shooter = this.pickShooter(s);
-      const t = s.tactics;
-      const so = s.onPitch.find((x) => x.p === shooter);
-      const shooterEff = so ? s.eff(so)+(shooter.skills?.finish||0) : shooter.ovr;
-      const breakaway = Math.random() < .19 + .025*o.tactics.ment + (o.short?.1:0);
-      const zone = breakaway ? .17 + .225*Math.random() : .028 + .133*Math.random()**1.45;
-      const xg = zone * (1-.055*(t.tempo-1)) * (1+.16*Math.tanh((shooterEff-o.def)/24));
-      s.stats.shots++;
-      s.stats.xg += xg;
-      const gk = o.gkPlayer();
-      const pGoal = xg * (1+.205*Math.tanh((shooterEff-o.gk)/23));
-      const r = Math.random();
-      const name = shooter.name;
-      if (r < pGoal) {
-        s.stats.sot++;
-        const how = xg > 0.3 ? FM.pick(['в одно касание у дальней штанги', 'после скидки пивота', '']) : FM.pick(['', 'низом в угол', 'с дальней дистанции', 'носком под перекладину']);
-        this.goal(s, shooter, this.pickAssist(s, shooter), xg, how);
-      } else if (r < pGoal + 0.35) {
-        s.stats.sot++;
-        o.rating[gk.id] = (o.rating[gk.id] || 6) + 0.12 + xg * 0.6;
-        s.rating[shooter.id] += 0.04;
-        const big = xg > 0.25;
-        this.log('save', big
-          ? FM.pick([`Какой момент! ${name} бьёт в упор — ${gk.name} выручает в шпагате!`, `${name} выходит один на один, но ${gk.name} закрывает угол!`])
-          : FM.pick([`${name} пробивает носком — ${gk.name} забирает мяч.`, `Удар ${name} в створ, ${gk.name} на месте.`, `${name} бьёт с разворота, ${gk.name} отбивает на угловой.`]), s, { xg });
-        if (Math.random() < 0.35) this.corner(s);
-      } else if (r < pGoal + 0.55) {
-        this.log('miss', FM.pick([`Удар ${name} блокирует защитник, бросившись под мяч.`, `${name} пытается пробить, но мяч попадает в ногу фиксо.`]), s, { xg });
-        if (Math.random() < 0.4) this.corner(s);
-      } else {
-        if (xg > 0.3 && Math.random() < 0.18) this.log('miss', `${name} попадает в штангу! Как близко!`, s, { xg });
-        else this.log('miss', xg > 0.25
-          ? FM.pick([`${name} не попадает в пустые ворота с двух метров!`, `Отличный момент! ${name} бьёт выше ворот.`])
-          : FM.pick([`${name} бьёт мимо ворот.`, `Удар ${name} — выше перекладины.`, `${name} пробивает с острого угла — мимо.`]), s, { xg });
-        s.rating[shooter.id] -= 0.04;
+    // Метрические координаты в направлении атаки. Исходы 0 мимо, 1 блок, 2 сейв, 3 гол.
+    recordShot(s,p,x,y,xg,result,kind,error=null){
+      xg=Math.round(xg*10000)/10000;
+      s.stats.shots++;s.stats.xg+=xg;
+      if(result>=2)s.stats.sot++;
+      if(!this.gp)return;
+      const side=s===this.home?0:1,k=s.rotation?.key??-1;
+      this.touch(s,p,x,y);
+      this.gp.shots.push([this.minute,side,p.id,Math.round(x*10),Math.round(y*10),Math.round(xg*10000),result,kind,error?.id||0,k]);
+      if(s.rotation){
+        const line=s.rotation.stats[k];
+        line.shots=(line.shots||0)+1;
+        line.xg=(line.xg||0)+xg;
+      }
+    }
+    // Одно владение на команду за шаг. Перехват прерывает атаку и иногда даёт ответный удар.
+    possession(s,o,rate){
+      const t=s.tactics,style=t.style,vs=o.tactics.style,side=s===this.home?0:1;
+      const high=vs===1,deep=vs===2,pivot=style===5,quick=style===3,keep=style===4;
+      const marked=s.markTarget(o.mark);
+      const carrier=FM.weighted(s.onPitch,row=>
+        (row.slot==='GK'?(s.pp?2:.18):row.slot==='UN'?2.4:row.slot==='DF'?1.9:1)*
+        (row.p.id===s.sp.pm?1.8:1)*(row.p.id===marked?.58:1));
+      const p=carrier.p,a=s.attr(p);
+      const stopper=FM.weighted(o.onPitch,row=>row.slot==='GK'?0.001:(row.slot==='DF'?1.7:1)*o.attr(row.p).defend);
+      const b=stopper.p,v=o.attr(b);
+      const build=.3*a.passing+.26*a.decision+.25*a.dribble+.19*a.calm;
+      const steal=.56*v.defend+.27*v.speed+.17*v.decision;
+      const fatigue=(o.fitness[b.id]-s.fitness[p.id])/100;
+      const pressure=(high?.062:deep?-.021:0)+.017*(o.tactics.press-1);
+      const lost=FM.clamp(.104+pressure+.065*Math.tanh((steal-build)/17)+fatigue*.05+
+        .016*(t.tempo-1)+(keep?-.021:quick?.013:0)+(s.pp?.023*t.risk:0),.032,.29);
+      const lane=1+Math.random()*18;
+      const from=FM.clamp((carrier.slot==='GK'?(s.pp?22:4):carrier.slot==='FW'?27:carrier.slot==='DF'?13:19)
+        +(Math.random()-.5)*12+(deep?3:high?-3:0),1,34);
+      this.touch(s,p,from,lane);
+      if(Math.random()<lost){
+        this.touch(o,b,40-from,20-lane);
+        if(this.gp){this.gp.loss[side]++;this.gp.recover[1-side]++;}
+        o.rating[b.id]+=.035;s.rating[p.id]-=.025;
+        const immediate=FM.clamp(.14+(from<19?.17:0)+(vs===3?.16:0)+(high?.065:0)+.003*(v.speed-a.speed),.1,.65);
+        if(Math.random()<immediate){
+          this.log('info',b.name+' перехватывает мяч у '+p.name+' и начинает контратаку.',o);
+          if(s.pp&&Math.random()<.22+.16*t.risk)this.emptyNet(o,s,p);
+          else this.chance(o,s,{fast:true,passer:b,error:p});
+          return true;
+        }
+        return false;
+      }
+      const target=pivot&&s.onPitch.some(r=>r.slot==='FW');
+      const read=Math.tanh((.5*a.vision+.3*a.passing+.2*a.decision-o.mid)/20);
+      let prob=rate+.019+(deep?-.008:0)+(style===2?-.038:0)+(quick?(high?.031:deep?-.061:-.018):0)+
+        (keep?(deep?.028:-.012):0)+(pivot?(target?.009:-.043):0)+.029*read;
+      const fast=Math.random()<FM.clamp(.142+.025*o.tactics.ment+(o.short?.1:0)+(high?.077:deep?-.087:0)
+        +(quick?.088:keep?-.06:0)+.003*(a.speed-p.ovr),.035,.52);
+      const inZone=fast||Math.random()<FM.clamp(.18+.05*read+(keep?.095:0)+(target?.014:0)-(deep?.076:0),.05,.48);
+      if(Math.random()<FM.clamp(prob,.12,.82)){
+        this.chance(s,o,{fast,inZone,passer:p,pivot:target});
+        return true;
+      }
+      if(inZone){
+        this.danger(s);
+        this.touch(s,p,30+Math.random()*6,lane);
+        this.touch(o,b,6,20-lane);
+        if(Math.random()<.18)this.log('info',b.name+' читает передачу и срывает выход к воротам.',o);
+      }
+      return false;
+    }
+    pickShooter(s,fast=false) {
+      const marked=s.markTarget(this.other(s).mark),pivot=s.tactics.style===5;
+      return FM.weighted(s.onPitch, row=>{
+        const p=row.p,a=s.attr(p),priority=pivot&&row.slot==='FW'?2.22:1;
+        const ability=.58*a.finish+.26*s.skills.get(p).base+.16*(fast?a.speed:a.dribble);
+        return (SHOOT_W[row.slot]||1)*priority*(p.id===marked?.42:1)*Math.pow(ability/60,2.4);
+      }).p;
+    }
+    pickAssist(s,shooter,passer) {
+      const pool=s.onPitch.filter(o=>o.p!==shooter);
+      if(!pool.length||Math.random()<.25)return null;
+      const marked=s.markTarget(this.other(s).mark);
+      return FM.weighted(pool,({p,slot})=>(p.id===s.sp.pm?2.2:1)*(p===passer?2:1)*(p.id===marked?.55:1)*
+        (ASSIST_W[slot]||1)*Math.pow((s.attr(p).passing+s.attr(p).vision)/120,2)).p;
+    }
+    chance(s,o,seq={}) {
+      const shooter=this.pickShooter(s,seq.fast),so=s.onPitch.find(x=>x.p===shooter),a=s.attr(shooter);
+      const t=s.tactics,marked=s.markTarget(o.mark),pressed=shooter.id===marked;
+      const pivot=seq.pivot&&so.slot==='FW',quick=!!seq.fast;
+      const creator=seq.passer||shooter,c=s.attr(creator);
+      const skill=s.eff(so)+.58*(a.finish-shooter.ovr)+.24*(a.calm-shooter.ovr)+.18*(a.decision-shooter.ovr);
+      const cut=quick||seq.inZone||pivot&&Math.random()<.19;
+      const depth=FM.clamp((quick?2.1+Math.random()*5.4:cut?4.1+Math.random()*6.8:8+Math.random()*9)
+        +(o.tactics.style===2?.8:0)+(pressed?1.3:0)-(pivot?.34:0)
+        -FM.clamp((a.dribble-shooter.ovr)*.048+(quick?(a.speed-shooter.ovr)*.05:0)+(c.vision-creator.ovr)*.045,-1.7,1.7),1.2,21);
+      const off=(Math.random()-.5)*(quick?7:pivot?6:cut?12:17);
+      const quality=FM.clamp(.46*Math.exp(-depth/6.5)/(1+.024*off*off)+.022,.024,.44);
+      const xg=FM.clamp(quality*(1-.047*(t.tempo-1))*(1+.14*Math.tanh((skill-o.def)/24))*
+        (pressed?.82:marked?1.103:1)*(s.pp?1+.045*t.risk:1),.018,.55);
+      const gk=o.gkPlayer(),prob=xg*(1+.245*Math.tanh((skill-o.gk)/21));
+      const r=Math.random(),on=FM.clamp(.35+.003*(a.finish-shooter.ovr),.27,.42);
+      const outcome=r<prob?3:r<prob+on?2:r<prob+on+(o.tactics.style===2?.265:.195)?1:0;
+      if(depth<=10||seq.error)this.danger(s);
+      this.recordShot(s,shooter,40-depth,10+off,xg,outcome,seq.error?1:pivot?2:quick?3:s.pp?4:0,seq.error);
+      const name=shooter.name;
+      if(outcome===3){
+        if(seq.error)o.rating[seq.error.id]-=.46;
+        const how=seq.error?'после перехвата':pivot?'с разворота из центра':quick?'в быстрой атаке':depth>13?'с дальней дистанции':s.pp?'с пятым полевым':'низом в угол';
+        this.goal(s,shooter,this.pickAssist(s,shooter,creator),xg,how);
+      }else if(outcome===2){
+        o.rating[gk.id]=(o.rating[gk.id]||6)+.12+xg*.6;
+        s.rating[shooter.id]+=.04;
+        this.log('save',xg>.25?name+' бьёт в упор, '+gk.name+' выручает!':FM.pick([name+' пробивает носком, '+gk.name+' забирает мяч.',name+' бьёт в створ. '+gk.name+' на месте.']),s,{xg});
+        if(Math.random()<.35)this.corner(s);
+      }else if(outcome===1){
+        this.log('miss',name+' бьёт, защитник блокирует удар.',s,{xg});
+        if(Math.random()<.4)this.corner(s);
+      }else{
+        this.log('miss',xg>.28?name+' упускает отличный момент!':FM.pick([name+' бьёт мимо ворот.',name+' пробивает выше перекладины.',name+' не попадает в дальний угол.']),s,{xg});
+        s.rating[shooter.id]-=.04;
       }
     }
 
-    emptyNet(s, o) {
-      const shooter = this.pickShooter(s);
-      s.stats.shots++;
-      s.stats.xg += 0.45;
-      if (Math.random() < 0.45) {
-        s.stats.sot++;
+    emptyNet(s,o,error=null) {
+      const shooter=this.pickShooter(s);
+      const scored=Math.random()<.45;
+      this.danger(s);
+      this.recordShot(s,shooter,9+Math.random()*12,2+Math.random()*16,.45,scored?3:0,5,error);
+      if(scored){
+        if(error)o.rating[error.id]-=.46;
         this.goal(s, shooter, null, 0.45, 'в пустые ворота через всю площадку');
       } else {
         this.log('miss', `${shooter.name} перехватывает мяч и бьёт в пустые ворота — мимо!`, s, { xg: 0.45 });
@@ -8586,14 +8806,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     corner(s) {
       s.stats.corners++;
       if (Math.random() < .35) {
-        s.stats.shots++;
-        s.stats.xg += .12;
-        if (Math.random() >= .37) return;
-        s.stats.sot++;
-        if (Math.random() >= .12/.37) return;
+        const result=Math.random()<.37?(Math.random()<.12/.37?3:2):0;
         const setPiece=s.assigned('ck');
         const scorer = FM.weighted(s.onPitch.filter(o=>o.p!==setPiece), (o) => (o.slot === 'GK' ? 0 : { FW: 3, DF: 2 }[o.slot] || 1.2)).p;
         const taker = setPiece || FM.weighted(s.onPitch.filter((o) => o.p !== scorer), (o) => (o.slot === 'GK' ? 0 : { UN: 3 }[o.slot] || 1)).p;
+        this.danger(s);
+        this.touch(s,taker,39.8,Math.random()<.5?.2:19.8);
+        this.recordShot(s,scorer,33+Math.random()*4,5+Math.random()*10,.12,result,6);
+        if(result!==3)return;
         this.goal(s, scorer, taker, 0.12, 'после розыгрыша углового');
       }
     }
@@ -8608,14 +8828,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         this.log('pen', `Пенальти! ${fouler.name} фолит в своей штрафной. 6-метровый бьёт ${taker.name}…`, s);
         if (Math.random() < 0.2) this.card(o, fouler, false);
       }
-      s.stats.shots++;
-      s.stats.xg += pr;
       const gk = o.gkPlayer();
-      if (Math.random() < FM.clamp(pr + (this.game.rating(taker) + (taker.skills?.finish||0) - this.game.rating(gk) - (gk.skills?.keeper||0)) / 200, pr - 0.15, pr + 0.13)) {
-        s.stats.sot++;
+      const p=FM.clamp(pr+(this.game.rating(taker)+.43*s.bias(taker,'finish')+.49*s.bias(taker,'calm')-o.gk)/200,pr-.15,pr+.13);
+      const result=Math.random()<p?3:Math.random()<.65?2:0;
+      this.danger(s);
+      this.recordShot(s,taker,ten?30:34,10,pr,result,ten?8:7);
+      if(result===3){
         this.goal(s, taker, null, pr, ten ? 'с 10-метровой отметки' : 'с 6-метровой отметки', true);
-      } else if (Math.random() < 0.65) {
-        s.stats.sot++;
+      } else if (result===2) {
         o.rating[gk.id] += 0.7;
         this.log('save', `${gk.name} отражает ${ten ? '10-метровый' : '6-метровый'}! Герой!`, o);
       } else {
@@ -8642,7 +8862,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       text += assist ? ` после передачи ${assist.name}.` : '.';
       this.log('goal', `${text} ${score}`, s, { scorer: scorer.id, assist: assist ? assist.id : null, xg });
       // команда в меньшинстве после пропущенного мяча восстанавливает состав
-      if (o.short && (!this.userSide?.rotation || s.onPitch.length>o.onPitch.length)) this.restore(o, 'пропущенный мяч');
+      if (o.short && s.onPitch.length>o.onPitch.length) this.restore(o, 'пропущенный мяч');
     }
 
     discipline(s, o) {
@@ -8700,13 +8920,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           this.enter(s, gk);
           this.log('sub', `${gk.name} встаёт в ворота «${s.team.name}», площадку покидает ${out.p.name}.`, s, { inId: gk.id, outId: out.p.id });
         } else if (s.onPitch.length) {
-          if(this.userSide?.rotation)slot=s.onPitch[0].slot;
+          slot=s.onPitch[0].slot;
           s.onPitch[0].slot = 'GK';
         }
       }
       if (s.pp) s.pp = false;
       const penalty={until:this.minute+2,slot};
-      if(s.short&&this.userSide?.rotation)(s.short.queue||=[]).push(penalty);
+      if(s.short)(s.short.queue||=[]).push(penalty);
       else s.short=penalty;
       this.refreshCohesion(s);
       this.syncSpecial();
@@ -8755,13 +8975,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
     tire(s) {
       const tactics=s.rotation?.minuteTactics||s.tactics;
-      const k = 2.1 * (1 + 0.22 * (tactics.press - 1)) * (1 + 0.1 * (tactics.tempo - 1));
+      const k = 2.1 * (tactics.style===1?1.19:tactics.style===2?.94:1) * (1 + 0.22 * (tactics.press - 1)) * (1 + 0.1 * (tactics.tempo - 1));
       // Замены, удаления и травмы поддерживают непересекающиеся составы.
       for (const o of s.rotation?.minutePlayers||s.onPitch) {
 
         const age = o.p.age;
         const a = age > 31 ? 1.2 : age < 21 ? 0.95 : 1;
-        s.fitness[o.p.id] = Math.max(0, s.fitness[o.p.id] - k * a * (o.slot === 'GK' ? 0.12 : 1) * (0.7 + Math.random() * 0.6));
+        s.fitness[o.p.id] = Math.max(0, s.fitness[o.p.id] - k * a * FM.clamp(1-.009*s.bias(o.p,"stamina")-.001*(o.p.ovr-62),.75,1.3) * (o.slot === 'GK' ? 0.12 : 1) * (0.7 + Math.random() * 0.6));
         s.mins[o.p.id] = (s.mins[o.p.id] || 0) + 1;
 
         const bySlot = s.slotMinutes[o.p.id] ||= {};
@@ -8826,12 +9046,15 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     setUserTactics(t) {
       const s = this.userSide;
       if (!s) return;
-      s.manualTactics = true;
+      if('pp' in t)s.forcePP=true;
+      if('mark' in t)s.mark=t.mark;
+      if('ment' in t||'style' in t)s.manualTactics=true;
+
       if ('pp' in t) {
         s.pp = !!t.pp && !s.short;
         this.log('info', s.pp ? `«${s.team.name}» выпускают пятого полевого — игра вратарём-игроком!` : `«${s.team.name}» возвращаются к игре с вратарём.`, s);
         delete t.pp;
-      } else this.log('info', `${s.team.name} меняют установку на игру.`, s);
+      } else this.log('info',s.team.name+('style' in t?' · '+FM.styles[t.style][0]:'mark' in t?' · '+(t.mark>0?'Под опекой '+this.game.players[t.mark]?.name:t.mark?'Опека снайпера':'Без опеки'):'risk' in t?' · Пятый полевой · '+FM.risks[t.risk]:' меняют установку на игру.'),s);
       Object.assign(s.tactics, t);
       s.recalc();
     }
@@ -8852,12 +9075,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             }
           }
         }
-        if (s === this.userSide && s.manualTactics) continue;
+
         const diff = s.goals - this.other(s).goals;
-        if (!s.rotation && this.phase === 'second' && m === 30) {
+        if (!s.rotation && !s.manualTactics && this.phase === 'second' && m === 30) {
           if (diff < 0 && s.tactics.ment < 2) { s.tactics.ment++; s.recalc(); }
           if (diff > 0 && s.tactics.ment > -1) { s.tactics.ment--; s.recalc(); }
         }
+        if(s.forcePP)continue;
         // игра вратарём-игроком в концовке при счёте −1 или −2
         const wantPP = this.phase === 'second' && m >= 2 * HALF - 4 && diff < 0 && diff >= -2 && !s.short;
         if (wantPP !== s.pp) {
@@ -8876,7 +9100,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const kick = (side, shooters, i, opp) => {
         const p = shooters[i % shooters.length];
         const gk = opp.gkPlayer();
-        const ok = Math.random() < FM.clamp(0.72 + (this.game.rating(p) + (p.skills?.finish||0) - this.game.rating(gk) - (gk.skills?.keeper||0)) / 250, 0.58, 0.86);
+        const ok = Math.random() < FM.clamp(0.72 + (this.game.rating(p) + .46*this.other(opp).bias(p,'finish')+.49*this.other(opp).bias(p,'calm') - opp.gk) / 250, 0.58, 0.86);
         if (ok) res[side]++;
         res.kicks.push({ side, pid: p.id, ok });
         const how = ok ? 'гол' : Math.random() < 0.6 ? `${gk.name} отбивает` : 'мимо';
@@ -9466,6 +9690,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const x=src?.lines?.[i]||{};
         const ids=Array.from({length:i===4?3:4},(_,j)=>member(x.ids?.[j]));
         return {shape:Object.hasOwn(FM.FORMATIONS,x.shape)?x.shape:f,ids,
+          style:keep(x.style,0,5,i<3?FM.styleOf(t):[4,2,1][i-3]),
+          risk:keep(x.risk,0,2,base.risk??1),
           ment:keep(x.ment,-2,2,m),press:keep(x.press,0,2,p),tempo:keep(x.tempo,0,2,v),span:keep(x.span,1,5,n)};
       });
       const plan={enabled:true,auto:src?.auto!==false,finish:src?.finish!==false,count:src?.count===2?2:3,
@@ -10879,7 +11105,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     createMatch(m, live) {
-      const opts = { neutral:!!m.neutral, comp: m.comp, knockout: !!m.ko, shootout: !m.ko && (!!this.s.leagues[m.comp] || !!m.shootout), userTeam: this.s.user, live:!!live, autoSubsUser: !live || this.s.settings.autoSubs };
+      const opts = { matchId:m.id, neutral:!!m.neutral, comp: m.comp, knockout: !!m.ko, shootout: !m.ko && (!!this.s.leagues[m.comp] || !!m.shootout), userTeam: this.s.user, live:!!live, autoSubsUser: !live || this.s.settings.autoSubs };
       if (m.firstLeg) {
         const f = this.s.matches[m.firstLeg];
         // счёт первого матча с точки зрения нынешних хозяев (в первом они были гостями)
@@ -10934,6 +11160,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       m.reds = sim.events.filter((e) => e.type === 'red').map((e) => ({ pid: e.pid, side: e.side, min: e.min }));
       m.stats = ['shots', 'sot', 'corners', 'fouls', 'yc', 'rc', 'poss'].reduce((o, k) => { o[k] = [sim.home.stats[k], sim.away.stats[k]]; return o; }, {});
       m.stats.xg = [Math.round(sim.home.stats.xg * 100) / 100, Math.round(sim.away.stats.xg * 100) / 100];
+      if(sim.gp)m.gp=sim.gp;
       const isLeague = !!s.leagues[m.comp] || m.comp === 'po';
       const euro = FM.EURO.find((E) => E.id === m.comp);
       if (m.ko || m.comp === 'cup') m.winner = sim.winner();
@@ -11431,7 +11658,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const playing = p.lastPlayed>=recentFrom;
         const base = p.age<=20?11:p.age<=23?8:p.age<=26?5:3;
         const active=!p.inj&&!this.onStrike(p);
-        const focused=['finish','defend','passing','keeper'].includes(p.plan);
+        const focused=!!p.plan&&Object.hasOwn(FM.drills(p),p.plan);
         if(focused && active && (p.skills?.[p.plan]||0)<3){
           const drills=p.drills||={};
           drills[p.plan]=(drills[p.plan]||0)+(p.train?5:playing?11:8);
@@ -13381,16 +13608,66 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     el.querySelector('#rm-card').onclick=()=>playerModal(p.id);
     el.querySelectorAll('[data-talk]').forEach(x=>x.onclick=()=>{if(G.talk(p,x.dataset.talk)){save();render();playerChat(p);}});
   }
+  function gpProfile(p){
+    const attrs=FM.profile(p),keys=p.pos==='GK'?{keeper:'Реакция',...FM.fields}:FM.fields;
+    const high=Object.keys(keys).sort((a,b)=>attrs[b]-attrs[a]).slice(0,2);
+    return `<section class="gp-profile"><div class="row"><b>Игровые характеристики</b><span class="grow"></span><span class="small muted">Сильные стороны · ${high.map(k=>keys[k]).join(' и ').toLowerCase()}</span></div>
+      <div class="gp-attrs">${Object.entries(keys).map(([k,label])=>`<div class="${high.includes(k)?'gp-best':''}"><span>${label}</span><b>${attrs[k]}</b><i><em style="width:${attrs[k]}%"></em></i></div>`).join('')}</div>
+      <small class="muted">Указаны значения с учётом тренировок. Форма и усталость влияют на игру в матче.</small></section>`;
+  }
+  function gpSelect(key,title,items,chosen){
+    return `<label>${title}<select data-gp="${key}">${items.map(([v,n])=>`<option value="${v}" ${chosen===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+  }
+  function gpTactics(t,team,mark,players=[]){
+    const style=FM.styleOf(team,t),risk=t.risk??1;
+    return `<section class="gp-tactic">
+      <div class="gp-choose">${gpSelect('style','Стиль игры',FM.styles.map(([n],i)=>[i,n]),style)}
+        ${gpSelect('risk','Риск пятого полевого',FM.risks.map((n,i)=>[i,n]),risk)}
+        ${gpSelect('mark','Персональная опека',[[0,'Без опеки'],[-1,'Главный снайпер на поле'],...players.map(p=>[p.id,p.name])],mark)}</div>
+      <div class="gp-hint">${FM.styles[style][1]} ${mark?'При опеке у остальных соперников больше свободы.':''}</div>
+      <small class="muted">${['Меньше подключений и потерь при игре без вратаря.','Пятый полевой поддерживает розыгрыш.','Больше ударов и выше риск пропустить в пустые ворота.'][risk]}</small></section>`;
+  }
+  function gpOpp(m){
+    return T(m.h===g().s.user?m.a:m.h);
+  }
+  function gpScout(m,pre=false){
+    if(!m)return '';
+    const G=g(),u=G.userTeam(),opp=gpOpp(m);
+    if(!opp||opp.id===u.id)return '';
+    const st=FM.styleOf(opp),last=G.matchesFor(opp.id).filter(x=>x.played&&x.date<=G.s.date&&x.id!==m.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+    let gf=0,ga=0,w=0;
+    for(const x of last){const h=x.h===opp.id,a=h?x.hg:x.ag,b=h?x.ag:x.hg;gf+=a;ga+=b;if(a>b)w++;}
+    const field=G.squad(opp).filter(p=>p.pos!=='GK'&&G.isAvailable(p));
+    const threat=p=>.5*FM.profile(p).finish+.3*G.rating(p)+.2*FM.profile(p).speed+(p.pos==='FW'?4:0);
+    const top=field.sort((a,b)=>threat(b)-threat(a))[0];
+    const scheme=G.unitSheet(u)?.units.lines[0]||u.tactics;
+    const chosen=u.tactics.markMatch===m.id&&u.tactics.markClub===opp.id&&field.some(p=>p.id===u.tactics.markId)?u.tactics.markId:u.tactics.mark?-1:0;
+    return `<details class="gp-scout" ${pre?'open':''}><summary>${badge(opp,'sm')}<b>Разбор соперника · ${esc(opp.name)}</b><span>${opp.formation} · ${FM.styles[st][0]}</span></summary>
+      <div class="gp-scout-row"><div><div class="label">${last.length?'Последние матчи · '+last.length:'Старт сезона'}</div><b>${last.length?'Побед '+w+' · Мячи '+gf+':'+ga:'Пока нет результатов'}</b></div>
+      ${top?`<div><div class="label">Главная угроза</div><b>${esc(top.name)}</b> · Удар ${FM.profile(top).finish} · Скорость ${FM.profile(top).speed}</div>`:''}</div>
+      <p><b>Совет ассистента</b> · ${FM.styles[st][2]}</p>
+      ${pre?gpTactics(scheme,u,chosen,field):''}
+      ${pre?`<small class="muted">${G.unitSheet(u)?'Стиль и риск сохраняются для первой четвёрки.':'Стиль и риск сохраняются для команды.'} Именная опека действует только на этот матч.</small>`:''}</details>`;
+  }
+  function gpChange(team,sheet,key,v,m=null){
+    const t=team.tactics;
+    if(key==='mark'){
+      if(v>0&&m){t.markId=v;t.markClub=gpOpp(m).id;t.markMatch=m.id;}
+      else {t.mark=v===-1;delete t.markId;delete t.markClub;delete t.markMatch;}
+    }else (sheet?team.units.lines[0]:t)[key]=v;
+    save();
+  }
+
   function playerPlan(p,mine){
     const G=g(),r=G.ratingParts(p);
-    const skills=p.pos==='GK'?[['keeper','Реакция']]:[['finish','Завершение'],['defend','Отбор'],['passing','Пас']];
+    const skills=Object.entries(FM.drills(p));
     const drill=skills.find(([k])=>p.plan===k);
     const details=drill?'За занятиями закреплён навык «'+drill[1]+'». Рост базы −30%. Опыт навыка '+((p.skills?.[p.plan]||0)>=3?'максимальный':(p.drills?.[p.plan]||0)+'%')+'.':'';
     return `<div class="rm-plan"><div class="row"><b>На матч ${ovrCell(p)}</b><span class="small muted">База ${p.ovr} · форма ${delta(r.form)} · мораль ${delta(r.mood)} · трибуны ${delta(r.fans)}</span>${mine?'<button class="btn sm" id="rm-chat">Чат</button>':''}</div>
       ${mine?`<div class="row"><label>План развития <select id="rm-plan">${[['balanced','Баланс'],['growth','Усиленный'],['rest','Восстановление'],...skills].map(([k,v])=>`<option value="${k}" ${p.plan===k?'selected':''}>${v}</option>`).join('')}</select></label>
       <span class="grow">${p.pot>p.ovr&&p.age<=30?`До +1 к базе · ${p.progress||0}%<div class="bar"><i style="width:${p.progress||0}%;background:var(--good)"></i></div>`:'Потенциал достигнут'}</span></div>
       <small class="muted">${p.inj||G.onStrike(p)?'Тренировки приостановлены.':drill?details:p.plan==='growth'?'Рост быстрее на 55%. Готовность −5 за неделю при развитии.':p.plan==='rest'?'Восстановление +17 в день. Рост вдвое медленнее.':'Практика за последние две недели ускоряет рост. Переучивание замедляет его.'}</small>
-      <div class="small">${skills.map(([k,label])=>label+' +'+(p.skills?.[k]||0)+'/3').join(' · ')} · бонусы на площадке</div>
+      <div class="small">${skills.filter(([k])=>p.skills?.[k]).map(([k,label])=>label+' +'+p.skills[k]+'/3').join(' · ')||'Можно прибавить до 3 пунктов к каждому навыку.'}</div>
       ${p.inj?`<div class="row">${esc(p.diagnosis||'Травма')} · до ${FM.fmtDate(FM.addDays(G.s.date,p.inj))} ${p.rehab?' • курс начат':`<button id="rm-rehab" class="btn sm">Реабилитация −20% срока · ${FM.money(G.rehabCost(p))}</button>`}</div>`:''}
       ${G.onStrike(p)?`<p class="bad">Забастовка до ${FM.fmtDate(p.strikeUntil)}. Обсудите игровое время в чате.</p>`:''}`:''}</div>`;
   }
@@ -13485,7 +13762,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ['club', 'shield', 'Клуб', `доверие ${conf}%`, 'c6'],
     ];
     const hubHtml = `<div class="hub">${hub.map(([tab, ic, nm, sub, cls]) => `<button class="hub-t ${cls}" data-go="${tab}"><span class="hub-ic">${icon(ic)}</span><b>${nm}</b><span class="hub-sub">${sub}</span><span class="hub-arrow">›</span></button>`).join('')}</div>`;
-    main.innerHTML = `${s.seasonOver ? '' : hero}${roomBar()}${hubHtml}<div class="dash dash-a">
+    main.innerHTML = `${s.seasonOver ? '' : hero}${s.seasonOver?'':gpScout(nm)}${roomBar()}${hubHtml}<div class="dash dash-a">
       ${s.seasonOver ? `<section class="tile w2 season-over" data-go="review"><header><span class="hic">${icon('trophy')}</span><span class="tt">Сезон ${seasonLabel(s)} завершён</span><span class="chev">›</span></header>
         <div class="tb"><div>Посмотрите итоги: чемпионы, кубки, лучшие игроки. Таблицы и статистика сезона ещё доступны.</div>
         <div class="row" style="margin-top:10px"><button class="btn primary" id="rv-open">Итоги сезона</button><span class="small muted">Новый сезон — кнопкой «Новый сезон» вверху</span></div></div></section>` : ''}
@@ -13798,9 +14075,112 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
 
 
+  const gpTypes=['С игры','После перехвата','Пивот','Быстрая атака','Пятый полевой','Пустые ворота','Угловой','6 метров','10 метров'];
+  const gpOutcome=['Мимо','Блок','В створ','Гол'];
+  const gpColors=['#abc1e8','#f4bd62','#64ceff','#4af6a7'];
+  const gpName=id=>esc(P(id)?.name||'Игрок №'+id);
+  function gpPitch(inside){
+    return `<svg class="gp-pitch" viewBox="-7 -7 414 214" aria-label="Площадка, направление атаки слева направо">
+      <rect x="-7" y="-7" width="414" height="214" rx="14" fill="#081630"/>
+      ${[0,100,200,300].map(x=>`<rect x="${x}" y="0" width="50" height="200" fill="#ffffff06"/>`).join('')}
+      <g fill="none" stroke="#bddbff66" stroke-width="1.3"><path d="M0 0H400V200H0Z M200 0V200 M0 25Q60 25 60 85V115Q60 175 0 175 M400 25Q340 25 340 85V115Q340 175 400 175 M0 85H-5V115H0 M400 85H405V115H400"/>
+      <circle cx="200" cy="100" r="30"/></g><g fill="#bddbff88">${[60,100,200,300,340].map(x=>`<circle cx="${x}" cy="100" r="2"/>`).join('')}</g>${inside}</svg>`;
+  }
+  function gpCoach(data,side,m){
+    const mine=data.shots.filter(x=>x[1]===side),opp=data.shots.filter(x=>x[1]!==side);
+    const sum=rows=>rows.reduce((n,x)=>n+x[5],0)/1e4;
+    const scored=mine.filter(x=>x[6]===3),conceded=opp.filter(x=>x[6]===3);
+    const mistakes=conceded.filter(x=>x[8]),empty=conceded.filter(x=>x[7]===5);
+    const close=opp.filter(x=>x[3]>=340),far=mine.filter(x=>x[3]<280);
+    const lost=m&&(scored.length<conceded.length||(scored.length===conceded.length&&m.pens&&m.pens[side]<m.pens[1-side]));
+    const lines=[];
+    if(lost&&scored.length===conceded.length)lines.push('В игровое время ничья. Исход решила серия 6-метровых. Её удары не входят в xG.');
+    if(empty.length)lines.push('Пропустили в пустые ворота · '+empty.length+'. Снизь риск пятого полевого при следующем выходе.');
+    if(mistakes.length)lines.push('Потери перед голами · '+mistakes.map(x=>x[0]+'′ '+gpName(x[8])).join(', ')+'. Дай игроку с мячом вариант короткого паса.');
+    if(sum(mine)-scored.length>=.85)lines.push('Подвела реализация. Забили '+scored.length+' при '+sum(mine).toFixed(2)+' xG. Для завершения выбери игрока с сильным ударом и хладнокровием.');
+    if(conceded.length&&close.length>=4)lines.push('Удары соперника из зоны до 6 м · '+close.length+'. Закрой центр низким блоком.');
+    if(mine.length>=5&&far.length>=mine.length*.5)lines.push('Издали били '+far.length+' раз из '+mine.length+'. Попробуй доводить мяч до пивота.');
+    if(lost&&sum(opp)>sum(mine)+.45)lines.push('По сумме опасности ударов соперник впереди на '+(sum(opp)-sum(mine)).toFixed(2)+' xG. При потерях оставляй игрока для страховки.');
+    if(lost&&!lines.length){
+      const late=conceded.filter(x=>x[0]>data.mins-5);
+      const saves=mine.filter(x=>x[6]===2).length;
+      if(late.length)lines.push('Мячи в наши ворота за последние пять минут · '+late.length+'. Проверь, сколько сил оставалось у последнего звена.');
+      else if(saves>0)lines.push('Вратарь соперника отразил '+saves+' из '+(saves+scored.length)+' ударов в створ. Ищи передачу на дальнюю штангу.');
+      else lines.push('В створ попали '+scored.length+' раз из '+mine.length+'. Попробуй снизить темп и готовить удар из центра.');
+    }
+    if(!lines.length){
+      const fast=mine.filter(x=>x[7]===3||x[7]===1);
+      lines.push(data.mins<5?'Идёт сбор данных. Первый отрезок завершится на пятой минуте.':
+        fast.length>=4?'После перехватов и в быстрых атаках нанесли '+fast.length+' ударов. Сохраняй скорость первого паса.':
+        mine.length?'Средняя опасность удара · '+(sum(mine)/mine.length).toFixed(2)+' xG. У соперника · '+(sum(opp)/Math.max(1,opp.length)).toFixed(2)+' xG.':
+        'Пока без ударов. Подними темп или добавь игрока с хорошим видением площадки.');
+    }
+    return `<div class="gp-coach"><b>${lost?'Разбор поражения':m?'Итоги матча':'Подсказка по ходу игры'}</b> · Ассистент${lines.slice(0,3).map(x=>`<p>${x}</p>`).join('')}</div>`;
+  }
+  function gpRender(host,data,h,a,state={},match=null){
+    if(!host||!data)return;
+    const teams=[h,a],mine=data.team===h.id?0:1,colors=[glow(h),awayColor(glow(h),a)];
+    const side=state.side??mine,idx=state.player||0,rows=data.shots.filter(x=>x[1]===side&&(!idx||x[2]===idx));
+    const ids=Object.keys(data.touch[side]).map(Number);
+    const cells=Array(32).fill(0);
+    for(const id of ids)if(!idx||id===idx)data.touch[side][id].forEach((n,j)=>cells[j]+=n);
+    const peak=Math.max(1,...cells),touches=cells.reduce((a,b)=>a+b,0);
+    const heat=cells.map((v,i)=>{
+      if(!v)return '';
+      const x=Math.floor(i/4)*50,y=(i%4)*50,r=v/peak;
+      return `<g><rect x="${x+1}" y="${y+1}" width="48" height="48" rx="7" fill="${r>.77?'#ff785a':r>.48?'#ffbf57':r>.24?'#30d8bd':'#388dff'}" opacity="${.22+r*.66}"/><text x="${x+25}" y="${y+30}" text-anchor="middle" fill="white" style="font:700 14px sans-serif">${v}</text></g>`;
+    }).join('');
+    const shotLabel=x=>x[0]+'′ · '+gpName(x[2])+' · '+gpTypes[x[7]]+' · '+gpOutcome[x[6]]+' · '+(x[5]/1e4).toFixed(2)+' xG';
+    const picked=rows[state.shot]||rows[rows.length-1];
+    const dots=rows.map((x,i)=>{
+      const r=4+Math.sqrt(x[5]/10000)*6;
+      return `<g data-point="${i}" tabindex="0" role="button" aria-label="${shotLabel(x)}" transform="translate(${x[3]} ${x[4]})">
+        <title>${shotLabel(x)}</title><circle r="${r+4}" fill="transparent" stroke="${x===picked?'white':'none'}"/>
+        <circle r="${r}" fill="${gpColors[x[6]]}" stroke="#0c1c37" stroke-width="1.7"/>${x[6]===3?'<circle r="2.7" fill="#0c1c37"/>':''}</g>`;
+    }).join('');
+    const n=data.mins>40?10:8,nums=Array.from({length:n},(_,i)=>i);
+    const count=(j,i)=>data.danger[j][i]||0;
+    const max=Math.max(1,...nums.map(i=>Math.max(count(0,i),count(1,i))));
+    const total=j=>nums.reduce((r,i)=>r+count(j,i),0);
+    const selected=data.styles[side],style=selected.reduce((best,v,i)=>v>(selected[best]||0)?i:best,0);
+    const err=data.shots.filter(x=>x[1]!==side&&x[8]&&x[6]===3);
+    const bars=j=>nums.map(i=>`<div><i style="height:${count(j,i)*100/max}%;background:${colors[j]}"></i>${count(j,i)?`<b>${count(j,i)}</b>`:''}</div>`).join('');
+    host.innerHTML=`<div class="gp-lab" style="--gp:${colors[side]}">
+      <div class="gp-head"><h3>Разбор матча</h3><span>${data.mins} мин</span><span class="grow"></span>
+        ${teams.map((team,i)=>`<button class="btn sm ${i===side?'on':''}" data-sidepick="${i}" aria-pressed="${i===side}">${badge(team,'sm')}${esc(team.name)}</button>`).join('')}</div>
+      ${gpCoach(data,mine,match)}
+      <div class="gp-kpis"><div>Стиль игры<b>${data.mins?FM.styles[style][0]:'—'}</b></div><div>Перехваты<b>${data.recover[side]}</b></div><div>Потери<b>${data.loss[side]}</b></div><div>Ошибки при голах<b>${err.length}</b></div></div>
+      ${err.length?`<div class="gp-mistake small">${err.map(x=>x[0]+'′ · '+gpName(x[8])+' потерял мяч, забил '+gpName(x[2])).join('<br>')}</div>`:''}
+      <div class="gp-head"><b>${esc(teams[side].name)}</b><span class="grow"></span>
+      <select aria-label="Игрок на картах" data-map-player><option value="0">Вся команда</option>${ids.map(id=>`<option value="${id}" ${idx===id?'selected':''}>${gpName(id)}</option>`).join('')}</select></div>
+      <div class="gp-maps"><div><div class="gp-caption"><b>Карта ударов · ${rows.length}</b> ${(rows.reduce((n,x)=>n+x[5],0)/10000).toFixed(2)} xG</div>
+      ${gpPitch(dots)}<div class="gp-key">${gpOutcome.map((n,i)=>`<span><i style="background:${gpColors[i]}"></i>${n} ${rows.filter(x=>x[6]===i).length}</span>`).join('')}</div>
+      ${rows.length?`<div class="gp-walk"><button data-walk="-1" aria-label="Предыдущий удар">‹</button><span data-num>${rows.indexOf(picked)+1} / ${rows.length}</span><button data-walk="1" aria-label="Следующий удар">›</button></div>`:''}<div class="gp-read" aria-live="polite">${picked?shotLabel(picked):'Ударов пока нет'}</div></div>
+      <div><div class="gp-caption"><b>Карта действий · ${touches}</b> Атака →</div>
+      ${gpPitch(heat)}<div class="gp-scale"><span>Реже</span><i></i><span>Чаще</span></div>
+      <div class="gp-read">Число действий с мячом в каждой зоне площадки.</div></div></div>
+      <div class="gp-caption"><b>Опасные атаки · по 5 мин</b><span>${total(0)} : ${total(1)}</span></div>
+      <div class="gp-chart"><div class="gp-home">${bars(0)}</div><div class="gp-intervals">${nums.map(i=>`<div>${5*i+1}–${5*i+5}</div>`).join('')}</div><div class="gp-away">${bars(1)}</div></div>
+      <div class="gp-key">${teams.map((t,i)=>`<span><i style="background:${colors[i]}"></i>${esc(t.name)}</span>`).join('')}</div>
+      <div class="gp-read">График обеих команд учитывает выходы в последние 10 м, удары после перехватов, по пустым воротам и со стандартов.</div>
+    </div>`;
+    const refresh=()=>gpRender(host,data,h,a,state,match);
+    host.querySelectorAll('[data-sidepick]').forEach(b=>b.onclick=()=>{state.side=+b.dataset.sidepick;state.player=0;state.shot=null;refresh();});
+    host.querySelector('[data-map-player]').onchange=e=>{state.player=+e.target.value;state.shot=null;refresh();};
+    const points=Array.from(host.querySelectorAll('[data-point]'));
+    host.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>{
+      const i=((state.shot??rows.length-1)+Number(b.dataset.walk)+rows.length)%rows.length;
+      points[i].onclick();
+    });
+    points.forEach(b=>{
+      const pick=()=>{state.shot=+b.dataset.point;host.querySelector('[data-num]').textContent=(state.shot+1)+' / '+rows.length;host.querySelector('.gp-read').innerHTML=shotLabel(rows[state.shot]);
+        host.querySelectorAll('[data-point]').forEach(g=>g.querySelector('circle').setAttribute('stroke',g===b?'white':'none'));b.parentNode.appendChild(b);};
+      b.onclick=pick;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}};
+    });
+  }
   function unitStats(r) {
     if(!r?.stats)return '';
-    const cells=r.stats.map((x,i)=>x.mins||x.gf||x.ga?`<div><b>${FM.UNITS[i]}</b><span>${x.mins} мин</span><strong class="${x.gf>x.ga?'good':x.ga>x.gf?'bad':''}">${x.gf}:${x.ga}</strong></div>`:'').join('');
+    const cells=r.stats.map((x,i)=>x.mins||x.gf||x.ga?`<div><b>${FM.UNITS[i]}</b><span>${x.mins} мин</span><strong class="${x.gf>x.ga?'good':x.ga>x.gf?'bad':''}">${x.gf}:${x.ga}</strong>${x.shots!=null?`<small class="muted" style="grid-column:span 2">Удары ${x.shots} · xG ${x.xg.toFixed(2)}</small>`:''}</div>`:'').join('');
     return cells?`<div class="q-stats"><div class="row"><h3>Четвёрки${r.team?' · '+esc(T(r.team)?.name||''):''}</h3><span class="small muted">Время на площадке · Голы за и против</span></div><div>${cells}</div></div>`:'';
   }
   function unitSummary(sheet,t){
@@ -13868,6 +14248,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             ${special?'<label>Смена<b>До возврата</b></label>':setting('span','Смена',[1,2,3,4,5].map(n=>[n,n+' мин']))}
             ${setting('ment','Настрой',[[-2,'Автобус'],[-1,'Оборона'],[0,'Баланс'],[1,'Атака'],[2,'Штурм']])}
             ${setting('press','Прессинг',intensity)}${setting('tempo','Темп',intensity)}</div>
+            <div class="gp-choose">${setting('style','Стиль игры',FM.styles.map(([n],i)=>[i,n]))}${setting('risk','Риск пятого полевого',FM.risks.map((n,i)=>[i,n]))}</div>
+            <div class="small muted">${FM.styles[line.style][1]}</div>
             <div class="small muted">${notes[key]}</div>
             <div class="q-list">${slots.map((sp,i)=>picker(line.ids[i],actual.ids[i],i,sp)).join('')}</div>
             <div class="small muted">${key<3?'Выберите игрока другого звена, чтобы поменять их местами.':'Для спецсоставов доступны все полевые из заявки на матч.'}</div>
@@ -13977,6 +14359,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         </div>
         <div class="card">
           <h3>Тактика${sheet?' первой четвёрки':''}</h3>
+          ${gpTactics(t,club,club.tactics.mark?-1:0)}
           <div class="small muted">Настрой</div>${segBtns('ment', [[-2, 'Автобус'], [-1, 'Оборона'], [0, 'Баланс'], [1, 'Атака'], [2, 'Штурм']])}
           <div class="small muted" style="margin-top:8px">Прессинг</div>${segBtns('press', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
           <div class="small muted" style="margin-top:8px">Темп</div>${segBtns('tempo', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
@@ -13998,6 +14381,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     </div>`;
     main.querySelector('#roles-squad').onclick=roleChooser;
     main.querySelector('#unit-open').onclick=()=>openUnits();
+    main.querySelectorAll('[data-gp]').forEach(x=>x.onchange=()=>{gpChange(club,sheet,x.dataset.gp,+x.value);render();});
     main.querySelector('#formation').onchange = (e) => {
       const old = u.lineup.slice();
       u.formation = e.target.value;
@@ -14581,7 +14965,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div><span>Физ. готовность</span><b class="${p.fit < 70 ? 'bad' : p.fit < 88 ? 'warn' : 'good'}">${Math.round(p.fit)}%</b><small>${p.inj ? 'травма' : p.fit >= 97 ? 'свежий' : `сейчас · +${p.plan==="rest"?17:13}% в день`}</small></div>
         <div class="mood-tile"><span>Настроение</span><b>${moodFace(p.morale, 'lg')}${moodLabel(p.morale)}</b><small>${Math.round(p.morale ?? 60)} из 100</small></div>
       </div></div></div>
-      ${traitChip(p,true)}${playerPlan(p,mine)}
+      ${traitChip(p,true)}${playerPlan(p,mine)}${gpProfile(p)}
       ${formBlock(p)}${heatBlock(p)}
       ${mine && !p.loan ? retrainBlock(p) : ''}
       ${p.inj ? `<div class="note bad">Травма: ещё ${G.injText(p.inj)}</div>` : ''}${p.sus ? `<div class="note bad">Дисквалификация: ${p.sus} матч(а)</div>` : ''}
@@ -15077,8 +15461,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${mvp ? `<div class="rep-mvp">${futMini(mvp, 'лучший игрок матча', (() => { const gl = (m.goals || []).filter((x) => x.scorer === mvp.id).length, as = (m.goals || []).filter((x) => x.assist === mvp.id).length;
         return [gl ? [gl, gl === 1 ? 'гол' : gl < 5 ? 'гола' : 'голов'] : null, as ? [as, as === 1 ? 'пас' : 'паса'] : null, [m.ratings[m.mvp].toFixed(1), 'оценка']].filter(Boolean); })())}</div>` : ''}
       <div class="rep-stats">${srow('Владение, %', 'poss')}${srow('Удары', 'shots')}${srow('В створ', 'sot')}${srow('xG', 'xg')}${srow('Угловые', 'corners')}${m.stats?.fouls?srow('Фолы','fouls'):''}${srow('Жёлтые', 'yc')}${srow('Красные', 'rc')}</div>
+      ${m.gp?'<div data-analysis></div>':''}
       ${unitStats(m.units)}
-      ${ratAll.length ? `<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">${[h, a].map((t) => `<div><h3>${esc(t.name)}</h3>${ratAll.filter(([p]) => p.club === t.id).sort((x, y) => y[1] - x[1]).map(([p, r]) => `<div class="row small rep-pl">${pos(p.pos)} <span class="grow">${pname(p)}${(m.reds || []).some((x) => x.pid === p.id) ? ' <i class="rc-card" title="Удалён"></i>' : ''}</span>${rt(r)}</div>`).join('')}</div>`).join('')}</div>` : ''}`);
+      ${ratAll.length ? `<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">${[h, a].map((t) => `<div><h3>${esc(t.name)}</h3>${ratAll.filter(([p]) => p.club === t.id).sort((x, y) => y[1] - x[1]).map(([p, r]) => `<div class="row small rep-pl">${pos(p.pos)} <span class="grow">${pname(p)}${(m.reds || []).some((x) => x.pid === p.id) ? ' <i class="rc-card" title="Удалён"></i>' : ''}</span>${rt(r)}</div>`).join('')}</div>`).join('')}</div>` : ''}`,m.gp?'wide gp-report':'');
+    if(m.gp)gpRender(report.querySelector('[data-analysis]'),m.gp,h,a,{},m);
     const button=report.querySelector('[data-press]');
     if(button)button.onclick=()=>pressRoom([]);
   }
@@ -15120,6 +15506,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${fin ? finalBlock(m) : ''}
       ${extra}
       <div class="pv-grid">${star(h)}${xiList(h)}${xiList(a)}${star(a)}</div>
+      ${gpScout(m,true)}
       ${problems.length ? `<div class="note warn small">${problems.map(esc).join('<br>')}<br>Свободные места займут лучшие доступные игроки.</div>` : ''}
       ${u.units?.enabled?`<div class="small muted" style="text-align:center;margin-top:8px">${unitSummary(sheet,u)}</div>`:''}
       <div class="row pv-actions" style="justify-content:center;margin-top:14px">
@@ -15127,6 +15514,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <button class="btn" data-squad>Изменить состав</button><button class="btn" data-units>Игровые четвёрки</button>
         <button class="btn" data-quick>Быстрый результат</button>
         <button class="btn primary" data-live>Смотреть матч</button></div>`, 'wide prematch');
+    el.querySelectorAll('[data-gp]').forEach(x=>x.onchange=()=>{gpChange(u,sheet,x.dataset.gp,+x.value,m);preMatch();});
     const press=el.querySelector('[data-press]');if(press)press.onclick=()=>pressRoom([],true);
     el.querySelector('[data-units]').onclick=()=>openUnits(true);
     el.querySelector('[data-squad]').onclick = () => { closeModal(); UI.tab = 'squad'; render(); };
@@ -15221,7 +15609,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           ${(() => { const c = G.matchContext(m); return c ? `<div class="center small muted" style="margin-top:8px">${esc(c)}</div>` : ''; })()}
         <div class="prog"><i id="pg"  style="width:0"></i></div>
       <div class="row mtabs"><div class="seg" id="spd">${[['0', icon('pause')], ['1', '×1'], ['2', '×2'], ['4', '×4']].map(([v, n]) => `<button data-s="${v}" class="${+v === speed ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <div class="seg" id="tabs">${[['feed', 'Ход матча'], ['stats', 'Статистика'], ['lu', 'Составы']].map(([v, n]) => `<button data-tab="${v}" class="${v === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <div class="seg" id="tabs">${[['feed', 'Ход матча'], ['stats', 'Статистика'], ['analysis', 'Разбор'], ['lu', 'Составы']].map(([v, n]) => `<button data-tab="${v}" class="${v === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
         <span class="grow"></span><button class="btn" id="mng">Замены и тактика</button><button class="btn" id="fin">До конца</button></div>
       ${sim.userSide?.rotation?'<div id="unit-strip"></div>':''}
       <div class="mom card"><div class="mom-h"><span class="mom-t" style="color:var(--hcb)">${esc(h.name)}</span><b>Давление</b><span class="mom-t" style="color:var(--acb)">${esc(a.name)}</span></div><div id="momc"></div></div>
@@ -15230,6 +15618,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary hidden" id="done">Завершить</button></div></div>`;
     const $ = (q) => root.querySelector(q);
     const feed = [];
+    const gpState={};
     let shown = 0; // сколько событий уже было на экране — анимируются только новые
     // Давление по ходу матча: каждый шаг — разница xG, ударов, угловых и владения за минуту (плюс — хозяева),
     // сглаженная; отметки голов и перерыва. last — статистика на прошлом шаге.
@@ -15329,6 +15718,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const tp = H.possTicks + A.possTicks || 1;
         const ph = Math.round((H.possTicks / tp) * 100);
         body.innerHTML = statRow('Владение, %', ph, 100 - ph) + statRow('Удары', H.shots, A.shots) + statRow('В створ', H.sot, A.sot) + statRow('xG', H.xg.toFixed(2), A.xg.toFixed(2)) + statRow('Угловые', H.corners, A.corners) + statRow('Фолы', H.fouls, A.fouls) + statRow('Жёлтые', H.yc, A.yc) + statRow('Красные', H.rc, A.rc) + unitStats(sim.userSide?.rotation);
+      } else if(tab==='analysis'){
+        gpRender(body,sim.gp,h,a,gpState);
       } else {
         const side = (sd) => `<div><h3>${esc(sd.team.name)}</h3><table class="lu small">${sd.onPitch.map((o) => `<tr class="${o.p.id === sim.needUserSub ? 'injured' : ''}"><td>${pos(o.slot)}</td><td>${o.p.id === sim.needUserSub ? icon('medic', 'red') + ' ' : ''}${esc(o.p.name)}${sd.captain()?.id===o.p.id?capMark():''}${sd.yellows[o.p.id] ? ' ' + icon('card', 'yel') : ''}</td><td>${fitBar(Math.round(sd.fitness[o.p.id]))}</td><td class="num">${rt(sd.rating[o.p.id])}</td></tr>`).join('')}
           <tr><td colspan="4" class="muted">Скамейка (замены без ограничений)${sd.pp ? ' · игра вратарём-игроком' : ''}${sd.short ? ' · в меньшинстве' : ''}</td></tr>${sd.bench.map((p) => `<tr class="muted"><td>${pos(p.pos)}</td><td>${esc(p.name)}${sd.used.has(p.id) ? ' (играл)' : ''}</td><td>${fitBar(Math.round(sd.fitness[p.id]))}</td><td class="num">${sd.rating[p.id] != null ? rt(sd.rating[p.id]) : ''}</td></tr>`).join('')}</table></div>`;
@@ -15401,10 +15792,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
           <div><div class="small muted">На поле — кого заменить</div>${sd.onPitch.slice().sort((x, y) => (y.p.id === sim.needUserSub) - (x.p.id === sim.needUserSub)).map((o) => `<button class="btn sm ${subSel === o.p.id ? 'on' : ''} ${o.p.id === sim.needUserSub ? 'injured' : ''}" style="display:block;width:100%;text-align:left;margin:3px 0" data-out="${o.p.id}">${o.p.id === sim.needUserSub ? icon('medic', 'red') + ' ' : ''}${FM.POS_RU[o.slot]} · ${esc(o.p.name)} · ${Math.round(sd.fitness[o.p.id])}% · ${sd.rating[o.p.id].toFixed(1)}${o.p.id === sim.needUserSub ? ' · <b>травма</b>' : ''}</button>`).join('')}</div>
           <div><div class="small muted">${outSlot ? `Кто выйдет на позицию «${FM.POS_NAME[outSlot]}»` : 'Запасные — сначала выберите, кого заменить'}</div>${(outSlot ? benchAvail.slice().sort((a, b) => FM.pfit(b, outSlot) - FM.pfit(a, outSlot) || b.ovr - a.ovr) : benchAvail).map((p) => { const mk = outSlot ? fitMark(p, outSlot) : null; return `<button class="btn sm sub-btn ${mk ? mk.cls : ''}" data-in="${p.id}" ${subSel && sim.canEnter(sd,p) && (!sd.rotation||(outSlot==='GK')===(p.pos==='GK')) ? '' : 'disabled'}>${pos(p.pos)}<span class="grow">${esc(p.name)}</span>${mk ? `<span class="fit-tag">${mk.tag}</span>` : ''}<b>${g().rating(p)}</b></button>`; }).join('') || '<div class="small muted">Никого не осталось</div>'}</div></div>
+        ${gpTactics(t,sd.team,sd.mark,sim.other(sd).onPitch.map(o=>o.p).concat(sim.other(sd).bench).filter(p=>p.pos!=='GK'&&!sim.other(sd).injured?.[p.id]))}
         <div class="row" style="margin-top:10px"><span class="small muted">Настрой</span>${seg('ment', [[-2, 'Автобус'], [-1, 'Оборона'], [0, 'Баланс'], [1, 'Атака'], [2, 'Штурм']])}
           <span class="small muted">Прессинг</span>${seg('press', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
-          ${sd.rotation?`<span class="small muted">Темп</span>${seg('tempo', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}`:''}
-          <button class="btn sm ${sd.pp ? 'on' : ''}" id="pp" ${sd.short ? 'disabled' : ''} title="Вместо вратаря — пятый полевой: сильнее атака, но ворота пустые">Вратарь-игрок: ${sd.pp ? 'вкл' : 'выкл'}</button></div>`;
+          <span class="small muted">Темп</span>${seg('tempo', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
+          <button class="btn sm ${sd.pp ? 'on' : ''}" id="pp" ${sd.short ? 'disabled' : ''} title="Вместо вратаря — пятый полевой: сильнее атака, но ворота пустые">Пятый полевой · ${sd.pp ? 'вкл' : 'выкл'}</button></div>`;
+      panel.querySelectorAll('[data-gp]').forEach(x=>x.onchange=()=>{
+        sim.setUserTactics({[x.dataset.gp]:+x.value});feed.push(sim.events[sim.events.length-1]);openMgr();draw();
+      });
       panel.querySelector('#pp').onclick = () => { sim.setUserTactics({ pp: !sd.pp }); feed.push(sim.events[sim.events.length - 1]); openMgr(); draw(); };
       panel.querySelector('#closeMgr').onclick = () => panel.classList.add('hidden');
       panel.querySelectorAll('[data-out]').forEach((b) => b.onclick = () => { subSel = +b.dataset.out; openMgr(); });
@@ -15423,6 +15818,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     root.querySelectorAll('#spd button').forEach((b) => b.onclick = () => setSpeed(+b.dataset.s));
     root.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => {
       tab = b.dataset.tab;
+      if(tab==='analysis'&&!sim.done)setSpeed(0);
       shown = feed.length;
       root.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
       draw();
