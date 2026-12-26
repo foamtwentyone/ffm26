@@ -3334,6 +3334,119 @@ html.rot .q-actions{padding-bottom:10px}
 .gp-walk button{display:grid;place-items:center;cursor:pointer;width:26px;height:26px;font-size:19px;line-height:1;color:white;background:var(--glass2);border:1px solid var(--stroke);border-radius:8px}
 .gp-walk button:hover,.gp-walk button:focus-visible{border-color:var(--gp);background:var(--glass3)}
 
+
+
+/* Развитие карьеры */
+.dv-card,.dv-desk{font-size:var(--fs-md);line-height:1.45;min-width:0}
+.dv-card,.dv-grid,.dv-banner{border:1px solid var(--stroke);border-radius:16px;background:linear-gradient(130deg,#25345eab,#0e1835ad)}
+.dv-card{margin:12px 0;padding:16px;background:radial-gradient(430px 175px at 0% 0%,rgba(54,199,173,.14),transparent),linear-gradient(140deg,#172e4a,#111b39 82%)}
+.dv-top,.dv-axis,.dv-observe,.dv-banner,.dv-name{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.dv-top>div{min-width:0}
+.dv-top .label,.dv-top .dv-right span,.dv-score span,.dv-metrics small,.dv-line,.dv-axis,.dv-note,.dv-help,.dv-tag{font-size:var(--fs-sm);color:var(--muted)}
+.dv-peak{font:700 var(--fs-3xl)/1.28 var(--f-display);letter-spacing:.02em;color:#6af0c1;margin-right:10px}
+.dv-top .label,.dv-top .dv-right span,.dv-score span,.dv-metrics small,.dv-metrics b,.dv-tag{display:block}
+.dv-top .dv-right{text-align:right}
+.dv-top .dv-right b{font-size:var(--fs-base)}
+.dv-bar,.dv-meter{height:6px;border-radius:20px;overflow:hidden;background:rgba(151,180,224,.18);position:relative;display:block;margin:6px 0}
+.dv-bar{height:9px;margin:10px 0 5px}
+.dv-bar i,.dv-bar b,.dv-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#249b98,#62f5bb)}
+.dv-bar i,.dv-meter.blue i{background:linear-gradient(90deg,#3988ed,#6fb5ff)}
+.dv-bar b{position:absolute;top:0}
+.dv-axis{font-size:var(--fs-xs);gap:8px;flex-wrap:wrap}
+.dv-axis span:first-child{color:#95caff}
+.dv-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0 8px}
+.dv-metrics>div{background:var(--glass);padding:10px;border-radius:11px}
+.dv-metrics small{font-size:var(--fs-xs)}
+.dv-metrics b,.dv-range{font:600 var(--fs-lg)/1.42 var(--f-display)}
+.dv-metrics b small{display:inline}
+.dv-note{margin-top:9px;line-height:1.55}
+.dv-card .dv-note{color:#c6d6ef}
+.dv-help,.dv-history,.dv-observe{border-top:1px solid var(--stroke);margin-top:10px;padding-top:10px}
+.dv-card summary{cursor:pointer;color:#abcef8;font-weight:700}
+.dv-card details[open] summary{margin-bottom:6px}
+.dv-history summary span{float:right;color:#75efbf}
+.dv-history svg{display:block;width:100%;height:auto;background:#09142e88;border-radius:12px;margin:8px 0}
+.dv-line{display:grid;grid-template-columns:.94fr .9fr .8fr 1.33fr 1.6fr;gap:4px;padding-top:6px;border-top:1px solid var(--stroke);margin-top:6px;align-items:center;font-size:var(--fs-xs)}
+.dv-line b{color:#e0eaff}
+.dv-observe{flex-wrap:wrap}
+.dv-observe>div{flex:1;min-width:150px}
+.dv-banner{padding:18px 22px;gap:20px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:14px;background:radial-gradient(540px 250px at 0% 0%,color-mix(in srgb,var(--dvc,var(--accent)) 19%,transparent),transparent),var(--glass)}
+.dv-banner h2{font:700 var(--fs-2xl)/1.3 var(--f-display);margin:2px 0}
+.dv-banner p,.dv-scoutgrid p{margin:4px 0 0;color:var(--muted);max-width:620px}
+.dv-score{border-left:1px solid var(--stroke2);padding-left:17px}
+.dv-score b{font:700 var(--fs-2xl)/1.15 var(--f-display)}
+.dv-grid{margin-top:14px;overflow:hidden;background:rgba(9,17,46,.42);container-type:inline-size}
+.dv-row{display:grid;grid-template-columns:minmax(193px,1.65fr) .67fr .89fr 1fr 1.15fr minmax(140px,1.16fr);gap:14px;padding:10px 14px;align-items:center}
+.dv-row+.dv-row{border-top:1px solid var(--stroke)}
+.dv-row.dv-cols{font-size:var(--fs-sm);color:var(--muted);background:var(--glass2)}
+.dv-row:not(.dv-cols):hover{background:var(--glass)}
+.dv-range{color:#76eac8}
+.dv-row .dv-meter{margin:4px 0 0;height:4px}
+.dv-row>div>small{display:none}
+.dv-name{justify-content:flex-start;gap:9px;color:var(--text);border:0;background:transparent;cursor:pointer;text-align:left;font:inherit;padding:0;min-width:0}
+.dv-name b,.dv-name small{display:block;overflow-wrap:anywhere}
+.dv-name:hover b,.dv-scoutgrid [data-player]:hover{text-decoration:underline}
+.dv-name small:not(.warn):not(.bad){color:var(--muted)}
+.dv-row select,#dv-sort{font-size:var(--fs-sm);height:34px;border-radius:9px;padding:6px 8px;width:100%;min-width:0;color:var(--text);max-width:100%}
+#dv-sort{width:auto}
+.dv-scoutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:12px;margin:12px 0}
+.dv-scoutgrid .card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dv-scoutgrid .dv-top{padding:11px;background:var(--glass);border-radius:12px}
+.dv-scoutgrid .dv-top b:not(.dv-peak){font-size:var(--fs-md)}
+.dv-scoutgrid .dv-peak{font-size:var(--fs-2xl)}
+.dv-scoutgrid p{font-size:var(--fs-sm);flex:1}
+.dv-tag{font-size:var(--fs-xs);color:#83d9ff}
+@container(max-width:850px){
+ .dv-row{grid-template-columns:1fr .55fr .65fr 1fr 1fr;gap:10px}
+ .dv-row.dv-cols{display:none}
+ .dv-row .dv-name{grid-column:span 3}
+ .dv-row>div:last-child{grid-row:1;grid-column:4/6}
+ .dv-row>div:nth-child(4){grid-column:span 2}
+ .dv-row>div:nth-child(5){grid-column:span 1}
+ .dv-row>div>small{display:block;color:var(--muted)}
+}
+@container(max-width:490px){
+ .dv-row{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+ .dv-row .dv-name,.dv-row>div:last-child{grid-column:span 2;grid-row:auto}
+ .dv-row>div:nth-child(4),.dv-row>div:nth-child(5){grid-column:span 1}
+}
+@media(max-width:670px){
+ .dv-banner,.dv-card{padding:12px}.dv-banner{gap:12px}.dv-score{padding-left:9px}
+ .dv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dv-metrics>div:last-child{grid-column:span 2}
+ .dv-line{grid-template-columns:1fr 1fr 1fr}.dv-line span:last-child{grid-column:span 2}
+ .dv-top .dv-right b{font-size:var(--fs-md)}.dv-peak{font-size:var(--fs-xl)}
+ .tf-tabs{flex-wrap:wrap}
+}
+
+.dv-desk{container-type:inline-size}
+.dv-team>.grow{flex:1 1 270px;min-width:0}
+.dv-event,.dv-skill{margin-top:10px;display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;font-size:var(--fs-sm);justify-content:space-between}
+.dv-event{background:var(--glass);padding:9px 12px;border-radius:10px}
+.dv-event b,.dv-skill b{color:#93def9}
+.dv-skill .dv-meter{flex:1;min-width:75px}
+.dv-event b,.dv-skill b,.dv-scoutgrid .row b{overflow-wrap:anywhere;min-width:0}
+.dv-scoutgrid .dv-top .dv-right,.dv-card .dv-top .dv-right{max-width:48%}
+@container(max-width:835px){
+ .dv-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 6px}
+ .dv-team>.grow{grid-column:1/-1;grid-row:1;padding-left:52px}
+ .dv-team>:first-child{grid-row:1;grid-column:1;align-self:start;margin-top:3px;max-width:43px}
+ .dv-team>.dv-score{padding-left:9px}
+ .dv-team>.dv-score b{font-size:var(--fs-xl)}
+ .dv-team>.dv-score span{font-size:var(--fs-xs);line-height:1.25}
+ .dv-team p{font-size:var(--fs-sm)}
+ .dv-team h2{font-size:var(--fs-xl)}
+}
+@container(max-width:460px){
+ .dv-desk>.row>.seg{max-width:100%;flex-wrap:wrap}
+ .dv-desk>.row>.grow{display:none}
+ .dv-desk>.row{gap:7px}
+}
+@media(max-width:720px){
+ .q-entry>.grow{flex-basis:70%;min-width:0}
+ .q-entry>#dv-entry,.q-entry>#unit-open{flex:1 1 auto}
+ .dv-peak{display:block}
+}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -3479,7 +3592,7 @@ FM.profile=(()=>{
   const bias={DF:[-2,-7,3,-4,9,3,1,0,4,0],FW:[3,9,-2,4,-9,-2,0,4,-1,0],
     UN:[3,-1,4,5,-2,2,3,-2,1,0],GK:[-8,-21,-4,-14,-8,-4,0,4,3,3]};
   return p=>{
-    const sk=p.skills,stamp=p.ovr+'|'+p.age+'|'+p.pos+'|'+(sk?keys.map(k=>sk[k]||0).join(','):'');
+    const sk=p.skills,stamp=(p.devSkills?.join(',')||'')+'|'+p.ovr+'|'+p.age+'|'+p.pos+'|'+(sk?keys.map(k=>sk[k]||0).join(','):'');
     const old=cache.get(p);if(old?.stamp===stamp)return old.value;
     let seed=(Math.imul(p.id,2654435761)^17923)>>>0;
     const offsets=keys.map((k,i)=>{
@@ -3487,11 +3600,11 @@ FM.profile=(()=>{
       return ((seed>>>16)%19)-9+(bias[p.pos]||bias.UN)[i];
     });
     const center=p.pos==='GK'?0:Math.round(offsets.slice(0,9).reduce((a,b)=>a+b)/9);
-    const age=FM.clamp(p.age-29,0,10),value={};
+    const age=FM.clamp(p.age-(p.pos==='GK'?33:29),0,10),value={};
     keys.forEach((k,i)=>{
       const phys=i===0||i===5,exp=i>=6&&i<=8;
       const adj=phys?-Math.round(age*.8):exp?FM.clamp(Math.floor((p.age-23)/3),-3,3):0;
-      value[k]=FM.clamp(p.ovr+offsets[i]-center+adj+(sk?.[k]||0),1,99);
+      value[k]=FM.clamp(p.ovr+offsets[i]-center+adj+(sk?.[k]||0)+(p.devSkills?.[i]||0),1,99);
     });
     cache.set(p,{stamp,value});return value;
   };
@@ -3649,15 +3762,36 @@ FM.roundValue = (v) => {
   if (v >= 100) return Math.round(v / 25) * 25;
   return Math.max(10, Math.round(v / 5) * 5);
 };
-// Потенциал — ожидаемый пик рейтинга. В футзале игроки растут примерно до 26 лет, пик — 26–30.
-FM.potFor = (ovr, age) => {
-  let g = 0;
-  if (age <= 18) g = FM.ri(8, 20);
-  else if (age <= 20) g = FM.ri(5, 14);
-  else if (age <= 23) g = FM.ri(2, 9);
-  else if (age <= 26) g = FM.ri(0, 4);
-  return Math.min(94, ovr + g);
+// Развитие. Все персональные вариации стабильны при загрузке и не сдвигают случайные события матча.
+FM.devRoll=(seed,id,channel,year=0)=>{
+  let x=(seed^Math.imul(id,374761393)^Math.imul(channel,668265263)^Math.imul(year,1274126177))>>>0;
+  x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
+  return ((x^(x>>>16))>>>0)/4294967296;
 };
+FM.devCurve=(seed,id,pos)=>{
+  const v=FM.devRoll(seed,id,1),type=v<.21?0:v<.74?1:2,keeper=pos==='GK';
+  const peak=[23,26,29][type]+(keeper?3:pos==='DF'?1:0)+Math.floor(2*FM.devRoll(seed,id,2));
+  const fade=Math.max(peak+2,(keeper?34:pos==='DF'?31:30)+Math.floor(3*FM.devRoll(seed,id,3))+(type-1));
+  return {type,peak,fade,keeper,pace:.85+.30*FM.devRoll(seed,id,4)};
+};
+FM.potFor=(ovr,age,pos,seed,id,academy=false)=>{
+  const r=n=>FM.devRoll(seed,id,n),c=FM.devCurve(seed,id,pos);
+  const a=age-(c.keeper?2:0);
+  const spread=a<=17?15:a<=19?12:a<=21?9:a<=23?6:a<=25?3.5:a<=c.peak?1.8:0;
+  const tail=c.type===2&&age<=c.peak?Math.min(5,c.peak-age+1):0;
+  let gap=Math.round(spread*(.28+.85*r(6)+.58*r(7))+tail+(academy?2:0));
+  const roll=r(8);
+  if(age<=20&&roll<(academy?.011:.0065))gap=Math.max(gap,80+Math.floor(11*r(9))-ovr);
+  else if(age<=21&&roll<(academy?.077:.047))gap+=7+Math.floor(9*r(9));
+  if(roll>=.047&&ovr>=63)gap=Math.round(gap*FM.clamp(1-(ovr-62)*.028,.45,1));
+  if(age>=c.fade)gap=0;
+  return Math.max(ovr,Math.min(95,ovr+gap));
+};
+FM.devNames=['Раннее раскрытие','Постепенный рост','Позднее раскрытие'];
+FM.devReasons=['Стабильный сезон','Прорыв','Хорошая практика','Не хватило минут','Тяжёлая травма','Слабый сезон','Второе дыхание','Возрастной спад','Сезон адаптации','Работа с наставником'];
+FM.devSkillKeys=Object.keys(FM.fields).concat('keeper');
+FM.drillCap=5;
+
 // Еврокубков в футзальной версии нет.
 // Лига чемпионов УЕФА по футзалу: 16 клубов по квотам стран (места отсутствующих в игре стран отдаются остальным
 // по порядку). final — неделя Финала четырёх (пятница не раньше этой даты). Премии, тыс. €: fee — участие,
@@ -9196,6 +9330,20 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const id in state.players) Game.unpackPlayer(state.players[id]);
       this.players = state.players;
       this.teams = state.teams;
+      // В старой карьере оставляем фактические рейтинги, потолки и уже освоенные навыки.
+      this._curves=new WeakMap();
+      if(state.devSeed==null){
+        state.devSeed=Array.from(String(state.manager||'')+'|'+state.nextPid).reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,1327);
+      }
+      for(const p of Object.values(this.players)){
+        if(!Number.isFinite(p.pot))p.pot=p.ovr;
+        p.devStart??=p.ovr;
+        const minutes=p.st.mins+p.cst.mins;
+        if(minutes&&p.devRated==null){
+          const avg=(p.st.rsum+p.cst.rsum)/Math.max(1,p.st.apps+p.cst.apps);
+          p.devRated=Math.round((avg-6.5)*10*minutes);
+        }
+      }
       this._tables = {};
       // У старой карьеры между полуфиналами и финалом уже есть финальная пара.
       this.scheduleCupThird();
@@ -9258,6 +9406,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         cup: null, playoff: null, inbox: [], news: [], freeAgents: [], history: [], nextMsg: 1,
         board: { conf: 60, expect: 8 }, settings: { autoSubs: true, ruEuro: opts.ruEuro !== false }, sacked: false,
         seasonLog: [], records: {},
+        devSeed:FM.ri(1,2147483646),
       };
       const g = new Game(s);
       g.buildWorld(db || FM.leagues);
@@ -9318,12 +9467,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const s = this.s;
       const id = s.nextPid++;
       const ovr = d.ovr || FM.ovrFromValue(d.value, d.age);
-      const pot = d.pot || FM.potFor(ovr, d.age);
+      const pot=Math.max(ovr,d.pot||FM.potFor(ovr,d.age,d.pos,s.devSeed,id,!!d.academy));
       const base = FM.baseValue(ovr, d.age, pot);
       const vmul = d.value ? FM.clamp(d.value / base, 0.4, 3) : 1;
       const tier = team ? this.tierOf(team) : 2;
       const p = {
-        id, pers: FM.persFor(d.name), name: d.name, pos: d.pos, age: d.age, nat: d.nat || 'RUS', ovr, pot, vmul,
+        id, pers: FM.persFor(d.name), name: d.name, pos: d.pos, age: d.age, nat: d.nat || 'RUS', ovr, pot, devStart:ovr, vmul,
         value: d.value || FM.roundValue(base), club: team ? team.id : null,
         wage: 0, contract: d.until ? Math.max(s.season, d.until - 1) : s.season + (d.gen ? FM.ri(1, 4) : FM.ri(0, 3)), fit: 100, morale: 60, inj: 0, sus: 0, ycAcc: 0,
         gen: !!d.gen, listed: false,
@@ -9337,10 +9486,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return p;
     }
 
-    genPlayer(pos, ovr, age, team) {
+    genPlayer(pos, ovr, age, team, academy=false) {
       ovr = Math.round(FM.clamp(ovr, 35, 88));
       const c = team ? this.countryOf(team.league) : 'RUS';
-      return this.createPlayer({ name: FM.genName(c), pos, age, ovr, nat: c, gen: true }, team);
+      return this.createPlayer({ name: FM.genName(c), pos, age, ovr, nat: c, gen: true, academy }, team);
     }
 
     teamBaseOvr(team) {
@@ -9454,7 +9603,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     mentorPool(t=this.userTeam()){
       const sq=this.squad(t).filter(p=>!p.inj&&!this.onStrike(p)&&p.plan!=='rest');
       return {senior:sq.filter(p=>p.age>=28||(p.age>=25&&['leader','pro'].includes(p.pers))).sort((a,b)=>FM.authority(b)-FM.authority(a)),
-        young:sq.filter(p=>p.age<=23&&p.pot>p.ovr&&p.tutored!==this.s.season).sort((a,b)=>(b.pot-b.ovr)-(a.pot-a.ovr))};
+        young:sq.filter(p=>p.age<=23&&p.tutored!==this.s.season).sort((a,b)=>this.estimate(b).mid-b.ovr-(this.estimate(a).mid-a.ovr))};
     }
     mentorStart(senior,junior){
       const t=this.userTeam(),pool=this.mentorPool();
@@ -9479,10 +9628,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(!t.players.includes(q.junior)||!t.players.includes(q.senior)){t.mentor=null;return;}
       if(this.mentorStatus(t)||++q.weeks<6)return;
       const a=this.players[q.senior],p=this.players[q.junior],gain=p.ovr<p.pot;
-      if(gain){p.ovr++;this.revalue(p);}
+      if(gain)this.devRaise(p);
+      else this.learnFromMentor(p,a);
       p.tutored=this.s.season;p.morale=Math.min(100,p.morale+5);t.mentor=null;
       this.chatLine(p,'Спасибо за совместные тренировки! На площадке чувствую себя увереннее.');
-      this.msg('Наставничество • '+p.name,'Наставник — '+a.name+'. Программа завершена. '+(gain?'Рейтинг вырос до '+p.ovr+'.':'Игрок уже достиг потенциала.')+' Мораль +5.','squad');
+      this.msg('Наставничество • '+p.name,'Наставник — '+a.name+'. Программа завершена. '+(gain?'Рейтинг вырос до '+p.ovr+'.':'Проработали игровые навыки.')+' Мораль +5.','squad');
     }
     room() {
       const s=this.s, u=this.userTeam();
@@ -9515,6 +9665,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const buffered=res<0&&this.squad(t).some(p=>p.pers==='leader'&&side.mins[p.id]>0);
       for(const p of this.squad(t)){
         const mins=side.mins[p.id]||0;
+        if(!p.inj&&!this.onStrike(p)||mins){
+          const last=p.devMins||=[];
+          last.push(mins);
+          if(last.length>6)last.shift();
+        }
+        p.devGoal??=this.devGoal(p);
+        p.devGames=(p.devGames||0)+1;
         const swing=res<0?-2-Math.min(5,streak)+(buffered?1:0)+(p.pers==='pro'?1:0):res>0?5:1;
         p.morale=FM.clamp(p.morale+swing+(p.pers==='volatile'?Math.sign(res)*2:0),10,100);
         if(mins) p.lastPlayed=this.s.date;
@@ -10798,29 +10955,25 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       // игроки: возраст, развитие, контракты, завершение карьеры
       for (const id in this.players) {
         const p = this.players[id];
-        // потенциал молодых меняется по итогам сезона: хорошая игра поднимает его, сезон без практики — снижает
-        if (p.age <= 23) {
-          const apps = p.st.apps + p.cst.apps, avg = apps ? (p.st.rsum + p.cst.rsum) / apps : 0;
-          const drift = apps < 6 ? FM.ri(-2, 0) : avg >= 7.2 ? FM.ri(1, 3) : avg < 6.3 ? FM.ri(-2, 0) : FM.ri(-1, 1);
-          p.pot = FM.clamp(p.pot + drift, p.ovr, 94);
-        }
+        this.finishDevelopment(p,y);
         p.car.apps += p.st.apps + p.cst.apps; p.car.g += p.st.g + p.cst.g; p.car.a += p.st.a + p.cst.a;
         p.st = { apps: 0, g: 0, a: 0, yc: 0, rc: 0, rsum: 0, mins: 0, cs: 0 };
         p.cst = { apps: 0, g: 0, a: 0, yc: 0, rc: 0, rsum: 0, mins: 0, cs: 0 };
         p.ycAcc = 0;
         p.sus = 0; p.roleApps=0;p.roleGames=0;p.promise=null;p.renewal=null;
         p.age++;
-        if (p.age >= 31) p.ovr = Math.max(35, p.ovr - FM.ri(0, Math.min(4, p.age - 30)));
-        // после 26 лет расти уже некуда: потенциал совпадает с текущим уровнем и снижается вместе с ним
-        p.pot = p.age >= 27 ? p.ovr : Math.max(p.pot, p.ovr);
+        p.devStart=p.ovr;
         this.revalue(p);
       }
+      this.devReview(u,y);
+      this.updateScouts();
       this.returnLoans();
       for (const tid in this.teams) {
         const t = this.teams[tid];
         for (const pid of t.players.slice()) {
           const p = this.players[pid];
-          const retire = p.age >= 34 && Math.random() < (p.age - 33) * 0.22;
+          const startRetire=Math.max(this.curve(p).fade+2,p.pos==='GK'?36:34);
+          const retire = p.age>=startRetire && Math.random() < (p.age-startRetire+1)*.22;
           if (retire) {
             this.removeFromTeam(p);
             delete this.players[pid];
@@ -10863,12 +11016,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             // за каждый год в академии воспитанник прибавляет около 3 единиц рейтинга
             p = this.createPlayer({ name: a.name, pos: a.pos, age: y + 1 - a.born, ovr: Math.min(a.pot, a.ovr + 3 * (y + 1 - a.year)), pot: a.pot, nat: 'RUS' }, t);
           } else {
-            p = this.genPlayer(FM.pick(FM.POS), base + FM.gauss(0, 4), FM.ri(16, 18), t);
-            p.pot = Math.min(92, p.ovr + FM.ri(10, 24));
+            p=this.genPlayer(FM.pick(FM.POS),base+FM.gauss(0,4),FM.ri(16,18),t,true);
           }
           p.contract = y + 1 + FM.ri(2, 3);
           this.revalue(p);
-          if (tid === s.user) this.msg('Воспитанник академии', `В основную команду переведён ${p.name} (${p.age}, ${FM.POS_NAME[p.pos].toLowerCase()}), потенциал ${this.potLabel(p)}.`, 'squad');
+          if(tid===s.user)this.msg('Воспитанник академии', `В основной состав переведён ${p.name} (${p.age}, ${FM.POS_NAME[p.pos].toLowerCase()}). База ${p.ovr}, прогноз штаба ${this.estimate(p).range}. ${FM.devNames[this.curve(p).type]}.`, 'squad',{devPage:'development',devPid:p.id,club:t.id});
         }
         this.fillSquad(t);
         // спонсорский контракт пересматривается
@@ -10881,6 +11033,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       s.season++;
       s.date = `${s.season}-06-20`;
       this.newSeason(false);
+      this.updateScouts();
       if (s.board.conf <= 0) this.sack('Руководство приняло решение расстаться с вами по итогам сезона.');
       if(goodSeason&&!s.sacked){
         const next=this.coachMarket().find(x=>x.level>=2&&x.rep>u.rep);
@@ -10912,17 +11065,225 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       p.club = null;
     }
 
-    // Потенциал показывается с учётом возраста: у ветеранов и игроков на пике — их нынешнее состояние, а не былые ожидания
-    potLabel(p) {
-      if (p.age >= 31) return 'ветеран';
-      if (p.age >= 27) return 'на пике';
-      if (p.pot - p.ovr <= 1) return 'раскрыт';  // молодой, но уже дошёл до своего потолка (сильный сезон может поднять его)
-      const d = p.pot;
-      if (d >= 85) return 'звёздный';
-      if (d >= 78) return 'очень высокий';
-      if (d >= 72) return 'высокий';
-      if (d >= 65) return 'средний';
-      return 'невысокий';
+    // У каждого игрока своя скорость и свой возраст пика. История не меняется при смене клуба.
+    curve(p){
+      let c=this._curves.get(p);
+      if(!c||c.pos!==p.pos){
+        c={...FM.devCurve(this.s.devSeed,p.id,p.pos),pos:p.pos};this._curves.set(p,c);
+      }
+      return c;
+    }
+    devRoll(p,k,y=this.s.season){return FM.devRoll(this.s.devSeed,p.id,k,y);}
+    devGoal(p){
+      if(p.devGoal)return p.devGoal;
+      const t=this.teams[p.club],L=t&&this.s.leagues[t.league];
+      const count=L?FM.clamp((L.rounds?.length||18)*(L.double?2:1),10,42):18;
+      return Math.round(count*(p.pos==='GK'?21:9)/10)*10;
+    }
+    devRating(p){
+      const mins=p.st.mins+p.cst.mins;
+      const apps=p.st.apps+p.cst.apps;
+      const value=!mins?0:p.devRated!=null?6.5+p.devRated/(10*mins):apps?(p.st.rsum+p.cst.rsum)/apps:0;
+      return Math.round((value+1e-9)*100)/100;
+    }
+    // Учитываем реальную нагрузку в последних шести доступных матчах, включая скамейку.
+    devWork(p,recentFrom=FM.addDays(this.s.date,-35)){
+      const sample=p.devMins,old=p.st.apps+p.cst.apps;
+      const recent=sample?.length?sample.reduce((a,b)=>a+b,0)/sample.length:
+        old?(p.st.mins+p.cst.mins)/old:0;
+      const factor=FM.clamp(recent/(p.pos==='GK'?32:13),0,1.14);
+      const played=p.lastPlayed>=recentFrom;
+      const practice=!p.club?0:played?factor:Math.min(.5,factor*.5);
+      const c=this.curve(p),age=p.age-(c.keeper?2:0),gap=p.pot-p.ovr;
+      let base=age<=18?10.3:age<=20?8.7:age<=23?6.6:age<=26?4.8:age<=29?3.1:1.75;
+      const timing=c.type===0?(age<=21?1.27:.88):c.type===2?(age<=20?.72:age<=23?.98:1.44):1;
+      if(p.age>=c.peak)base*=p.age===c.peak?.69:.36;
+      const tier=this.teams[p.club]?this.tierOf(this.teams[p.club]):3;
+      const level=tier===1?1.07:tier===2?1:.94;
+      const load=tier===3?Math.max(.63,1-Math.max(0,p.ovr-62)*.014):tier===2?Math.max(.76,1-Math.max(0,p.ovr-72)*.012):1;
+      const mind=p.pers==='pro'?1.16:p.pers==='ambitious'?(practice>.65?1.09:.93):p.pers==='volatile'?(p.morale<47?.82:1.03):1;
+      const focus=!!p.plan&&Object.hasOwn(FM.drills(p),p.plan)&&(p.skills?.[p.plan]||0)<FM.drillCap;
+      const training=p.plan==='growth'?1.55:p.plan==='rest'?.5:focus?.7:1;
+      const fitness=p.fit<65?.75:p.fit<82?.91:1;
+      const motivation=FM.clamp(1+(p.morale-60)*.002,.86,1.07);
+      const elite=FM.clamp(1-Math.max(0,p.ovr-67)*.026,.38,1);
+      const chance=(.32+.68*practice)*level*load*mind*fitness*motivation*elite;
+      const high=gap>=21?1+Math.min(.43,(gap-20)*.021):1;
+      const active=!!p.club&&!p.inj&&!this.onStrike(p);
+      const gain=active&&gap>0&&p.age<c.fade?
+        FM.clamp(Math.round(base*timing*c.pace*training*chance*high*(p.train?.65:1)*Math.min(1,.32+gap*.105)),1,17):0;
+      return {gain,practice,recent,active,focus,played,mind,load};
+    }
+    varySkills(p,up,year=this.s.season){
+      // При +1 к базе сильный навык может вырасти на 2, отстающий — остаться прежним.
+      const keys=FM.devSkillKeys,delta=p.devSkills||=keys.map(()=>0);
+      const choices=p.pos==='GK'?[9,9,9,7,8,2,6]:
+        p.pos==='FW'?[0,1,1,3,7,8]:p.pos==='DF'?[4,4,8,2,5,6]:[3,2,2,6,0,5,8];
+      const focus=keys.indexOf(p.plan),idx=p.ovr+year*100;
+      const best=up?(focus>=0&&this.devRoll(p,42,idx)<.38?focus:choices[Math.floor(this.devRoll(p,43,idx)*choices.length)]):
+        [6,7,8][Math.floor(this.devRoll(p,44,idx)*3)];
+      const weak=up?(p.pos==='GK'?[0,1,3,4,5]:[0,1,2,3,4,5,6,7,8]):[0,5];
+      const worst=weak[Math.floor(this.devRoll(p,45,idx)*weak.length)];
+      if(best!==worst){
+        delta[best]=Math.min(8,delta[best]+1);delta[worst]=Math.max(-8,delta[worst]-1);
+      }
+    }
+    devRaise(p){
+      if(p.ovr>=p.pot||p.ovr>=99)return false;
+      p.ovr++;this.varySkills(p,true);this.revalue(p);
+      if(p.ovr>=p.pot)p.progress=0;
+      return true;
+    }
+    learnFromMentor(p,a){
+      const skills=FM.profile(a),keys=Object.keys(FM.drills(p));
+      const key=keys.filter(k=>(p.skills?.[k]||0)<FM.drillCap).sort((x,y)=>skills[y]-skills[x])[0];
+      if(key){p.skills||={};p.skills[key]=(p.skills[key]||0)+1;}
+    }
+    developWeek(p,from){
+      if(!p.club||p.inj||this.onStrike(p))return;
+      if(p.pot<=p.ovr&&(!p.plan||!Object.hasOwn(FM.drills(p),p.plan)))return;
+      const w=this.devWork(p,from);
+      if(w.focus){
+        const drills=p.drills||={},n=p.skills?.[p.plan]||0;
+        const pace=p.train?5:w.practice>=.6?11:8;
+        drills[p.plan]=(drills[p.plan]||0)+Math.max(3,Math.round(pace*(n>=3?.62:1)));
+        if(drills[p.plan]>=100){
+          drills[p.plan]-=100;
+          const key=p.plan;p.skills||={};p.skills[key]=n+1;
+          if(n+1===FM.drillCap){p.plan=null;drills[key]=0;}
+          if(p.club===this.s.user)this.msg('Индивидуальная тренировка',p.name+' · '+FM.drills(p)[key]+' +1.'+(p.plan?'':' Цель достигнута, возвращаемся к балансу.'),'squad');
+        }
+      }
+      if(!w.gain)return;
+      p.progress=(p.progress||0)+w.gain;
+      if(p.plan==='growth')p.fit=Math.max(0,p.fit-5);
+      if(p.progress>=100){
+        p.progress-=100;this.devRaise(p);
+        if(p.club===this.s.user)this.msg('Прогресс • '+p.name,'Базовый рейтинг вырос до '+p.ovr+'.','squad',{devPage:'development',devPid:p.id,club:p.club});
+      }
+    }
+    finishDevelopment(p,y){
+      const c=this.curve(p),mins=p.st.mins+p.cst.mins,goal=this.devGoal(p);
+      const games=p.st.apps+p.cst.apps,avg=this.devRating(p),hurt=p.devInj||0;
+      const enough=mins>=goal&&games>=5,ready=mins>=goal*.56&&games>=4;
+      const chance=k=>this.devRoll(p,k,y),base=p.devStart??p.ovr,old=p.pot;
+      let d=0,reason=0;
+      const late=c.type===2&&p.age>=c.peak-5&&p.age<c.peak;
+      const young=p.age<c.peak,pro=p.pers==='pro',mentor=p.tutored===y;
+      if(p.age+1>=c.fade){
+        const years=p.age+1-c.fade;
+        const loss=FM.clamp(Math.floor(.58+years*.45+chance(60)*1.48+(hurt>=65?.65:0)-(pro?.41:0)-(enough?.31:0)),0,4);
+        for(let i=0;i<loss&&p.ovr>30;i++){p.ovr--;this.varySkills(p,false,y);}
+        p.progress=0;p.pot=p.ovr;reason=7;
+      }else{
+        const ceiling=young?97:Math.min(97,p.ovr+3);
+        if(enough&&avg>=7.15){
+          d=young?2+Math.floor(chance(61)*3):1;
+          reason=1;
+        }else if(enough&&avg>=6.8){
+          d=young?1+(chance(62)<.29?1:0):chance(62)<.35?1:0;reason=d?2:0;
+        }else if(ready&&avg>=6.55&&late&&chance(63)<.44){
+          d=1+Math.floor(chance(64)*3);reason=6;
+        }else if(hurt>=70){
+          d=chance(65)<.6?-1:0;reason=4;
+        }else if((p.devGames||0)>=7&&mins<goal*.28&&hurt<35){
+          d=-(1+(chance(66)<(pro?.15:.45)?1:0));reason=3;
+        }else if(ready&&avg<6.12){
+          d=chance(67)<.68?-1:0;reason=5;
+        }else if(mentor&&young&&ready&&avg>=6.35&&chance(68)<.45){
+          d=1;reason=9;
+        }else if(!ready)reason=8;
+        if(!young&&d<=0&&old>p.ovr+1)d-=Math.ceil((old-p.ovr-1)*.35);
+        if(d>0&&old>=80)d=chance(69)<(old>=90?.19:old>=85?.33:.56)?1:0;
+        p.pot=FM.clamp(old+d,p.ovr,Math.max(old,ceiling));
+        if(p.pot===p.ovr)p.progress=0;
+      }
+      // Снимки хранятся компактно. На экране виден диапазон прогноза, не точное скрытое значение.
+      if(p.club||mins){
+        const hist=p.devHist||=[];
+        hist.push([y,base,p.ovr,p.pot,mins,Math.round(avg*100),reason,hurt,old,p.age]);
+        if(hist.length>8)hist.shift();
+      }
+      delete p.devRated;delete p.devMins;delete p.devInj;delete p.devGoal;delete p.devGames;
+    }
+    devReview(t,y){
+      const rows=this.squad(t).filter(p=>p.devHist?.at(-1)?.[0]===y).sort((a,b)=>{
+        const diff=p=>p.ovr-p.devHist.at(-1)[1];
+        return diff(b)-diff(a);
+      });
+      const up=rows.filter(p=>p.ovr>p.devHist.at(-1)[1]);
+      const stars=up.slice(0,3).map(p=>p.name+' +'+(p.ovr-p.devHist.at(-1)[1])).join(', ');
+      const riser=rows.find(p=>{const h=p.devHist.at(-1);return h[3]>h[8]&&[1,6].includes(h[6]);});
+      const bench=rows.filter(p=>p.age<=24&&p.devHist.at(-1)[6]===3);
+      let body='Рейтинг вырос у '+up.length+' из '+rows.length+' игроков. '+(stars?stars+'. ':'');
+      if(riser){
+        const h=riser.devHist.at(-1);
+        body+=FM.devReasons[h[6]]+' · '+riser.name+' провёл на площадке '+h[4]+' мин со средней оценкой '+(h[5]/100).toFixed(2).replace('.',',')+'. Новый прогноз пика '+this.estimate(riser).range+'. ';
+      }
+      if(bench.length)body+='Мало игровой практики — '+bench.slice(0,2).map(p=>p.name).join(', ')+'. Дай им больше минут или рассмотри аренду.';
+      this.msg('Развитие · итоги сезона',body,'squad',{devPage:'development',devPid:(riser||up[0]||bench[0])?.id,club:t.id});
+    }
+    scouting(){
+      const u=this.userTeam();
+      return u?u.observations||{}:{};
+    }
+    activeScouts(){
+      return Object.values(this.scouting()).filter(x=>!x.done).length;
+    }
+    observe(p){
+      if(!p||!this.players[p.id]||p.club===this.s.user||p.loan?.from===this.s.user||this.scouting()[p.id]||this.activeScouts()>=3)return false;
+      const all=this.userTeam().observations||={};
+      all[p.id]={start:this.s.date,due:FM.addDays(this.s.date,21),done:false};
+      return true;
+    }
+    stopObserving(p){
+      const o=this.scouting();
+      if(!o[p.id])return false;
+      delete o[p.id];return true;
+    }
+    updateScouts(){
+      const all=this.userTeam()?.observations;
+      if(!all)return;
+      for(const [id,q] of Object.entries(all)){
+        const p=this.players[id];
+        if(!p||p.club===this.s.user||p.loan?.from===this.s.user){delete all[id];continue;}
+        if(!q.done&&q.due<=this.s.date){
+          q.done=true;
+          this.msg('Отчёт скаута · '+p.name,'Наблюдение завершено. Прогноз пика '+this.estimate(p).range+'. '+FM.devNames[this.curve(p).type]+'.','transfer',{devPage:'scout',devPid:p.id,club:this.s.user});
+        }
+      }
+    }
+    // Знание клуба повышает точность. Шум фиксирован, просмотр карточки не даёт нового броска.
+    estimate(p){
+      const own=p.club===this.s.user||p.loan?.from===this.s.user;
+      const q=own?null:this.userTeam()?.observations?.[p.id];
+      const days=q?(q.done?21:FM.clamp(Math.floor((FM.parseDate(this.s.date)-FM.parseDate(q.start))/864e5),0,21)):0;
+      const stage=own?3:Math.floor(days/7);
+      const e=this.project(p,p.ovr,p.pot,p.age,stage);
+      return {...e,days,stage,own,known:stage>=2};
+    }
+    project(p,ovr,pot,age,stage){
+      const c=this.curve(p),veteran=age>=c.fade;
+      const width=[10,8,6,3][stage]+(age<=19?1:0);
+      const raw=(this.devRoll(p,71,0)+this.devRoll(p,72,0)-1);
+      const usual=FM.clamp((c.keeper?29:26)-age,0,10)*1.32;
+      const gap=Math.max(0,pot-ovr);
+      const predicted=Math.round(ovr+gap+(usual-gap)*[.43,.25,.12,.02][stage]+raw*width);
+      const mid=veteran?ovr:FM.clamp(predicted,ovr,Math.max(97,ovr));
+      const span=veteran?0:age>c.peak?Math.min(width,stage>=2?2:4):width;
+      const lo=Math.max(ovr,mid-span),hi=Math.min(Math.max(ovr,97),mid+span);
+      return {lo,hi,mid,range:lo===hi?String(lo):lo+'–'+hi};
+    }
+    potLabel(p,info=this.estimate(p)){
+      const c=this.curve(p);
+      if(p.age>=c.fade)return 'ветеран';
+      if(p.age>=c.peak&&info.mid-p.ovr<=2)return 'на пике';
+      const d=info.mid;
+      if(d>=85)return 'звёздный';
+      if(d>=78)return 'очень высокий';
+      if(d>=72)return 'высокий';
+      if(d>=65)return 'средний';
+      return info.mid-p.ovr>=10?'большой запас':info.mid-p.ovr>=5?'есть запас':'небольшой запас';
     }
 
     revalue(p) {
@@ -11185,6 +11546,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           const st = isLeague ? p.st : p.cst;
           st.apps++;
           st.mins += side.mins[pid] || 0;
+          if(side.mins[pid]>0&&Number.isFinite(r))p.devRated=(p.devRated||0)+Math.round((r-6.5)*10)*side.mins[pid];
           st.rsum += r;
           p.fit = Math.round(side.fitness[pid]);
           p.morale = FM.clamp(p.morale + (r >= 7.5 ? 4 : r < 6 ? -3 : 0), 10, 100);
@@ -11320,6 +11682,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const id in this.players) {
         const p = this.players[id];
         if (p.inj > 0) {
+          p.devInj=(p.devInj||0)+1;
           p.inj--;
           if(!p.inj){p.fit=Math.min(p.fit,p.rehab?88:76);p.rehab=false;p.diagnosis=null;}
           if (p.inj === 0 && p.club === s.user) this.msg('Восстановление', `${p.name} восстановился после травмы.`, 'squad');
@@ -11327,6 +11690,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         p.fit = Math.min(100, p.fit + (p.inj ? 3 : p.plan==='rest'?17:13));
       }
       if (monday) this.weekly();
+      this.updateScouts();
       this.clubDay();
       if (s.payments && s.payments.length) {
         for (const pay of s.payments.filter((x) => x.date <= s.date)) {
@@ -11364,6 +11728,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const from = this.teams[p.club];
       this.removeFromTeam(p);
       p.club = to.id;
+      if(to.observations)delete to.observations[p.id];
       to.players.push(p.id);
       p.loan = Object.assign({ from: from.id, start: this.s.date }, terms);
       p.listed = false;
@@ -11650,35 +12015,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           (t.fin.hist ||= []).push({d:s.date,m:t.money});
         }
       }
-      const recentFrom=FM.addDays(s.date,-14);
+      const recentFrom=FM.addDays(s.date,-35);
       for (const id in this.players) {
         const p = this.players[id];
-        // рост до 26 лет: чем моложе и чем дальше до потенциала, тем быстрее; без игровой практики — вдвое медленнее
-        const gap = p.pot - p.ovr;
-        const playing = p.lastPlayed>=recentFrom;
-        const base = p.age<=20?11:p.age<=23?8:p.age<=26?5:3;
-        const active=!p.inj&&!this.onStrike(p);
-        const focused=!!p.plan&&Object.hasOwn(FM.drills(p),p.plan);
-        if(focused && active && (p.skills?.[p.plan]||0)<3){
-          const drills=p.drills||={};
-          drills[p.plan]=(drills[p.plan]||0)+(p.train?5:playing?11:8);
-          if(drills[p.plan]>=100){
-            drills[p.plan]-=100;
-            const skills=p.skills||={};skills[p.plan]=(skills[p.plan]||0)+1;
-            if(p.club===s.user)this.msg('Индивидуальная тренировка',p.name+' освоил новый уровень. Бонус действует в матчах.','squad');
-          }
-        }
-        if(gap>0 && active && p.age<=30){
-          const intensity=p.plan==='growth'?1.55:p.plan==='rest'?.5:focused?.7:1;
-          const gain=Math.max(1,Math.round(base*intensity*(p.pers==='pro'?1.2:1)*(playing?1:.56)*Math.min(1,.35+gap/8)*(p.train?.65:1)));
-          p.progress=(p.progress||0)+gain;
-          if(p.plan==='growth')p.fit=Math.max(55,p.fit-5);
-          if(p.progress>=100){
-            p.progress-=100;p.ovr++;this.revalue(p);
-            if(p.club===s.user)this.msg('Прогресс • '+p.name,'Базовый рейтинг вырос до '+p.ovr+'.','squad');
-          }
-        }
-        else if (p.age >= 31 && Math.random() < 0.006 * (p.age - 30)) { p.ovr--; this.revalue(p); }
+        this.developWeek(p,recentFrom);
         p.morale+=(60-p.morale)*(p.pers==='pro'&&p.morale<60? .15:.1);
         if(p.pers==='ambitious'&&p.club&&p.ovr>=this.teamBaseOvr(this.teams[p.club])+6&&!p.listed){
           p.morale=Math.max(10,p.morale-1);
@@ -11791,7 +12131,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (rank <= 3) { k += 0.45; notes.push('один из лидеров команды'); } else if (rank <= 11) { k += 0.2; notes.push('игрок основы'); } else notes.push('не основной игрок');
       const left = p.contract - s.season;
       if (left <= 0) { k -= 0.4; notes.push('контракт истекает летом'); } else if (left === 1) { k -= 0.15; notes.push('контракт заканчивается через год'); } else if (left >= 3) k += 0.1;
-      if (p.age <= 22 && p.pot - p.ovr >= 8) { k += 0.15; notes.push('высокий потенциал'); }
+      if (p.age <= 22 && this.estimate(p).mid - p.ovr >= 8) { k += 0.15; notes.push('оценка перспектив'); }
       if (seller.money < 0) { k -= 0.15; notes.push('клубу нужны деньги'); } else if (seller.money > p.value * 4) k += 0.08;
       if (seller.league === buyer.league) { k += 0.1; notes.push('не хочет усиливать соперника'); }
       if (p.listed) { k -= 0.25; notes.push('выставлен на трансфер'); }
@@ -11920,7 +12260,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const group=candidates?(candidates.byPos.get(p.pos)||[]):this.squad(t).filter(q=>q.pos===p.pos).sort((a,b)=>b.ovr-a.ovr);
       const threshold={GK:1,DF:3,UN:5,FW:2}[p.pos]||3;
       const base=candidates?.base??this.teamBaseOvr(t), target=group[threshold-1]?.ovr||base;
-      const talent=p.age<23 && p.pot>=base+6;
+      const talent=p.age<23 && this.project(p,p.ovr,p.pot,p.age,1).mid>=base+6;
       if(!local&&near&&p.ovr<58)return 0;
       if(!local&&!near){
         if(loan||p.ovr<Math.max(74,base+3)||p.age>32||cur&&this.squadRank(p)>6)return 0;
@@ -12095,6 +12435,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       p.train = null;
       if (p.loan) { s.loans = (s.loans || []).filter((x) => x !== p.id); p.loan = null; }
       p.club = to.id;
+      if(to.observations)delete to.observations[p.id];
       to.players.push(p.id);
       p.wage=wage;
       p.contract = s.season + (years || FM.ri(2, 4));
@@ -13150,6 +13491,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   function go(target) {
     if (target === 'review') return reviewModal();
     const [tab, sub] = target.split(':');
+    UI.devOpen=tab==='squad'&&sub==='development';
+    if(!UI.devOpen)UI.devFilter='all';
     if(UI.tab==='squad' && tab!=='squad')save();
     UI.tab = tab;
     UI.sel = null;
@@ -13199,7 +13542,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       </div></div>
       <nav class="mainnav">${NAV.map((id) => `<button data-tab="${id}" class="${UI.tab === id ? 'on' : ''}"><span class="ni">${icon(TAB_ICONS[id])}${id === 'inbox' && unread ? `<span class="dot">${unread}</span>` : ''}</span><span>${NAV_NAME[id] || esc(TABS.find((t) => t[0] === id)[1])}</span></button>`).join('')}
         <button class="more" id="more"><span class="ni">${icon('dots')}</span><span>Ещё</span></button></nav>
-      ${UI.tab !== 'home' ? `<div class="crumb"><button class="back" data-tab="home">‹</button><div><h1>${esc(title)}</h1>${TAB_HINTS[UI.tab] ? `<div class="crumb-hint">${TAB_HINTS[UI.tab]}</div>` : ''}</div></div>` : ''}
+      ${UI.tab !== 'home' ? `<div class="crumb"><button class="back" data-tab="${UI.tab==='squad'&&UI.devOpen?'squad':'home'}">‹</button><div><h1>${UI.tab==='squad'&&UI.devOpen?'Штаб развития':esc(title)}</h1>${(UI.tab!=='squad'||!UI.devOpen)&&TAB_HINTS[UI.tab] ? `<div class="crumb-hint">${TAB_HINTS[UI.tab]}</div>` : ''}</div></div>` : ''}
       <main id="main"></main>
       <div class="drawer hidden" id="drawer"><nav>
         <div class="drawer-head">${badge(u)}<div><b>${esc(u.name)}</b><div class="small muted">${esc(s.manager)} · ${esc(s.leagues[u.league].name)}</div></div><button class="dh-exit" data-exit title="Выйти в главное меню" aria-label="Выйти в главное меню">${icon('exit')}</button></div>
@@ -13537,15 +13880,15 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${q?`<div class="mentor-pair"><b data-player="${q.senior}">${esc(P(q.senior).name)}</b><span>→</span><b data-player="${q.junior}">${esc(P(q.junior).name)}</b></div>
         <div class="mentor-track">${Array.from({length:6},(_,i)=>`<i class="${i<q.weeks?'done':''}"></i>`).join('')}</div>
         <p class="small">${q.weeks} из 6 нед. · ${G.mentorStatus(t)||'Идут тренировки'}</p>`:''}
-      <p class="small muted">За 6 недель с наставником молодой игрок получит +1 к рейтингу в пределах потенциала и +5 к морали. Один курс на игрока за сезон.</p>
-      ${q?'<button class="btn sm" id="mentor-stop">Прервать курс</button>':ready?'<button id="mentor-open" class="btn sm">Подобрать пару</button>':`<p class="small warn">${pool.senior.length?'Нужен игрок до 23 лет включительно с запасом потенциала.':'Нужен наставник от 28 лет либо лидер или профессионал от 25 лет.'} Оба должны быть готовы тренироваться.</p>`}</section>`;
+      <p class="small muted">За 6 недель с наставником молодой игрок получит +1 к базе или навыку при достижении потолка, а также +5 к морали. Один курс на игрока за сезон.</p>
+      ${q?'<button class="btn sm" id="mentor-stop">Прервать курс</button>':ready?'<button id="mentor-open" class="btn sm">Подобрать пару</button>':`<p class="small warn">${pool.senior.length?'Нужен игрок до 23 лет включительно, который ещё не проходил курс в этом сезоне.':'Нужен наставник от 28 лет либо лидер или профессионал от 25 лет.'} Оба должны быть готовы тренироваться.</p>`}</section>`;
   }
   function mentorChooser(){
     const G=g(),pool=G.mentorPool();
     const options=ps=>ps.map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.age} г. · ${FM.POS_RU[p.pos]} ${p.ovr} · ${FM.PERS[p.pers||'calm'][0]}</option>`).join('');
     const el=modal(`<section class="role-modal"><div class="label">Раздевалка · 6 недель</div><h2>Наставничество</h2>
       <label class="role-field"><b>Наставник</b><select id="mentor-senior">${options(pool.senior)}</select><small>От 28 лет. Лидер или профессионал — от 25 лет.</small></label>
-      <label class="role-field"><b>Ученик</b><select id="mentor-young">${options(pool.young)}</select><small>До 23 лет включительно, с запасом потенциала.</small></label>
+      <label class="role-field"><b>Ученик</b><select id="mentor-young">${options(pool.young)}</select><small>До 23 лет включительно.</small></label>
       <p class="small muted">При травме, забастовке или переходе на восстановление занятия приостанавливаются. При уходе одного из игроков курс завершается досрочно.</p>
       <button class="btn primary" id="mentor-start">Начать занятия</button></section>`);
     el.querySelector('#mentor-start').onclick=()=>{if(G.mentorStart(+el.querySelector('#mentor-senior').value,+el.querySelector('#mentor-young').value)){closeModal();save();render();}};
@@ -13658,16 +14001,188 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     save();
   }
 
+  // Штаб развития и отчёты скаута. Наружу выводим только оценку клуба.
+  function devPhase(p,info=g().estimate(p)){
+    const c=g().curve(p);
+    if(p.age>=c.fade)return 'Ветеран';
+    if(p.age>=c.peak)return 'На пике';
+    if(!info.known)return 'Профиль уточняется';
+    return FM.devNames[c.type];
+  }
+  function devMeter(n,limit=100,theme=''){
+    const value=FM.clamp(100*n/Math.max(1,limit),0,100);
+    return `<span class="dv-meter ${theme}"><i style="width:${value}%"></i></span>`;
+  }
+  function devLevel(p,e){
+    const base=g().teamBaseOvr(g().userTeam()),d=e.mid-base;
+    if(p.age>=g().curve(p).fade)return 'Опытный игрок';
+    if(d>=9)return 'Может стать лидером';
+    if(d>=3)return 'Претендент на основу';
+    if(d>=-3)return 'Уровень ротации';
+    return 'Дальний резерв';
+  }
+  function devOptions(p){
+    return [['balanced','Баланс'],['growth','Усиленный'],['rest','Восстановление'],...Object.entries(FM.drills(p))].map(([k,v])=>{
+      const max=(p.skills?.[k]||0)>=FM.drillCap;
+      return `<option value="${k}" ${p.plan===k?'selected':''} ${max?'disabled':''}>${v}${max?' · максимум':''}</option>`;
+    }).join('');
+  }
+  function devReason(p,w){
+    const G=g(),c=G.curve(p);
+    if(p.inj)return 'Восстановление после травмы. Занятия возобновятся через '+p.inj+' дн.';
+    if(G.onStrike(p))return 'Игрок бастует. Сначала обсуди с ним условия возвращения.';
+    if(p.age+1>=c.fade)return 'Следи за нагрузкой и давай регулярные минуты. Тренируй видение площадки и принятие решений.';
+    if(p.plan==='rest')return 'Сейчас важнее восстановить силы. После отдыха верни обычный план.';
+    if(p.fit<75)return 'Накопилась усталость. Дай отдохнуть или сократи смены.';
+    if(p.age<=24&&p.devMins?.length>=3&&w.practice<.45)return p.pos==='GK'?'Нужны матчи в воротах. Дай старт в кубке или подбери аренду.':'Мало игровых минут. Дай место во второй четвёрке или поищи аренду.';
+    if(p.train)return 'Переучивание на другую позицию замедляет рост. Заверши его до усиленного цикла.';
+    if(w.load<.93)return 'Этот чемпионат уже даёт мало сложных матчей. Для развития полезна практика уровнем выше.';
+    if(w.focus)return 'Индивидуальные занятия улучшают навык даже на пике карьеры. Регулярные выходы ускоряют обучение.';
+    if(!w.gain)return 'Рост базы остановился. Сосредоточься на отдельном навыке. Итоги сезона могут изменить прогноз.';
+    if(p.morale<46)return 'Низкая мораль мешает тренировкам. Поговори с игроком о его роли.';
+    if(p.age<=23&&p.tutored!==G.s.season&&!G.userTeam().mentor&&G.mentorPool().senior.length)return 'Для дополнительного прогресса подбери наставника на шесть недель в раздевалке.';
+    if(w.practice>.9)return 'Практики достаточно. Теперь важны качество игры и восстановление между матчами.';
+    return c.type===2?'Пик ожидается позже. Сохраняй регулярные выходы и следи за прогрессом по сезонам.':'Регулярная практика ускоряет рост. Даже короткие смены полезны, когда их несколько за матч.';
+  }
+  function devHistory(p,info){
+    const G=g(),hist=p.devHist||[];
+    if(!hist.length)return '<p class="dv-note">График рейтинга и прогноза появится после первых итогов сезона с этой версией.</p>';
+    const rows=hist.map(([y,begin,ovr,pot,mins,rt,reason,hurt,old,age])=>({y,begin,ovr,mins,rt,reason,hurt,
+      forecast:G.project(p,ovr,pot,age+1,info.stage)}));
+    const first=hist[0],series=[{y:first[0],ovr:first[1],forecast:G.project(p,first[1],first[8],first[9],info.stage)},...rows];
+    const low=Math.min(...series.map(x=>x.ovr))-2,high=Math.max(...series.map(x=>x.forecast.hi))+2;
+    const px=i=>30+480*i/(series.length-1),py=v=>Math.round(111-(v-low)/(high-low)*89);
+    const points=key=>series.map((r,i)=>px(i)+','+py(key?r.forecast[key]:r.ovr));
+    const band=points('hi').concat(points('lo').reverse()).join(' ');
+    return `<details class="dv-history"><summary>История развития · ${rows.length} сез. <span>${first[1]} → ${rows.at(-1).ovr}</span></summary>
+      <svg viewBox="0 0 540 139" role="img" aria-label="Базовый рейтинг и прогнозируемый диапазон по сезонам">
+        <polygon points="${band}" fill="#70a8ff2b"/><polyline fill="none" stroke="#88b8ff" stroke-width="1.7" stroke-dasharray="5 4" points="${points('mid').join(' ')}"/>
+        <polyline fill="none" stroke="#56edb2" stroke-width="2.7" points="${points().join(' ')}"/>
+        ${series.map((r,i)=>`<g text-anchor="middle" font-size="12" font-weight="700"><circle cx="${px(i)}" cy="${py(r.ovr)}" fill="#56edb2" r="4"/><text x="${px(i)}" y="${py(r.ovr)-8}" fill="white">${r.ovr}</text><text x="${px(i)}" y="131" fill="#b9c9eb">${i?r.y+1:'Старт'}</text></g>`).join('')}
+      </svg>
+      <div class="dv-note"><b class="good">● База</b>　<span style="color:#91bfff">▬ Прогноз пика</span> · Прошлые сезоны оценены с текущей точностью скаута.</div>
+      ${rows.reverse().map(r=>`<div class="dv-line"><b>${r.y}/${String(r.y+1).slice(-2)}</b><span>${r.begin} → ${r.ovr}</span><b>${r.forecast.range}</b><span>${r.mins} мин · ${r.rt?(r.rt/100).toFixed(2).replace('.',','):'—'}</span><span>${FM.devReasons[r.reason]}${r.hurt?' · травмы '+r.hurt+' дн.':''}</span></div>`).join('')}
+    </details>`;
+  }
+  function devScoutButton(p){
+    const G=g(),q=G.scouting()[p.id],full=G.activeScouts()>=3;
+    return `<button class="btn sm ${q?'':'primary'}" data-scout="${p.id}" ${!q&&full?'disabled':''}>${q?(q.done?'Убрать отчёт':'Остановить наблюдение'):full?'Все 3 скаута заняты':'Наблюдать · 21 день'}</button>`;
+  }
+  function devPanel(p,mine){
+    const G=g(),info=G.estimate(p),c=G.curve(p),w=G.devWork(p);
+    const mins=p.st.mins+p.cst.mins,goal=G.devGoal(p),avg=G.devRating(p);
+    const phase=devPhase(p,info),scout=G.scouting()[p.id],next=p.age<c.fade;
+    const start=p.devStart??p.ovr,change=p.ovr-start;
+    const accuracy=info.own?'Оценка штаба':['Предварительно','Первый отчёт','Уточнено','Полный отчёт'][info.stage];
+    const peak=p.age>=c.fade?'Опыт и чтение игры':p.age>=c.peak?'Пик формы':'Пик около '+(c.peak-1)+'–'+(c.peak+1)+' лет';
+    const projection=next?'Прогноз пика':'Текущий уровень';
+    const games=p.st.apps+p.cst.apps;
+    const goalLine=mins<goal?'До цели ещё '+(goal-mins)+' мин':games<5?'Нужно провести 5 матчей':'Цель по минутам выполнена';
+    const eligible=mins>=goal&&games>=5&&p.age+1<c.fade;
+    const marker=eligible&&avg>=7.15?'Возможен прорыв':eligible&&avg>=6.8?'Шанс повысить прогноз':games+' матч. · лига и кубки';
+    const point=eligible&&avg>=6.8?7.15:6.8;
+    const skill=w.focus?FM.drills(p)[p.plan]:'';
+    const latest=p.devHist?.at(-1);
+    return `<section class="dv-card">
+      <div class="dv-top"><div><div class="label">${projection} · ${accuracy}</div><b class="dv-peak">${info.range}</b><span>${devLevel(p,info)}</span></div>
+        <div class="dv-right"><b>${phase}</b><span>${info.known?peak:'Точность вырастет за три недели'}</span></div></div>
+      <div class="dv-bar"><i style="width:${p.ovr}%"></i><b style="left:${info.lo}%;width:${Math.max(.7,info.hi-info.lo)}%"></b></div>
+      <div class="dv-axis"><span>База ${p.ovr} ${change?' · '+delta(change)+' за сезон':''}</span><span>${p.age+1>=c.fade?'Задача на сезон · сохранить форму':'Прогноз меняется по итогам сезона'}</span></div>
+      ${info.own?`<div class="dv-metrics"><div><small>Игровое время</small><b>${mins} / ${goal} мин</b>${devMeter(mins,goal)}<small>${goalLine}</small></div>
+        <div><small>Оценка по минутам</small><b>${avg?avg.toFixed(2).replace('.',','):'—'} <small>/ ${point.toFixed(2).replace('.',',')}</small></b>${devMeter(avg,point,'blue')}<small>${marker}</small></div>
+        <div><small>Темп развития</small><b>${w.gain?'+'+w.gain+'% в нед.':'Пауза'}</b>${devMeter(p.progress||0)}<small>${w.gain?'Около '+Math.ceil((100-(p.progress||0))/w.gain)+' нед. до +1':'Навыки развиваются отдельно'}</small></div></div>
+        ${skill?`<div class="dv-skill"><b>${esc(skill)} · +${p.skills?.[p.plan]||0} / 5</b> ${devMeter(p.drills?.[p.plan]||0)}<span>${p.drills?.[p.plan]||0}% до +1</span></div>`:''}
+        <div class="dv-note">${mine?esc(devReason(p,w)):'В аренде. За план тренировок отвечает принимающий клуб.'}</div>
+        <details class="dv-help"><summary>От чего зависит рост</summary>${p.devMins?.length?'Последние '+p.devMins.length+' матч.':'С начала сезона'} · ${w.recent.toFixed(1).replace('.',',')} мин в среднем. Учитываются уровень лиги, игровое время, готовность, характер и настроение. ${p.age+1>=c.fade?'На этом этапе карьеры игровая практика помогает замедлить возрастной спад.':'Если выполнить цель по минутам и сыграть хотя бы 5 матчей, оценка от 6,80 даёт шанс повысить потенциал. При 7,15 и выше возможен прорыв.'} Травмы и недостаток практики мешают росту.</details>`:
+        `<div class="dv-observe"><div>${scout?(scout.done?'Наблюдение завершено':info.days+' / 21 дн. · до '+FM.fmtDate(scout.due)):'Свободно скаутов · '+(3-G.activeScouts())+' из 3'}${scout?devMeter(info.days,21,'blue'):''}</div>${devScoutButton(p)}</div>
+        <div class="dv-note">${info.known?devScoutingTip(p,info):'Наблюдение уточняет диапазон раз в 7 дней. Через 14 дней скаут определит тип развития.'}</div>`}
+      ${latest&&[1,3,4,5,6,9].includes(latest[6])?`<div class="dv-event"><b>${FM.devReasons[latest[6]]} · ${latest[0]}/${String(latest[0]+1).slice(-2)}</b><span>${latest[1]} → ${latest[2]} · ${latest[4]} мин${latest[5]?' · оценка '+(latest[5]/100).toFixed(2).replace('.',','):''}</span></div>`:''}
+      ${devHistory(p,info)}
+    </section>`;
+  }
+  function devScoutingTip(p,e){
+    const G=g(),a=FM.profile(p),keys=Object.keys(FM.drills(p)).sort((x,y)=>a[y]-a[x]);
+    const gap=e.mid-p.ovr,base=G.teamBaseOvr(G.userTeam());
+    const verdict=p.age>=G.curve(p).fade?'Подойдёт на короткий срок.':p.ovr>=base+3?'Готов бороться за старт.':
+      gap>=9&&e.mid>=base+4?'Перспективен, если сможешь дать ему минуты.':e.hi<base?'Даже верхняя оценка ниже уровня состава.':'Сравни с игроками ротации на этой позиции.';
+    return verdict+' Сильная сторона · '+FM.drills(p)[keys[0]].toLowerCase()+'. Зона роста · '+FM.drills(p)[keys.at(-1)].toLowerCase()+'.';
+  }
+  function bindDevScouts(el,reopen){
+    el.querySelectorAll('[data-scout]').forEach(b=>b.onclick=evt=>{
+      evt.stopPropagation();const G=g(),p=P(+b.dataset.scout);
+      if(!p)return;
+      const remove=!!G.scouting()[p.id];
+      if(!(remove?G.stopObserving(p):G.observe(p)))return;
+      save();render();if(reopen)playerModal(p.id);
+      toast(remove?'Наблюдение снято':'Скаут начал наблюдение · '+esc(p.name));
+    });
+  }
+  function devScoutDesk(G){
+    const cards=Object.entries(G.scouting()).filter(([id])=>P(id)).sort((a,b)=>a[1].done-b[1].done||b[1].due.localeCompare(a[1].due));
+    const active=G.activeScouts();
+    return `<section class="dv-desk"><div class="dv-banner"><div><div class="label">Трансферный отдел</div><h2>Скаутинг</h2><p>Открой карточку игрока другого клуба и нажми «Наблюдать». За 21 день скаут уточнит прогноз и определит тип развития.</p></div>
+      <div class="dv-score"><b>${active} / 3</b><span>Занято скаутов</span></div></div>
+      <div class="row"><button class="btn sm" data-view="search">Поиск игроков</button><span class="grow"></span><span class="small muted">Готовых отчётов · ${cards.length-active}</span></div>
+      <div class="dv-scoutgrid">${cards.map(([id,q])=>{
+        const p=P(id),e=G.estimate(p);
+        return `<article class="card"><div class="row">${pos(p.pos)}<b class="grow" data-player="${id}">${esc(p.name)}</b>${ovr(p.ovr)}</div>
+          <div class="small muted">${p.club?esc(T(p.club).name):'Свободный агент'} · ${p.age} г. · ${FM.money(p.value)}</div>
+          <div class="dv-top"><div><span class="label">Прогноз пика</span><b class="dv-peak">${e.range}</b></div><div class="dv-right"><b>${devPhase(p,e)}</b><span>${devLevel(p,e)}</span></div></div>
+          <div class="small">${q.done?'Отчёт готов':e.days+' / 21 дн. · до '+FM.fmtDate(q.due)}</div>${devMeter(e.days,21,'blue')}
+          <p>${e.known?devScoutingTip(p,e):'Скаут собирает данные. Профиль развития откроется на 14-й день.'}</p>
+          <div class="row"><button class="btn sm" data-player="${id}">Карточка</button>${devScoutButton(p)}</div></article>`;
+      }).join('')}</div>
+      ${cards.length?'':'<div class="card muted">Пока никто не на просмотре. Начни с подборки «Таланты до 21» в поиске игроков.</div>'}</section>`;
+  }
+  function development(main){
+    const G=g(),u=G.userTeam(),filter=UI.devFilter||'all';
+    const list=G.squad(u).concat((G.s.loans||[]).map(P).filter(p=>p?.loan?.from===u.id&&p.club!==u.id));
+    const rows=list.map(p=>({p,e:G.estimate(p),w:G.devWork(p),change:p.ovr-(p.devStart??p.ovr),mins:p.st.mins+p.cst.mins,goal:G.devGoal(p)}));
+    const need=r=>r.p.age<=24&&r.p.devMins?.length>=3&&r.w.practice<.45&&!r.p.inj;
+    const young=rows.filter(r=>r.p.age<=23).length;
+    const growth=rows.filter(r=>r.change>0).length;
+    const filtered=rows.filter(r=>filter==='u23'?r.p.age<=23:filter==='need'?need(r):filter==='loan'?!!r.p.loan:true);
+    const sort=UI.devSort||'forecast';
+    filtered.sort((a,b)=>(sort==='change'?b.change-a.change:sort==='speed'?b.w.gain-a.w.gain:sort==='age'?a.p.age-b.p.age:
+      sort==='gap'?b.e.mid-b.p.ovr-(a.e.mid-a.p.ovr):b.e.mid-a.e.mid)||b.p.ovr-a.p.ovr);
+    const counts=rows.filter(need).length;
+    main.innerHTML=`<section class="dv-desk"><div class="dv-banner dv-team" style="--dvc:${glow(u)}">
+      ${badge(u,'lg')}<div class="grow"><div class="label">${esc(u.name)} · ${seasonLabel(G.s)}</div><h2>Развитие игроков</h2><p>Нажми на имя, чтобы открыть прогноз штаба, цели и историю развития.</p></div>
+      ${[[young,'23 года и младше'],[growth,'Прибавили'],[counts,'Мало минут']].map(([n,k])=>`<div class="dv-score"><b>${n}</b><span>${k}</span></div>`).join('')}</div>
+      <div class="row"><button class="btn sm" id="dv-out">← К составу</button>
+      <div class="seg">${[['all','Все'],['u23','Молодёжь'],['need','Мало минут'],['loan','Аренда']].map(([k,v])=>`<button data-dv-filter="${k}" class="${k===filter?'on':''}">${v}</button>`).join('')}</div><span class="grow"></span>
+      <select aria-label="Сортировка развития" id="dv-sort">${[['forecast','Прогноз пика'],['gap','Запас роста'],['change','Прогресс за сезон'],['speed','Темп развития'],['age','Возраст']].map(([k,n])=>`<option value="${k}" ${sort===k?'selected':''}>${n}</option>`).join('')}</select>
+      <button class="btn sm" data-go="room">Наставничество</button></div>
+      <div class="dv-grid">
+        <div class="dv-row dv-cols"><span>Игрок</span><span>База · Δ</span><span>Прогноз пика</span><span>Минуты · цель</span><span>До +1 к базе</span><span>План развития</span></div>
+        ${filtered.map(({p,e,w,change,mins,goal})=>{
+          const other=p.club!==u.id,flag=other?'В аренде':p.inj?'Травма':need({p,w})?'Мало минут':p.loan?'Арендован':devPhase(p,e);
+          return `<div class="dv-row"><button class="dv-name" data-player="${p.id}">${pos(p.pos)}<span><b>${esc(p.name)}</b><small class="${p.inj?'bad':need({p,w})?'warn':''}">${p.age} г. · ${flag}</small></span></button>
+            <div><small>База</small>${ovr(p.ovr)} <span class="${change<0?'bad':'good'}">${change?delta(change):''}</span></div>
+            <div><small>Прогноз</small><b class="dv-range">${e.range}</b></div>
+            <div><small>Минуты</small>${mins} / ${goal}${devMeter(mins,goal,'blue')}</div>
+            <div><small>До +1</small>${w.gain?(p.progress||0)+'% <span class="muted">· +'+w.gain+'% за нед.</span>':'Пауза'}${devMeter(p.progress||0)}</div>
+            <div>${other?esc(T(p.club).name):`<select aria-label="План развития ${esc(p.name)}" data-dv-plan="${p.id}">${devOptions(p)}</select>`}</div>
+            </div>`;
+        }).join('')||'<div class="card muted">В этой группе пока нет игроков.</div>'}
+      </div><div class="dv-note">Δ показывает изменение базы с начала наблюдений в этом сезоне. Прогноз отражает текущую оценку штаба. Игровое время и качество выступлений меняют перспективы.</div></section>`;
+    main.querySelector('#dv-out').onclick=()=>go('squad');
+    main.querySelector('[data-go="room"]').onclick=()=>go('room');
+    main.querySelector('#dv-sort').onchange=e=>{UI.devSort=e.target.value;render();};
+    main.querySelectorAll('[data-dv-filter]').forEach(x=>x.onclick=()=>{UI.devFilter=x.dataset.dvFilter;render();});
+    main.querySelectorAll('[data-dv-plan]').forEach(x=>x.onchange=()=>{const p=P(x.dataset.dvPlan);if(p.club!==u.id)return;p.plan=x.value;save();render();});
+  }
+
   function playerPlan(p,mine){
     const G=g(),r=G.ratingParts(p);
     const skills=Object.entries(FM.drills(p));
     const drill=skills.find(([k])=>p.plan===k);
-    const details=drill?'За занятиями закреплён навык «'+drill[1]+'». Рост базы −30%. Опыт навыка '+((p.skills?.[p.plan]||0)>=3?'максимальный':(p.drills?.[p.plan]||0)+'%')+'.':'';
+    const details=drill?'За занятиями закреплён навык «'+drill[1]+'». Рост базы −30%. Опыт навыка '+((p.skills?.[p.plan]||0)>=FM.drillCap?'максимальный':(p.drills?.[p.plan]||0)+'%')+'.':'';
     return `<div class="rm-plan"><div class="row"><b>На матч ${ovrCell(p)}</b><span class="small muted">База ${p.ovr} · форма ${delta(r.form)} · мораль ${delta(r.mood)} · трибуны ${delta(r.fans)}</span>${mine?'<button class="btn sm" id="rm-chat">Чат</button>':''}</div>
-      ${mine?`<div class="row"><label>План развития <select id="rm-plan">${[['balanced','Баланс'],['growth','Усиленный'],['rest','Восстановление'],...skills].map(([k,v])=>`<option value="${k}" ${p.plan===k?'selected':''}>${v}</option>`).join('')}</select></label>
-      <span class="grow">${p.pot>p.ovr&&p.age<=30?`До +1 к базе · ${p.progress||0}%<div class="bar"><i style="width:${p.progress||0}%;background:var(--good)"></i></div>`:'Потенциал достигнут'}</span></div>
-      <small class="muted">${p.inj||G.onStrike(p)?'Тренировки приостановлены.':drill?details:p.plan==='growth'?'Рост быстрее на 55%. Готовность −5 за неделю при развитии.':p.plan==='rest'?'Восстановление +17 в день. Рост вдвое медленнее.':'Практика за последние две недели ускоряет рост. Переучивание замедляет его.'}</small>
-      <div class="small">${skills.filter(([k])=>p.skills?.[k]).map(([k,label])=>label+' +'+p.skills[k]+'/3').join(' · ')||'Можно прибавить до 3 пунктов к каждому навыку.'}</div>
+      ${mine?`<div class="row"><label>План развития <select id="rm-plan">${devOptions(p)}</select></label>
+      <span class="grow">${G.devWork(p).gain?`До +1 к базе · ${p.progress||0}%`:'Индивидуальный план'}</span></div>
+      <small class="muted">${p.inj||G.onStrike(p)?'Тренировки приостановлены.':drill?details:p.plan==='growth'?'Темп +55% до недельного лимита. Готовность −5 за неделю при развитии.':p.plan==='rest'?'Восстановление +17 в день. Рост вдвое медленнее.':'Регулярные минуты в последних шести матчах ускоряют рост. Переучивание замедляет его.'}</small>
+      <div class="small">${skills.filter(([k])=>p.skills?.[k]).map(([k,label])=>label+' +'+p.skills[k]+'/5').join(' · ')||'Можно прибавить до 5 пунктов к каждому навыку.'}</div>
       ${p.inj?`<div class="row">${esc(p.diagnosis||'Травма')} · до ${FM.fmtDate(FM.addDays(G.s.date,p.inj))} ${p.rehab?' • курс начат':`<button id="rm-rehab" class="btn sm">Реабилитация −20% срока · ${FM.money(G.rehabCost(p))}</button>`}</div>`:''}
       ${G.onStrike(p)?`<p class="bad">Забастовка до ${FM.fmtDate(p.strikeUntil)}. Обсудите игровое время в чате.</p>`:''}`:''}</div>`;
   }
@@ -14306,6 +14821,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
 
   function viewSquad(main) {
+    if(UI.devOpen)return development(main);
     const G=g(),club=G.userTeam(),sheet=G.unitSheet(club);
     const u=sheet?{...club,manualLineup:true,lineup:sheet.lineup,bench:sheet.bench,formation:sheet.shape,tactics:sheet.units.lines[0]}:club;
     if(sheet)UI.sel=null;
@@ -14332,7 +14848,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // подходящие на выбранную позицию — наверх списка
     if (selSlot) sq.sort((a, b2) => (G.isAvailable(b2) - G.isAvailable(a)) || FM.pfit(b2, selSlot) - FM.pfit(a, selSlot) || b2.ovr - a.ovr);
     const segBtns = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button data-t="${key}" data-v="${v}" class="${t[key] === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-    main.innerHTML = `<div class="q-entry row" style="--qc:${glow(u)}">${badge(u,'md')}<div class="grow"><b>Игровые четвёрки${sheet?' · '+FM.cohesion(u,sheet.units.lines[0].ids)+'% сыгранности первой':''}</b><div class="small muted">${unitSummary(sheet,club)}</div></div><button id="unit-open" class="btn ${sheet?'':'primary'}">${sheet?'Настроить четвёрки':'Игровые четвёрки'}</button></div><div class="squad-layout">
+    main.innerHTML = `<div class="q-entry row" style="--qc:${glow(u)}">${badge(u,'md')}<div class="grow"><b>Игровые четвёрки${sheet?' · '+FM.cohesion(u,sheet.units.lines[0].ids)+'% сыгранности первой':''}</b><div class="small muted">${unitSummary(sheet,club)}</div></div><button class="btn" data-go="squad:development" id="dv-entry">Развитие</button><button id="unit-open" class="btn ${sheet?'':'primary'}">${sheet?'Настроить четвёрки':'Игровые четвёрки'}</button></div><div class="squad-layout">
       <div>
         <div class="card" style="margin-bottom:14px">
           <div class="row" style="margin-bottom:10px"><select id="formation" ${sheet?"disabled":""}>${Object.keys(FM.FORMATIONS).map((f) => `<option ${f === u.formation ? 'selected' : ''}>${f}</option>`).join('')}</select>
@@ -14380,6 +14896,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       </table></div><div class="small muted" style="padding:10px">${sheet?'Нажмите на позицию для настройки четвёрки или на имя в списке для просмотра игрока.':'Нажмите на позицию на поле или на скамейке, затем на игрока. Без выбора позиции откроется карточка игрока.'} «*» — сгенерированный игрок.</div></div>
     </div>`;
     main.querySelector('#roles-squad').onclick=roleChooser;
+    main.querySelector('#dv-entry').onclick=()=>go('squad:development');
     main.querySelector('#unit-open').onclick=()=>openUnits();
     main.querySelectorAll('[data-gp]').forEach(x=>x.onchange=()=>{gpChange(club,sheet,x.dataset.gp,+x.value);render();});
     main.querySelector('#formation').onchange = (e) => {
@@ -14786,9 +15303,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="band-big"><span class="label">Запас по зарплатам</span><b class="${room < 0 ? 'bad' : 'good'}">${room >= 0 ? '+' : ''}${FM.money(room)}<small>/нед</small></b></div>
         <div class="band-meter"><span class="label">Заявка — ${n} из 24</span><div class="meter"><i class="${n >= 24 ? 'bad' : n >= 22 ? 'warn' : 'good'}" style="width:${Math.min(100, (n / 24) * 100)}%"></i></div></div>
       </div>
-      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['talks','Переговоры'+(bids.length+talks.length?' · '+(bids.length+talks.length):'')], ['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
+      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['scout','Скаутинг'+(G.activeScouts()?' · '+G.activeScouts()+'/3':'')], ['talks','Переговоры'+(bids.length+talks.length?' · '+(bids.length+talks.length):'')], ['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
     let body = '';
-    if (view === 'search') {
+    if(view==='scout')body=devScoutDesk(G);
+    else if (view === 'search') {
       const preset = f.preset || 'all';
       let list = Object.values(G.players).filter((p) => p.club !== u.id);
       if (f.name) list = list.filter((p) => p.name.toLowerCase().includes(f.name.toLowerCase()));
@@ -14807,14 +15325,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (f.realOnly) list = list.filter((p) => !p.gen);
       if (f.expiring) list = list.filter((p) => p.club && p.contract <= s.season && !p.pre);
       if (f.afford) list = list.filter((p) => p.value <= Math.max(0, u.money));
-      if (f.young) list = list.filter((p) => p.pot - p.ovr >= 6);
-      const k = UI.sortKey, d = UI.sortDir;
-      // при равенстве — по рейтингу (сильнее выше), затем по имени: порядок не «прыгает»
-      // потенциал — по оценке, как она написана: звёздный → очень высокий → высокий → средний → невысокий → уже раскрыт;
-      // внутри одной оценки — у кого потолок выше
-      const PR = { 'ветеран':0, 'звёздный': 7, 'очень высокий': 6, 'высокий': 5, 'средний': 4, 'невысокий': 3, 'раскрыт': 2, 'на пике': 1, 'на спаде': 0 };
-      const pk = new Map();
-      const val = k === 'pot' ? (p) => { let v = pk.get(p); if (v == null) pk.set(p, v = PR[G.potLabel(p)] * 100 + p.pot); return v; } : (p) => p[k];
+      const pk=new Map();
+      const rank=p=>{let v=pk.get(p.id);if(v==null){v=G.estimate(p).mid;pk.set(p.id,v);}return v;};
+      if(f.young)list=list.filter(p=>rank(p)-p.ovr>=6);
+      const k=UI.sortKey,d=UI.sortDir;
+      const val=k==='pot'?rank:(p)=>p[k];
       list=orderMarket(G,list,k,d,val);
       const per=48, page=UI.tfPage=FM.clamp(UI.tfPage,0,Math.max(0,Math.ceil(list.length/per)-1));
       const shown = list.slice(page * per, page * per + per);
@@ -14846,8 +15361,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="tf-results">
           <div class="tf-bar"><span class="tf-found"><b>${list.length.toLocaleString('ru-RU')}</b> игроков</span><span class="grow"></span>
             ${UI.tfCards?`<div class="seg sm">${sortBtns}</div>`:''}<div class="seg sm"><button id="tf-list" class="${UI.tfCards ? '' : 'on'}">Список</button><button id="tf-cards" class="${UI.tfCards ? 'on' : ''}">Карточки</button></div></div>
-          ${UI.tfCards ? `<div class="card tight"><div class="fut-grid">${shown.map((p) => futMini(p, (p.club ? esc(T(p.club).name) : 'свободный агент')+'<br>'+traitChip(p), [[FM.money(p.value), `цена · потенциал ${G.potLabel(p)}`]])).join('')}</div></div>` : `<div class="card tight"><div class="tbl-wrap"><table class="lt tf-table"><tr><th></th>${th('name', 'Игрок', '')}<th>Клуб</th>${th('age', 'Возр')}${th('ovr', 'Рейт')}${th('pot', 'Потенциал')}${th('value', 'Цена')}</tr>
-            ${shown.map((p) => `<tr class="click" data-player="${p.id}"><td class="nowrap">${posAlt(p)}</td><td><span class="tf-name">${flag(p.nat)}${esc(p.name)}</span>${p.gen ? '<span class="gen">*</span>' : ''}${status(p)} ${traitChip(p)} ${rowTags(p)}</td><td>${p.club ? tname(T(p.club)) : '<span class="muted">свободный агент</span>'}</td><td class="num">${p.age}</td><td class="num">${ovr(p.ovr)}</td><td class="num small">${G.potLabel(p)}</td><td class="num"><b>${FM.money(p.value)}</b></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Никого не нашли — ослабьте фильтры.</td></tr>'}</table></div></div>`}
+          ${UI.tfCards ? `<div class="card tight"><div class="fut-grid">${shown.map((p) => futMini(p, (p.club ? esc(T(p.club).name) : 'свободный агент')+'<br>'+traitChip(p), [[FM.money(p.value), `цена · прогноз ${G.estimate(p).range}`]])).join('')}</div></div>` : `<div class="card tight"><div class="tbl-wrap"><table class="lt tf-table"><tr><th></th>${th('name', 'Игрок', '')}<th>Клуб</th>${th('age', 'Возр')}${th('ovr', 'Рейт')}${th('pot', 'Прогноз пика')}${th('value', 'Цена')}</tr>
+            ${shown.map((p) => `<tr class="click" data-player="${p.id}"><td class="nowrap">${posAlt(p)}</td><td><span class="tf-name">${flag(p.nat)}${esc(p.name)}</span>${p.gen ? '<span class="gen">*</span>' : ''}${status(p)} ${traitChip(p)} ${rowTags(p)}</td><td>${p.club ? tname(T(p.club)) : '<span class="muted">свободный агент</span>'}</td><td class="num">${p.age}</td><td class="num">${ovr(p.ovr)}</td><td class="num small"><b>${G.estimate(p).range}</b>${G.scouting()[p.id]?'<small class="dv-tag">'+(G.scouting()[p.id].done?'Отчёт':'На просмотре')+'</small>':''}</td><td class="num"><b>${FM.money(p.value)}</b></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Никого не нашли — ослабьте фильтры.</td></tr>'}</table></div></div>`}
           <div class="row tf-pages"><button class="btn sm" id="pp" ${page ? '' : 'disabled'}>‹ Назад</button><span class="small">${page + 1} / ${Math.max(1, Math.ceil(list.length / per))}</span><button class="btn sm" id="pn" ${(page + 1) * per < list.length ? '' : 'disabled'}>Дальше ›</button></div>
         </div>
       </div>`;
@@ -14897,6 +15412,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             <span class="tf-fee ${x.loan ? 'loan' : x.fee ? '' : 'free'}">${x.loan ? 'аренда' : x.fee ? FM.money(x.fee) : 'бесплатно'}</span></div>`; }).join('') || '<div class="card muted" style="padding:14px">Сделок пока нет.</div>'}</div>`;
     }
     main.innerHTML = head + body;
+    bindDevScouts(main,false);
     main.querySelectorAll('[data-sale]').forEach(b=>b.onclick=()=>saleModal(+b.dataset.sale));
     main.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>negoModal(+b.dataset.resume));
     main.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { f.view = b.dataset.view; render(); });
@@ -14959,13 +15475,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <div>${club ? tname(club) : '<span class="muted">Свободный агент</span>'}</div>
       <div class="kv">
         <div><span>Стоимость</span><b>${FM.money(p.value)}</b></div>
-        <div><span>Потенциал</span><b>${G.potLabel(p)}</b>${p.pot - p.ovr > 1 ? `<span>может вырасти до ${p.pot}</span>` : ''}</div>
+        <div><span>Прогноз пика</span><b>${G.estimate(p).range}</b><small>${G.potLabel(p)}</small></div>
         <div><span>Зарплата</span><b>${FM.money(p.wage)}</b><small>в неделю</small></div>
         <div><span>Контракт до</span><b>лето ${p.contract + 1}</b>${p.bon && (p.bon.goal || p.bon.euro) ? `<small>бонусы: ${[p.bon.goal ? `${FM.money(p.bon.goal)} за гол` : '', p.bon.euro ? `${FM.money(p.bon.euro)} за еврокубки` : ''].filter(Boolean).join(', ')}</small>` : ''}${p.sellOn && g().teams[p.sellOn.club] ? `<small>${p.sellOn.pct}% с продажи — «${esc(g().teams[p.sellOn.club].name)}»</small>` : ''}</div>
         <div><span>Физ. готовность</span><b class="${p.fit < 70 ? 'bad' : p.fit < 88 ? 'warn' : 'good'}">${Math.round(p.fit)}%</b><small>${p.inj ? 'травма' : p.fit >= 97 ? 'свежий' : `сейчас · +${p.plan==="rest"?17:13}% в день`}</small></div>
         <div class="mood-tile"><span>Настроение</span><b>${moodFace(p.morale, 'lg')}${moodLabel(p.morale)}</b><small>${Math.round(p.morale ?? 60)} из 100</small></div>
       </div></div></div>
-      ${traitChip(p,true)}${playerPlan(p,mine)}${gpProfile(p)}
+      ${traitChip(p,true)}${playerPlan(p,mine)}${devPanel(p,mine)}${gpProfile(p)}
       ${formBlock(p)}${heatBlock(p)}
       ${mine && !p.loan ? retrainBlock(p) : ''}
       ${p.inj ? `<div class="note bad">Травма: ещё ${G.injText(p.inj)}</div>` : ''}${p.sus ? `<div class="note bad">Дисквалификация: ${p.sus} матч(а)</div>` : ''}
@@ -14990,6 +15506,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           <span class="small muted">${club ? `Окно: ${G.windowText()}` : 'Свободного агента можно подписать в любое время'}</span></div>`}</div>`);
     const res = el.querySelector('#res');
     bindPlan(el,p);
+    bindDevScouts(el,true);
     const rt = el.querySelector('#rt-go');
     if (rt) rt.onclick = () => { toast(esc(G.retrain(pid, el.querySelector('#rt-pos').value))); save(); playerModal(pid); };
     const rtSel = el.querySelector('#rt-pos');
@@ -15274,7 +15791,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             <div><span>Стоимость</span><b>${FM.money(p.value)}</b></div>
             <div><span>Зарплата</span><b>${p.club ? FM.money(p.wage) : '—'}</b></div>
             <div><span>Контракт</span><b>${p.club ? `до ${p.contract + 1}` : 'нет'}</b></div>
-            <div><span>Потенциал</span><b>${esc(G.potLabel(p))}</b></div>
+            <div><span>Прогноз пика</span><b>${G.estimate(p).range}</b></div>
             <div><span>Сезон</span><b>${apps ? `${apps} и · ${p.st.g + p.cst.g} г` : '—'}</b></div>
             <div><span>Другой паспорт</span><b class="${p.nat!==G.countryOf(to.league) ? 'warn' : 'good'}">${p.nat!==G.countryOf(to.league) ? 'да' : 'нет'}</b></div>
           </div>
@@ -16286,6 +16803,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <span>${moodLabel(p.morale)} · ${FM.money(p.wage)}/нед · контракт до лета ${p.contract+1}</span></div></div>`:''}</div>`;
   }
   function msgActions(m) {
+    if(m.data?.devPage&&m.data.club===g().s.user){
+      const scout=m.data.devPage==='scout',id=Number(m.data.devPid);
+      return `<div class="row ib-acts"><button class="btn sm primary" data-dv-page="${scout?'transfers:scout':'squad:development'}">${scout?'К отчётам скаутов':'Развитие игроков'}</button>${id&&P(id)?`<button class="btn sm" data-dv-open="${id}">Карточка игрока</button>`:''}</div>`;
+    }
     if(m.type==='offer'&&m.data){
       const d=m.data;
       if(d.closed)return `<div class="ib-res">${esc(d.result||'Закрыто')}</div>`;
@@ -16319,6 +16840,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             ${!wide && on ? detail(m) : ''}`; }).join('') || '<div class="ib-empty">Писем нет</div>'}</div>
         ${wide ? `<div class="ib-panel card">${sel ? detail(sel) : '<div class="ib-empty">Выберите письмо</div>'}</div>` : ''}
       </div>`;
+    main.querySelectorAll('[data-dv-page]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.dvPage);});
+    main.querySelectorAll('[data-dv-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();playerModal(+b.dataset.dvOpen);});
     main.querySelectorAll('[data-ibf]').forEach((b) => b.onclick = () => { UI.ibFilter = b.dataset.ibf; UI.ibSel = null; render(); });
     main.querySelectorAll('[data-msg-id]').forEach((b) => b.onclick = () => { UI.ibSel = +b.dataset.msgId; render(); });
     main.querySelector('#ib-readall').onclick = () => { s.inbox.forEach((m) => { if (!msgOpen(m)) m.read = true; }); save(); render(); };
