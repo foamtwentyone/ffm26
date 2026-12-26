@@ -3143,6 +3143,52 @@ div.rv-bronze { margin-top: 8px; }
 @media(max-width:1050px){.rm-row{gap:7px}.rm-row .trait-short{font-size:10px;padding:3px 6px}.rm-row .pers-calm{display:none}}
 @media(max-width:650px){.role-field{grid-template-columns:1fr}.role-field small{grid-column:1}.trait-full{flex-wrap:wrap;gap:7px}.rm-row{flex-wrap:wrap}.rm-row .trait-short{order:6}.rm-p{flex-basis:120px}}
 
+
+
+/* Единые переговоры по входящим и исходящим предложениям */
+.fin-exact{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0}
+.sale-entry{flex-wrap:wrap;padding:14px;border:1px solid var(--stroke);border-radius:var(--r-md);background:var(--glass)}
+.sale-entry .grow{display:grid;gap:4px;min-width:120px}
+.sale-entry b,.sale-price b{font:700 var(--fs-xl)/1.12 var(--f-display);font-variant-numeric:tabular-nums;color:var(--good);white-space:nowrap}
+.sale-entry small,.sale-price span{font-size:var(--fs-sm);color:var(--muted)}
+.sale-price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.sale-price span:last-child{margin-left:auto}
+.nx-sale .msg.club>span:last-child{border-color:color-mix(in srgb,var(--acb) 60%,transparent)}
+.nx-main{min-width:0;grid-template-rows:auto minmax(0,1fr) auto}
+.nx-main>.nx-compose,.nx-compose .gap{min-width:0}
+.nx-compose .gap-track{min-width:0}
+.nx-compose .gap-ask,.nx-compose .gap-me{min-width:max-content}
+.nx-compose .gap-say{overflow-wrap:anywhere}
+.nx-compose .nego-form.sale-form,.nx-signrow{flex-wrap:wrap;gap:8px;align-items:flex-end}
+.nx-compose .sale-form label{flex:1 1 124px}
+.nx-compose .sale-form input{width:100%;min-width:0}
+.nx-compose .sale-form .btn{flex:1 1 auto}
+.nx-sale .nx-pat b{color:var(--text)}
+.nx-sale .nx-compose .kv b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:980px),(max-height:580px){
+ .nx-sale .nx-steps span{font-size:11px;padding:4px 6px}
+ .nx-sale .nx-link{width:9px}
+ .nx-sale .nx-compose .btn{font-size:12px;padding:8px 10px}
+ .nx-sale .sale-price b{font-size:16px}
+ .nx-sale .sale-warning{display:none}
+}
+@media(max-width:730px){.nx .nx-steps span:not(.on){font-size:0;gap:0;padding:3px}.nx .nx-steps span em{font-size:11px}.nx-club .badge.lg{flex-shrink:0}}
+html.rot .nx-sale .sale-warning{display:none}
+html.rot .nx-main>.nx-compose{max-height:calc(var(--rh,100vw)*.6)}
+
+.market-talks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));align-items:start;gap:14px}
+.market-talks h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.market-talks h3 span{color:var(--accent);font-variant-numeric:tabular-nums}
+.market-talk{font:inherit;color:var(--text);border:1px solid var(--stroke);border-radius:var(--r-md);background:linear-gradient(110deg,color-mix(in srgb,var(--deal) 20%,transparent),var(--glass) 62%);width:100%;margin-top:8px;cursor:pointer;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto auto;text-align:left;gap:12px;padding:12px}
+.market-talk:hover,.market-talk:focus-visible{border-color:var(--accent)}
+.market-talk .badge.lg{width:42px;height:42px}
+.market-talk b,.market-talk small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45}
+.market-talk small:not(.warn){color:var(--muted)}
+.market-price{text-align:right;font-variant-numeric:tabular-nums}
+.market-price b{color:var(--good)}
+.market-talk>span:last-child{font-size:23px;color:var(--accent)}
+@media(max-width:600px){.market-talk{padding:9px;gap:7px}.market-talk .badge.lg{width:30px;height:30px}.market-talk b{font-size:13px}}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -3220,13 +3266,22 @@ FM.fmtDate = (s, withYear = false) => {
 FM.fmtDateWd = (s) => `${WD[FM.weekday(s)]}, ${FM.fmtDate(s)}`;
 
 // ---------- деньги (всё хранится в тысячах евро) ----------
-FM.money = (k) => {
-  const neg = k < 0;
-  k = Math.abs(k);
-  let s;
-    if(k>=1000)s=(Math.round(k*10)/10000)+' млн €';
-    else s=(Math.round(k*10)/10)+' тыс. €';
-  return (neg ? '−' : '') + s;
+// Все расчёты и поля ввода — в тыс. евро. Округление баланса только для интерфейса.
+FM.euros = k => {
+  const value=Math.round(Math.abs(k)*1000);
+  return (value&&k<0?'−':'')+String(value).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+' €';
+};
+FM.balance = k => {
+  const cents=Math.round(Math.abs(k)*10);
+  if(!cents)return Math.abs(k)>=.0005?FM.euros(k):'0 €';
+  const big=cents>=10000;
+  const value=big?Math.round(cents/100)/100:cents/10;
+  return (k<0?'−':'')+String(value).replace('.',',')+(big?' млн €':' тыс. €');
+};
+// В смете и в переписке нельзя скрывать остаток из-за округления миллионов.
+FM.money = k => {
+  const tenths=Math.round(Math.abs(k)*10);
+  return tenths>=10000&&tenths%100?FM.euros(k):FM.balance(k);
 };
 
 // ---------- позиции ----------
@@ -3543,9 +3598,16 @@ FM.Store = (function () {
 
   // Локальное сохранение тоже сжимается: несжатая карьера с европейскими лигами весит около 2 МБ,
   // и несколько слотов не поместились бы в хранилище браузера.
+  // Запоздавшее сжатие старой копии не должно затереть уже записанное новое сохранение.
+  let serial=0;
+  const committed=new Map();
   async function localSave(key, str) {
+    const rev=++serial;
     const { enc, data } = await pack(str);
-    return ls.set(key, enc === 'raw' ? data : 'gz:' + data);
+    if((committed.get(key)||0)>rev)return null;
+    const ok=ls.set(key,enc==='raw'?data:'gz:'+data);
+    if(ok)committed.set(key,rev);
+    return ok;
   }
 
   async function localLoad(key) {
@@ -3555,6 +3617,7 @@ FM.Store = (function () {
   }
 
   async function localDelete(key) {
+    committed.set(key,++serial);
     ls.del(key);
     ls.del(key + '_meta');
   }
@@ -8077,13 +8140,23 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         this.rating[p.id] = 6.3;
         this.mins[p.id] = 0;
       }
-      for (const p of this.onPitch.map((o) => o.p).concat(this.bench)) this.fitness[p.id] = this.startFit[p.id] = p.fit;
+      // Форма, мораль и освоенные позиции меняются между матчами. Усталость — каждую минуту.
+      this.skills = new Map();
+      for(const p of this.onPitch.map(o=>o.p).concat(this.bench)){
+        this.fitness[p.id]=this.startFit[p.id]=p.fit;
+        this.skills.set(p,{base:game.rating(p),GK:0,DF:0,UN:0,FW:0});
+      }
+      this.slotMinutes={};
       this.recalc();
     }
 
+    power(p,slot){
+      const skills=this.skills.get(p);
+      if(!skills)return this.game.rating(p)*FM.pfit(p,slot);
+      return skills[slot] || (skills[slot]=skills.base*FM.pfit(p,slot));
+    }
     eff(o) {
-      const fit = this.fitness[o.p.id];
-      return this.game.rating(o.p) * FM.pfit(o.p, o.slot) * (0.62 + 0.38 * fit / 100);
+      return this.power(o.p,o.slot)*(0.62+0.38*this.fitness[o.p.id]/100);
     }
 
     assigned(key) {
@@ -8095,7 +8168,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     recalc() {
-      const acc = [[0, 0], [0, 0], [0, 0]];
+      let d=0,m=0,a=0, wd=0,wm=0,wa=0;
       let gk = 30, field = 0;
       for (const o of this.onPitch) {
         const line = FM.lineOf(o.slot, this.team.formation);
@@ -8103,20 +8176,19 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         field++;
         const e = this.eff(o);
         const skills=o.p.skills;
-        W[line].forEach((w,i)=>{
-          const bonus=i===0?skills?.defend:i===1?skills?.passing:skills?.finish;
-          acc[i][0]+=w*(e+(bonus||0));acc[i][1]+=w;
-        });
+        const w=W[line];
+        d+=w[0]*(e+(skills?.defend||0));wd+=w[0];
+        m+=w[1]*(e+(skills?.passing||0));wm+=w[1];
+        a+=w[2]*(e+(skills?.finish||0));wa+=w[2];
       }
-      const avg = (i) => (acc[i][1] ? acc[i][0] / acc[i][1] : 30);
       const cap=this.captain();
       const leadership=cap?.pers==='leader'?1.02:cap&&cap.morale>=50?1.01:1;
       const lack = leadership*Math.pow(field / 4, 0.9);
       const t = this.tactics;
       this.gk = gk;
-      this.def = (0.78 * avg(0) + 0.22 * gk) * lack * (1 - 0.04 * t.ment) * (this.pp ? 0.72 : 1);
-      this.mid = avg(1) * lack * (1 + 0.025 * (t.press - 1)) * (this.pp ? 1.12 : 1);
-      this.att = avg(2) * lack * (1 + 0.05 * t.ment) * (this.pp ? 1.3 : 1);
+      this.def = (0.78 * (wd?d/wd:30) + 0.22 * gk) * lack * (1 - 0.04 * t.ment) * (this.pp ? 0.72 : 1);
+      this.mid = (wm?m/wm:30) * lack * (1 + 0.025 * (t.press - 1)) * (this.pp ? 1.12 : 1);
+      this.att = (wa?a/wa:30) * lack * (1 + 0.05 * t.ment) * (this.pp ? 1.3 : 1);
     }
 
     gkPlayer() {
@@ -8155,7 +8227,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     minuteLabel() { return String(Math.max(1, this.minute)); }
 
     // Один шаг — одна минута. Возвращает массив новых событий.
-    step() {
+    step(collect=true) {
       if (this.done) return [];
       const start = this.events.length;
       if (this.minute === 0) {
@@ -8164,7 +8236,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.minute++;
       this.simMinute();
       this.boundaries();
-      return this.events.slice(start);
+      if(collect)return this.events.slice(start);
     }
 
     boundaries() {
@@ -8249,13 +8321,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     pickShooter(s) {
-      return FM.weighted(s.onPitch, (o) => (SHOOT_W[o.slot] ?? 1) * Math.pow(this.game.rating(o.p) / 60, 3)).p;
+      return FM.weighted(s.onPitch, (o) => (SHOOT_W[o.slot] ?? 1) * Math.pow(s.skills.get(o.p).base / 60, 3)).p;
     }
 
     pickAssist(s, shooter) {
       const pool = s.onPitch.filter((o) => o.p !== shooter);
       if (!pool.length || Math.random() < 0.25) return null;
-      return FM.weighted(pool, (o) => (o.p.id===s.sp.pm?2.2:1) * (ASSIST_W[o.slot] || 1) * Math.pow(this.game.rating(o.p) / 60, 2)).p;
+      return FM.weighted(pool, (o) => (o.p.id===s.sp.pm?2.2:1) * (ASSIST_W[o.slot] || 1) * Math.pow(s.skills.get(o.p).base / 60, 2)).p;
     }
 
     chance(s, o) {
@@ -8460,25 +8532,25 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
     tire(s) {
       const k = 2.1 * (1 + 0.22 * (s.tactics.press - 1)) * (1 + 0.1 * (s.tactics.tempo - 1));
-      const on = new Set();
+      // Замены, удаления и травмы поддерживают непересекающиеся составы.
       for (const o of s.onPitch) {
-        on.add(o.p.id);
+
         const age = o.p.age;
         const a = age > 31 ? 1.2 : age < 21 ? 0.95 : 1;
         s.fitness[o.p.id] = Math.max(0, s.fitness[o.p.id] - k * a * (o.slot === 'GK' ? 0.12 : 1) * (0.7 + Math.random() * 0.6));
         s.mins[o.p.id] = (s.mins[o.p.id] || 0) + 1;
-        s.slotMinutes ||= {};
+
         const bySlot = s.slotMinutes[o.p.id] ||= {};
         bySlot[o.slot] = (bySlot[o.slot] || 0) + 1;
       }
       // на скамейке игроки восстанавливаются, но не выше уровня, с которым вышли на матч
-      for (const p of s.bench) if (!on.has(p.id)) s.fitness[p.id] = Math.min(s.startFit[p.id], s.fitness[p.id] + 1.6);
+      for (const p of s.bench) s.fitness[p.id] = Math.min(s.startFit[p.id], s.fitness[p.id] + 1.6);
       s.recalc();
     }
 
     // выйти может любой запасной, кроме травмированных и удалённых в этом матче
     canEnter(s, p) {
-      return this.game.isAvailable(p) && !(s.redCards || []).includes(p.id) && !(s.injured && s.injured[p.id]) && !s.onPitch.some((o) => o.p === p);
+      return this.game.isAvailable(p) && !s.redCards?.includes(p.id) && !(s.injured && s.injured[p.id]) && !s.onPitch.some((o) => o.p === p);
     }
 
     enter(s, p) {
@@ -8487,13 +8559,16 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (s.mins[p.id] == null) s.mins[p.id] = 0;
     }
 
-    subValue(s, p, slot) { return this.game.rating(p) * FM.pfit(p, slot) * (0.62 + 0.38 * s.fitness[p.id] / 100); }
+    subValue(s, p, slot) { return s.power(p,slot) * (0.62 + 0.38 * s.fitness[p.id] / 100); }
 
     bestSub(s, slot) {
-      const avail = s.bench.filter((b) => this.canEnter(s, b));
-      const cands = slot === 'GK' ? avail.filter((b) => b.pos === 'GK') : avail.filter((b) => b.pos !== 'GK');
-      if (!cands.length) return null;
-      return cands.sort((a, b) => this.subValue(s, b, slot) - this.subValue(s, a, slot))[0];
+      let best=null, max=-Infinity;
+      for(const p of s.bench){
+        if((slot==='GK')!==(p.pos==='GK')||!this.game.isAvailable(p)||s.redCards?.includes(p.id)||s.injured?.[p.id])continue;
+        const v=this.subValue(s,p,slot);
+        if(v>max){best=p;max=v;}
+      }
+      return best;
     }
 
     doSub(s, out, inn, slotOverride, quiet) {
@@ -8536,7 +8611,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const s of [this.home, this.away]) {
         // ротация: уставших полевых меняют свежие запасные (у всех команд, включая команду игрока)
         if (!this.done && (s!==this.userSide || this.opts.autoSubsUser)) {
-          const field = s.onPitch.filter((o) => o.slot !== 'GK').sort((a, b) => s.fitness[a.p.id] - s.fitness[b.p.id]);
+          const field = s.onPitch.filter((o) => o.slot !== 'GK' && s.fitness[o.p.id]<=82).sort((a, b) => s.fitness[a.p.id] - s.fitness[b.p.id]);
           let swaps = 0;
           for (const o of field) {
             if (swaps >= 2 || s.fitness[o.p.id] > 82) break;
@@ -8628,7 +8703,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     runToEnd() {
-      while (!this.done) this.step();
+      while (!this.done) this.step(false);
       return this;
     }
   }
@@ -8863,8 +8938,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     isAvailable(p) { return !p.inj && !p.sus && !this.onStrike(p); }
     onStrike(p) { return !!p.strikeUntil && p.strikeUntil>this.s.date; }
     ratingParts(p) {
-      const t=this.teams[p.club], ratings=p.rh?.slice(-5)||[];
-      const form=ratings.length ? FM.clamp(Math.round(ratings.reduce((a,v)=>a+v-65,0)/Math.max(3,ratings.length)/6),-2,3) : 0;
+      const t=this.teams[p.club], ratings=p.rh;
+      let form=0;
+      if(ratings?.length){
+        const n=Math.min(5,ratings.length);
+        let sum=0;
+        for(let i=ratings.length-n;i<ratings.length;i++)sum=sum+ratings[i]-65;
+        form=FM.clamp(Math.round(sum/Math.max(3,n)/6),-2,3);
+      }
       const mood=FM.clamp(Math.round(((p.morale??60)-60)/13),-3,3);
       const fans=-Math.min(3,Math.floor((t?.pressure||0)/30));
       const total=FM.clamp(p.ovr+FM.clamp(mood+form+fans,-6,5),1,99);
@@ -8885,8 +8966,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
     captainOf(t){
       if(t.sp?.cap&&t.players.includes(t.sp.cap))return t.sp.cap;
-      const sq=this.squad(t).sort((a,b)=>FM.authority(b)-FM.authority(a));
-      return (sq.find(p=>p.id!==t.sp?.vice)||sq[0])?.id;
+      let best,score=-Infinity;
+      for(const id of t.players){
+        if(id===t.sp?.vice)continue;
+        const value=FM.authority(this.players[id]);
+        if(value>score){best=id;score=value;}
+      }
+      return best??t.players[0];
     }
     dressing(t){
       const sq=this.squad(t),cap=this.captainOf(t),vice=t.sp?.vice;
@@ -9102,22 +9188,23 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const order = slots.map((s, i) => i).sort((a, b) => SLOT_ORDER.indexOf(slots[a][0]) - SLOT_ORDER.indexOf(slots[b][0]));
       const used = new Set();
       const cond = (p) => (opts.ignoreFitness ? 1 : 0.7 + 0.3 * Math.min(p.fit, 100) / 100);
+      const ratings=new Map(pool.map(p=>[p,this.rating(p)]));
       for (const i of order) {
         const slot = slots[i][0];
         let best = null, bv = -1;
         for (const p of pool) {
           if (used.has(p.id)) continue;
-          const v = this.rating(p) * FM.pfit(p, slot) * cond(p);
+          const v = ratings.get(p) * FM.pfit(p, slot) * cond(p);
           if (v > bv) { bv = v; best = p; }
         }
         if (best) { res[i] = best.id; used.add(best.id); }
       }
-      const rest = pool.filter((p) => !used.has(p.id)).sort((a, b) => this.rating(b) * cond(b) - this.rating(a) * cond(a));
+      const rest = pool.filter((p) => !used.has(p.id)).sort((a, b) => ratings.get(b) * cond(b) - ratings.get(a) * cond(a));
       const bench = [];
       const gk = rest.find((p) => p.pos === 'GK');
       if (gk) bench.push(gk.id);
       for (const p of rest) if (bench.length < 9 && p.pos !== 'GK' && !bench.includes(p.id)) bench.push(p.id);
-      const total = res.reduce((a, id, i) => a + (id ? this.rating(this.players[id]) * FM.pfit(this.players[id], slots[i][0]) : 0), 0);
+      const total = res.reduce((a, id, i) => a + (id ? ratings.get(this.players[id]) * FM.pfit(this.players[id], slots[i][0]) : 0), 0);
       return { lineup: res, bench, total };
     }
 
@@ -9190,6 +9277,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const s = this.s;
       const y = s.season;
       s.matches = {};
+      this._schedule=null;
       for (const lid of s.order) {
         const L = s.leagues[lid];
         L.rounds = this.makeFixtures(L, y);
@@ -9243,6 +9331,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     addMatch(m) {
       const id = this.s.nextMid++;
       this.s.matches[id] = Object.assign({ id, played: false, hg: null, ag: null }, m);
+      if(this._schedule?.source===this.s.matches)this.indexMatch(this._schedule,this.s.matches[id]);
       return id;
     }
 
@@ -10413,9 +10502,30 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     // ================== матчи ==================
-    todayMatches() {
-      const s = this.s;
-      return Object.values(s.matches).filter((m) => m.date === s.date && !m.played);
+    // Индекс не входит в сохранение. Матчи внутри него — ссылки на объекты сезона.
+    indexMatch(index,m){
+      const add=(map,key)=>{
+        const list=map.get(key);
+        if(list)list.push(m);else map.set(key,[m]);
+      };
+      add(index.days,m.date);add(index.clubs,m.h);
+      if(m.a!==m.h)add(index.clubs,m.a);
+    }
+    schedule(){
+      const source=this.s.matches;
+      if(this._schedule?.source!==source){
+        const idx={source,days:new Map(),clubs:new Map()};
+        for(const m of Object.values(source))this.indexMatch(idx,m);
+        this._schedule=idx;
+      }
+      return this._schedule;
+    }
+    matchesFor(id){
+      return this.schedule().clubs.get(id)||[];
+    }
+    todayMatches(){
+      const day=this.schedule().days.get(this.s.date);
+      return day?day.filter(m=>!m.played):[];
     }
 
     userMatchToday() {
@@ -10425,8 +10535,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     nextUserMatch() {
       const s = this.s;
       let best = null;
-      for (const id in s.matches) {
-        const m = s.matches[id];
+      for (const m of this.matchesFor(s.user)) {
         if (m.played || (m.h !== s.user && m.a !== s.user)) continue;
         if (!best || m.date < best.date) best = m;
       }
@@ -10592,7 +10701,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         s.board.conf = FM.clamp(s.board.conf + d, 0, 100);
       }
 
-      this._tables = {};
+      if(s.leagues[m.comp])delete this._tables[m.comp];
     }
 
     injText(days) {
@@ -10616,7 +10725,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // так у клубов появляются игры в запасе. Новая дата — когда у обеих команд нет матчей за день до и после.
     postponeToday() {
       const s = this.s;
-      const busy = (team, d) => Object.values(s.matches).some((x) => (x.h === team || x.a === team) && Math.abs(Date.parse(x.date) - Date.parse(d)) <= 864e5);
+      const busy = (team, d) => this.matchesFor(team).some((x) => (x.h === team || x.a === team) && Math.abs(Date.parse(x.date) - Date.parse(d)) <= 864e5);
       for (const m of this.todayMatches()) {
         if (!s.leagues[m.comp] || m.moved || Math.random() > 0.012) continue;
         const last = this.lastDate([m.comp]);
@@ -10624,6 +10733,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           const d = FM.nextWeekday(FM.addDays(m.date, add), 3);
           if (d > last || busy(m.h, d) || busy(m.a, d)) continue;
           m.date = d;
+          this._schedule=null;
           m.moved = true;
           if (m.h === s.user || m.a === s.user) this.msg('Матч перенесён', `Матч «${this.teams[m.h].name}» — «${this.teams[m.a].name}» перенесён на ${FM.fmtDate(d)}.`, 'squad');
           break;
@@ -10969,11 +11079,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           (t.fin.hist ||= []).push({d:s.date,m:t.money});
         }
       }
+      const recentFrom=FM.addDays(s.date,-14);
       for (const id in this.players) {
         const p = this.players[id];
         // рост до 26 лет: чем моложе и чем дальше до потенциала, тем быстрее; без игровой практики — вдвое медленнее
         const gap = p.pot - p.ovr;
-        const playing = p.lastPlayed>=FM.addDays(s.date,-14);
+        const playing = p.lastPlayed>=recentFrom;
         const base = p.age<=20?11:p.age<=23?8:p.age<=26?5:3;
         const active=!p.inj&&!this.onStrike(p);
         const focused=['finish','defend','passing','keeper'].includes(p.plan);
@@ -11072,7 +11183,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     squadRank(p) {
       const t = this.teams[p.club];
       if (!t) return 99;
-      return this.squad(t).filter((x) => (x.pos==='GK')===(p.pos==='GK')).sort((a, b) => b.ovr - a.ovr).findIndex((x) => x.id === p.id) + 1;
+      let rank=1,found=false;
+      for(const id of t.players){
+        if(id===p.id){found=true;continue;}
+        const q=this.players[id];
+        if((q.pos==='GK')===(p.pos==='GK')&&(q.ovr>p.ovr||(!found&&q.ovr===p.ovr)))rank++;
+      }
+      return found?rank:0;
     }
 
     askingPrice(p) {
@@ -11206,22 +11323,32 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return out;
     }
 
-    willJoin(p,team) {
+    // Только на один подбор кандидатов. После подписания состав меняется.
+    marketSquad(t){
+      const byPos=new Map();
+      for(const p of this.squad(t)){
+        if(!byPos.has(p.pos))byPos.set(p.pos,[]);
+        byPos.get(p.pos).push(p);
+      }
+      for(const group of byPos.values())group.sort((a,b)=>b.ovr-a.ovr);
+      return {base:this.teamBaseOvr(t),byPos};
+    }
+    willJoin(p,team,candidates){
       const cur=this.teams[p.club],from=cur?this.tierOf(cur):p.lastTier;
       if(from && this.tierOf(team)-from>(p.age>=33?2:1))return false;
       if(cur && !p.listed && p.age<32 && cur.rep-team.rep>16 && this.squadRank(p)<=9)return false;
-      if(p.age<31 && p.ovr>this.teamBaseOvr(team)+14 && p.ovr>65 && !p.listed)return false;
+      if(p.age<31 && p.ovr>(candidates?.base??this.teamBaseOvr(team))+14 && p.ovr>65 && !p.listed)return false;
       return true;
     }
-    buyerFit(p,t,loan=false){
+    buyerFit(p,t,loan=false,candidates){
       const cur=this.teams[p.club];
-      if(t===cur||t.reserveOf||p.pre||p.loan||p.inj>21||p.movedUntil>this.s.date||t.players.length>=MAX_SQUAD||!this.willJoin(p,t))return 0;
+      if(t===cur||t.reserveOf||p.pre||p.loan||p.inj>21||p.movedUntil>this.s.date||t.players.length>=MAX_SQUAD||!this.willJoin(p,t,candidates))return 0;
       const from=cur?this.countryOf(cur.league):p.nat,to=this.countryOf(t.league);
       const region=['RUS','KAZ','BLR'];
       const local=from===to||p.nat===to,near=region.includes(from)&&region.includes(to);
-      const group=this.squad(t).filter(q=>q.pos===p.pos).sort((a,b)=>b.ovr-a.ovr);
+      const group=candidates?(candidates.byPos.get(p.pos)||[]):this.squad(t).filter(q=>q.pos===p.pos).sort((a,b)=>b.ovr-a.ovr);
       const threshold={GK:1,DF:3,UN:5,FW:2}[p.pos]||3;
-      const base=this.teamBaseOvr(t), target=group[threshold-1]?.ovr||base;
+      const base=candidates?.base??this.teamBaseOvr(t), target=group[threshold-1]?.ovr||base;
       const talent=p.age<23 && p.pot>=base+6;
       if(!local&&near&&p.ovr<58)return 0;
       if(!local&&!near){
@@ -11351,6 +11478,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     // opts: inst (рассрочка 40/30/30), sellOn (% продавцу с будущей продажи), role, release, agent, bonus
+    sellOnCut(p,to,fee){
+      const clause=p.sellOn;
+      return fee && clause && clause.club!==to.id && this.teams[clause.club] ?
+        Math.round(fee*clause.pct/10)/10 : 0;
+    }
     transfer(p, to, fee, wage, years, opts = {}) {
       const s = this.s;
       const from = p.club ? this.teams[p.club] : null;
@@ -11362,7 +11494,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if (from.id === s.user) this.finLog(from, `Продажа: ${p.name}`, now);
         // процент с перепродажи, обещанный прежнему клубу
         if (fee && p.sellOn && p.sellOn.club !== to.id && this.teams[p.sellOn.club]) {
-          const cut = Math.round(fee*p.sellOn.pct/10)/10;
+          const cut = this.sellOnCut(p,to,fee);
           from.money -= cut;
           this.teams[p.sellOn.club].money += cut;
           if (from.id === s.user) this.finLog(from, `${p.sellOn.pct}% с перепродажи: ${p.name}`, -cut);
@@ -11521,8 +11653,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       // подписание свободных агентов и разгрузка составов
       for (const t of ai) {
         if (t.players.length < 21 && s.freeAgents.length) {
-          const best = s.freeAgents.map((id) => this.players[id]).filter((p) => p && p.ovr <= this.teamBaseOvr(t) + 4 && this.buyerFit(p,t))
-            .sort((a, b) => b.ovr - a.ovr)[0];
+          const candidates=this.marketSquad(t);
+          let best=null;
+          for(const id of s.freeAgents){
+            const p=this.players[id];
+            if(p&&(!best||p.ovr>best.ovr)&&p.ovr<=candidates.base+4&&this.buyerFit(p,t,false,candidates))best=p;
+          }
           if (best) this.transfer(best, t, 0, null, FM.ri(1, 2));
         }
         if (t.players.length > 29) {
@@ -11547,13 +11683,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const pos = slots[weakest][0];
       const budget = buyer.money * 0.45;
       const cands = [];
+      const candidates=this.marketSquad(buyer);
       for (const tid in this.teams) {
         const t = this.teams[tid];
         if (t.id === buyer.id || t.id === s.user || t.reserveOf === buyer.id || t.players.length <= 15) continue;
         if (t.rep > buyer.rep + 3) continue;
         for (const pid of t.players) {
           const p = this.players[pid];
-          if (p.pos !== pos || p.ovr < wv + 2 || p.inj || p.pre || p.loan || !this.canSell(p) || !this.buyerFit(p,buyer)) continue;
+          if (p.pos !== pos || p.ovr < wv + 2 || p.inj || p.pre || p.loan || !this.canSell(p) || !this.buyerFit(p,buyer,false,candidates)) continue;
           const terms=this.clubAsk(p,buyer);
           if(terms.untouchable)continue;
           const fee=terms.ask;
@@ -11563,7 +11700,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
       for (const pid of s.freeAgents) {
         const p = this.players[pid];
-        if (p && p.pos === pos && p.ovr >= wv + 2 && this.buyerFit(p,buyer)) cands.push([p, 0]);
+        if (p && p.pos === pos && p.ovr >= wv + 2 && this.buyerFit(p,buyer,false,candidates)) cands.push([p, 0]);
       }
       if (!cands.length) return;
       cands.sort((a, b) => b[0].ovr - a[0].ovr);
@@ -11572,47 +11709,62 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     // Торг за своего игрока: у клуба-покупателя есть скрытый потолок, выше которого он не пойдёт.
-    counterOffer(msgId, ask) {
-      const s = this.s;
-      const m = s.inbox.find((x) => x.id === msgId);
-      if (!m || !m.data || m.data.closed) return 'Предложение уже неактуально.';
-      const d = m.data;
-      const p = this.players[d.pid], b = this.teams[d.from];
-      if (!p || p.club !== s.user) { d.closed = true; d.result = 'Неактуально'; return 'Игрок уже не в клубе.'; }
-      if(!Number.isFinite(ask)||ask<=0)return 'Укажите положительную сумму.';
-      d.max = d.max || FM.roundValue(d.fee * (1.08 + Math.random() * 0.27));
-      d.rounds = (d.rounds || 0) + 1;
-      if(ask<=d.fee)return 'Предложение уже не ниже этой суммы. Подтвердите его в письме.';
-      if (ask <= d.max && ask <= b.money) {
-        d.fee = ask;
-        m.text='«'+b.name+'» согласен на '+FM.money(ask)+'. Подтвердите продажу до '+FM.fmtDate(d.until)+'.';
-        return m.text;
+    saleIssue(d){
+      const p=this.players[d.pid], b=this.teams[d.from];
+      if(d.closed)return 'Предложение уже закрыто.';
+      if(!p||p.club!==this.s.user||!b||b.id===this.s.user)return 'Предложение больше неактуально.';
+      if(d.until<this.s.date)return 'Срок предложения истёк.';
+      if(!this.inWindow())return 'Трансферное окно закрыто.';
+      if(!this.canSell(p))return 'В команде останется слишком мало игроков этой позиции.';
+      if(!Number.isFinite(d.fee)||d.fee<=0||b.money<d.fee)return 'Покупатель больше не может оплатить трансфер.';
+      if(!this.buyerFit(p,b))return 'Изменились условия перехода или состав клуба.';
+      return '';
+    }
+    counterOffer(msgId,ask){
+      const s=this.s,m=s.inbox.find(x=>x.id===msgId&&x.type==='offer');
+      if(!m?.data)return 'Предложение уже неактуально.';
+      const d=m.data,reason=this.saleIssue(d);
+      if(reason)return reason;
+      if(d.agreed)return 'Цена уже согласована. Подтвердите продажу или откажитесь.';
+      ask=Math.round(ask*10)/10;
+      if(!Number.isFinite(ask)||ask<=d.fee)return 'Укажите сумму выше текущего предложения.';
+      const p=this.players[d.pid],b=this.teams[d.from];
+      d.log||=[{who:'club',text:m.text,date:m.date}];
+      this.negoSay(d,'you','За '+p.name+' просим '+FM.money(ask)+'.');
+      d.max=d.max||FM.roundValue(d.fee*(1.08+Math.random()*.27));
+      d.rounds=(d.rounds||0)+1;
+      d.lastAsk=ask;
+      const limit=Math.min(Math.max(d.max,d.fee),Math.floor(b.money*10)/10);
+      let reply;
+      if(ask<=limit){
+        d.fee=ask;d.agreed=true;
+        reply='Согласны на '+FM.money(ask)+'. Ждём вашего подтверждения.';
+      }else if(d.rounds<=2 && ask<=d.max*1.25){
+        const prev=d.fee;
+        d.fee=Math.max(prev,Math.min(Math.round((prev*.25+d.max*.75)*10)/10,limit));
+        reply=d.fee>prev?'Готовы поднять предложение до '+FM.money(d.fee)+'.':'Больше предложить не можем. Наша цена — '+FM.money(d.fee)+'.';
+      }else{
+        d.closed=true;d.result='Клуб отказался от сделки';m.read=true;
+        reply='Эта сумма за пределами нашего бюджета. Мы выходим из переговоров.';
       }
-      if (d.rounds <= 2 && ask <= d.max * 1.25) {
-        d.fee = Math.min(Math.round((d.fee*.25+d.max*.75)*10)/10,d.max,Math.floor(b.money*10)/10);
-        m.text = `«${b.name}» повышает предложение за ${p.name}: ${FM.money(d.fee)}. Ответить нужно до ${FM.fmtDate(d.until)}.`;
-        return `«${b.name}» поднимает сумму до ${FM.money(d.fee)}, но ${FM.money(ask)} для них слишком много.`;
-      }
-      d.closed = true;
-      d.result = 'Клуб отказался от сделки';
-      return `«${b.name}» считает запрос завышенным и выходит из переговоров.`;
+      this.negoSay(d,'club',reply);
+      m.text='«'+b.name+'» • '+reply+(!d.closed?' Ответьте до '+FM.fmtDate(d.until)+'.':'');
+      return reply;
     }
 
     answerOffer(msgId, accept) {
       const s = this.s;
-      const m = s.inbox.find((x) => x.id === msgId);
-      if (!m || !m.data || m.data.closed) return 'Предложение уже неактуально.';
-      m.data.closed = true;
-      m.read = true;
-      const p = this.players[m.data.pid];
-      const b = this.teams[m.data.from];
-      if (!accept) { m.data.result = 'Отклонено'; return 'Предложение отклонено.'; }
-      if (!p || p.club !== s.user) { m.data.result = 'Неактуально'; return 'Игрок уже не в клубе.'; }
-      if (!this.inWindow()) { m.data.result = 'Окно закрыто'; return 'Трансферное окно закрыто.'; }
-      if(!this.canSell(p)||!this.buyerFit(p,b)||m.data.until<s.date){m.data.result='Сделка сорвалась';return 'Изменились условия сделки или состав команды.';}
-      if (b.money < m.data.fee) { m.data.result = 'Сорвалось'; return `«${b.name}» больше не может позволить себе эту сумму.`; }
+      const m = s.inbox.find(x=>x.id===msgId&&x.type==='offer');
+      if(!m?.data||m.data.closed)return 'Предложение уже неактуально.';
+      const d=m.data,p=this.players[d.pid],b=this.teams[d.from];
+      if(accept){
+        const reason=this.saleIssue(d);
+        if(reason)return reason;
+      }
+      d.closed=true;m.read=true;
+      if(!accept){d.result='Отклонено';return 'Предложение отклонено.';}
       this.transfer(p, b, m.data.fee, null, FM.ri(2, 4));
-      m.data.result = 'Продан';
+      m.data.result = 'Продан за '+FM.money(d.fee);
       return `${p.name} продан в «${b.name}» за ${FM.money(m.data.fee)}.`;
     }
 
@@ -11956,9 +12108,22 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   // маленькая карточка FUT для подборок (лидеры, трансферы); подпись под ней — главный показатель
   const futMini = (p, caption, stats) => `<button class="fut-mini" data-player="${p.id}" title="${esc(p.name)}">${futCard(p, stats).replace('class="fut ', 'class="fut sm ')}${caption ? `<span class="fut-cap">${caption}</span>` : ''}</button>`;
 
+  // Не вставляем длинные base64-строки в каждую строку таблицы при каждой перерисовке.
+  const artUrls=new Map();
+  function artUrl(src){
+    if(!src||!src.startsWith('data:image/webp;base64,')||typeof URL==='undefined'||!URL.createObjectURL)return src;
+    if(artUrls.has(src))return artUrls.get(src);
+    try{
+      const data=atob(src.slice(src.indexOf(',')+1)),bytes=new Uint8Array(data.length);
+      for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
+      const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+      artUrls.set(src,url);
+      return url;
+    }catch{artUrls.set(src,src);return src;}
+  }
   function badge(t, cls = '') {
     if (t.logoData) return `<span class="badge logo ${cls}"><img src="${t.logoData}" alt="${esc(t.name)}"></span>`;
-    if (!t.custom && FM.LOGOS && FM.LOGOS.has(t.id)) return `<span class="badge logo ${FM.LOGO_DARK && FM.LOGO_DARK.has(t.id) ? 'dk' : ''} ${cls}"><img src="${FM.LOGO_IMG ? FM.LOGO_IMG[t.id] : `img/logos/${t.id}.png`}" alt="${esc(t.name)}"></span>`;
+    if (!t.custom && FM.LOGOS && FM.LOGOS.has(t.id)) return `<span class="badge logo ${FM.LOGO_DARK && FM.LOGO_DARK.has(t.id) ? 'dk' : ''} ${cls}"><img src="${FM.LOGO_IMG ? artUrl(FM.LOGO_IMG[t.id]) : `img/logos/${t.id}.png`}" alt="${esc(t.name)}"></span>`;
     const init = t.name.replace(/[«»"]/g, '').split(/[\s-]+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
     return `<span class="badge ${cls}" style="background:${t.colors[0]};color:${badgeText(t)}">${esc(init)}</span>`;
   }
@@ -12022,7 +12187,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     return [...by].map(([id, mins]) => `${nameOf(id)} ${mins.join(', ')}`);
   };
   const flag = (c, cls = '') => (FM.FLAGS && FM.FLAGS.has(c)
-    ? `<img class="flag ${cls}" src="${FM.FLAG_IMG ? FM.FLAG_IMG[c] : `img/flags/${c}.png`}" alt="${esc(FM.NAT[c] || c)}" title="${esc(FM.NAT[c] || c)}">`
+    ? `<img class="flag ${cls}" src="${FM.FLAG_IMG ? artUrl(FM.FLAG_IMG[c]) : `img/flags/${c}.png`}" alt="${esc(FM.NAT[c] || c)}" title="${esc(FM.NAT[c] || c)}">`
     : `<span class="flag-code" title="${esc(FM.NAT[c] || c)}">${esc(c)}</span>`);
   // цвет метки команды в ленте матча: тёмный основной цвет на тёмном фоне не виден
   const markColor = (t) => (parseInt(t.colors[0].slice(1, 3), 16) + parseInt(t.colors[0].slice(3, 5), 16) + parseInt(t.colors[0].slice(5, 7), 16) < 120 ? t.colors[1] : t.colors[0]);
@@ -12078,7 +12243,22 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const localMeta = (key) => { try { return JSON.parse(ls.get(key + '_meta') || 'null'); } catch (e) { return null; } };
 
   // Локально и (на странице claude.ai) в облако. Возвращает false, если не удалось сохранить никуда.
-  const save = (key = SAVE_AUTO) => saveNow(key);
+  // Совмещаем автосохранения одного кадра. Ручная запись и уход со страницы — сразу.
+  let scheduledSave=null, lastAuto=Promise.resolve(true);
+  function save(key=SAVE_AUTO){
+    if(key!==SAVE_AUTO||document.hidden||typeof window.requestIdleCallback!=='function')return saveNow(key);
+    if(!scheduledSave){
+      const task={game:UI.g};
+      task.done=new Promise(resolve=>task.resolve=resolve);
+      scheduledSave=task;
+      window.requestIdleCallback(()=>{
+        if(scheduledSave!==task)return;
+        if(UI.g!==task.game||!UI.g){scheduledSave=null;task.resolve(false);return;}
+        saveNow();
+      },{timeout:140});
+    }
+    return scheduledSave.done;
+  }
   function saveNow(key = SAVE_AUTO, cloudNow = true) {
     const s = g().s;
     s.savedAt = Date.now();
@@ -12089,11 +12269,16 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const row = g().table(u.league).find((r) => r.id === u.id);
     const meta = { info, ts, club: u.id, custom:!!u.custom, clubName: u.name, colors: u.colors, logo: u.logoData || null, mgr: s.manager, season: s.season, date: s.date, league: L.name, pos: row ? row.pos : null, pts: row ? row.pts : null, money: u.money };
     const done = FM.Store.localSave(key, str).then((ok) => {
+      if(ok===null)return false;
       if (ok) ls.set(key + '_meta', JSON.stringify(meta));
       else if (!UI.cloud) toast('Не удалось сохранить: браузер не дал места в хранилище. Используйте экспорт в файл.');
       return ok;
     }).catch(() => false);
     FM.Store.cloudSave(key, str, info);
+    if(key===SAVE_AUTO){
+      lastAuto=done;
+      if(scheduledSave){scheduledSave.resolve(done);scheduledSave=null;}
+    }
     return done;
   }
   // Выход в главное меню: сначала автосохранение, потом стартовый экран.
@@ -12116,6 +12301,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       render(); return toast('Нужно сохранение футзального менеджера.');
     }
     resetViews();
+    if(scheduledSave)saveNow();
     UI.g = new FM.Game(state);
     UI.tab = 'home';
     UI.tablesLid = UI.g.userTeam().league;
@@ -12127,6 +12313,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   async function loadSlot(key) {
     app.innerHTML = skeletonPage();
     await new Promise((r) => setTimeout(r, 30)); // даём браузеру нарисовать скелетон
+    if(key===SAVE_AUTO)await (scheduledSave?saveNow():lastAuto);
     const lm = localMeta(key);
     const cm = await FM.Store.cloudMeta(key);
     try {
@@ -12436,7 +12623,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="chips">
           <button class="chip" data-tab="squad" title="Травмированные игроки"><b class="cross">${icon('medic')}</b>${injured}</button>
           <button class="chip" data-tab="inbox" title="Непрочитанные письма">${icon('mail')} ${unread}</button>
-          ${u.national ? '' : `<button class="chip cash" data-tab="finance" title="Деньги клуба"><b>€</b>${FM.money(u.money).replace(' €', '')}</button>`}
+          ${u.national ? '' : `<button class="chip cash" data-tab="finance" title="Деньги клуба · ${FM.euros(u.money)}" aria-label="Финансы · ${FM.euros(u.money)}"><b>€</b>${FM.balance(u.money).replace(' €', '')}</button>`}
         </div>
       </div></div>
       <nav class="mainnav">${NAV.map((id) => `<button data-tab="${id}" class="${UI.tab === id ? 'on' : ''}"><span class="ni">${icon(TAB_ICONS[id])}${id === 'inbox' && unread ? `<span class="dot">${unread}</span>` : ''}</span><span>${NAV_NAME[id] || esc(TABS.find((t) => t[0] === id)[1])}</span></button>`).join('')}
@@ -12462,7 +12649,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     ({ room:viewRoom, home: viewHome, squad: viewSquad, fixtures: viewFixtures, tables: viewTables, stats: viewStats, transfers: viewTransfers, finance: viewFinance, club: viewClub, inbox: viewInbox, news: viewNews, coach: viewCoach, hall: viewHall, menu: viewMenu })[UI.tab](main);
     if (same) scrollTop(scrollY); else scrollTop(0);
     // при входе в раздел крупные числа «добегают» до значения
-    if (!same) document.querySelectorAll('.band-big b, .tf-stat b').forEach((b) => { const m = b.textContent.match(/^([+\u2212-]?)([\d.]+)(.*)$/s); if (!m || b.children.length) return; const v = +m[2], d = (m[2].split('.')[1] || '').length; countUp(b, v, (x) => m[1] + x.toFixed(d) + m[3]); });
+    if(!same)document.querySelectorAll('.band-big b, .tf-stat b').forEach(b=>{
+      const match=b.textContent.match(/^([+−-]?)(\d+(?:[.,]\d+)?)([^0-9]*)$/);
+      if(!match||b.children.length)return;
+      const places=(match[2].split(/[.,]/)[1]||'').length;
+      const sep=match[2].includes(',')?',':'.';
+      countUp(b,Number(match[2].replace(',','.')),v=>match[1]+v.toFixed(places).replace('.',sep)+match[3]);
+    });
     bindCommon(main);
     bindCommon(app.querySelector('.hdr'));
   }
@@ -12867,7 +13060,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const tab = G.table(u.league);
     const myRow = tab.find((r) => r.id === u.id);
     const conf = Math.round(s.board.conf);
-    const upcoming = Object.values(s.matches).filter((m) => !m.played && (m.h === u.id || m.a === u.id)).sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, 5);
+    const upcoming = G.matchesFor(u.id).filter((m) => !m.played && (m.h === u.id || m.a === u.id)).sort((a, b) => (a.date < b.date ? -1 : 1)).slice(0, 5);
     const c = s.cup;
     const inCup = c && !c.winner && c.alive.includes(u.id);
 
@@ -12937,7 +13130,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const winOpen = G.inWindow();
     const hub = [
       ['squad', 'shirt', 'Состав', `${sq.length} игроков${inj ? ` · ${inj} не готовы` : ''} · ${u.formation}`, 'c1'],
-      u.national ? ['squad', 'swap', 'Вызов', `${u.players.length} игроков в заявке`, 'c2'] : ['transfers', 'swap', 'Трансферы', winOpen ? `окно открыто · ${FM.money(u.money)}` : esc(G.windowText()), winOpen ? 'c2 live' : 'c2'],
+      u.national ? ['squad', 'swap', 'Вызов', `${u.players.length} игроков в заявке`, 'c2'] : ['transfers', 'swap', 'Трансферы', winOpen ? `окно открыто · ${FM.balance(u.money)}` : esc(G.windowText()), winOpen ? 'c2 live' : 'c2'],
       ['tables', 'trophy', 'Турниры', `${myRow.pos}-е место · ${myRow.pts} очк.`, 'c3'],
       ['stats', 'chart', 'Статистика', leaders[0] ? `${leaders[0][1].toLowerCase()}: ${esc(leaders[0][2].p.name.split(' ').slice(-1)[0])} · ${leaders[0][2].v}` : 'игроки и лидеры лиг', 'c4'],
       ['inbox', 'mail', 'Сообщения', unread ? `${unread} новых` : 'новых нет', unread ? 'c5 live' : 'c5'],
@@ -12953,7 +13146,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const home = m.h === u.id, opp = T(home ? m.a : m.h);
         return `<div class="sched"><b>${shortDate(m.date)}</b><span class="tmini" style="${tvars(tourOf(m.comp))}" title="${esc(compName(m.comp))}">${semb(tourOf(m.comp))}</span>${badge(opp, 'sm')}<span class="grow ell">${esc(opp.name)}</span><span class="muted">${home ? 'дома' : 'в гостях'}</span></div>`;
       }).join('') || '<div class="muted">Сезон завершён</div>', '', 'calendar')}
-      ${tile('Клуб', 'club', `<div class="kvl"><span>Деньги</span><b class="${u.money < 0 ? 'bad' : 'good'}">${FM.money(u.money)}</b></div>
+      ${tile('Клуб', 'club', `<div class="kvl"><span>Деньги</span><b class="${u.money < 0 ? 'bad' : 'good'}">${FM.balance(u.money)}</b></div>
         <div class="kvl"><span>Задача</span><b>${esc(G.expectText())}</b></div>
         <div class="kvl"><span>Доверие руководства</span><b class="${conf < 45 ? 'bad' : conf < 75 ? 'warn' : 'good'}">${conf}%</b></div>
         <div class="kvl"><span>Трансферное окно</span><b>${G.inWindow() ? 'открыто' : 'закрыто'}</b></div>`, '', 'shield')}
@@ -13001,7 +13194,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const compColor = (m) => { const th = themeOf(m.comp, m); return (th && th[1]) || LEAGUE_THEME[m.comp] || '#5b8cff'; };
   function viewFixtures(main) {
     const G = g(), s = G.s, u = G.userTeam();
-    const list = Object.values(s.matches).filter((m) => m.h === u.id || m.a === u.id).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const list = G.matchesFor(u.id).slice().sort((a, b) => (a.date < b.date ? -1 : 1));
     const view = UI.fxView || 'cal';
     main.innerHTML = `<div class="row fx-bar"><div class="seg">${[['cal', 'Календарь'], ['list', 'Список']].map(([k, n]) => `<button data-fxv="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('')}</div><span class="grow"></span></div>`;
     main.querySelectorAll('[data-fxv]').forEach((b) => b.onclick = () => { UI.fxView = b.dataset.fxv; render(); });
@@ -13238,6 +13431,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if (!Array.isArray(db) || !db[0] || !db[0].teams) return toast('Это не файл базы.');
         if (!ls.set(DB_KEY, JSON.stringify(db))) return toast('Не хватило места в хранилище браузера.');
         closeModal();
+        if(scheduledSave)saveNow();
         UI.g = null;
         startScreen();
         toast('База загружена — выберите клуб');
@@ -13577,8 +13771,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
   function seasonPanel() {
     const G = g(), s = G.s, u = G.userTeam();
-    const ms = Object.values(s.matches).filter((m) => m.played && m.comp === u.league && (m.h === u.id || m.a === u.id)).sort((a, b) => (a.date < b.date ? -1 : 1));
-    const all = Object.values(s.matches).filter((m) => m.played && (m.h === u.id || m.a === u.id));
+    const ms = G.matchesFor(u.id).filter((m) => m.played && m.comp === u.league && (m.h === u.id || m.a === u.id)).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const all = G.matchesFor(u.id).filter((m) => m.played && (m.h === u.id || m.a === u.id));
     if (!all.length) return '';
     const res = (m) => { const f = m.h === u.id ? m.hg : m.ag, a = m.h === u.id ? m.ag : m.hg; return { f, a, r: winnerOf(m) ? (winnerOf(m)===u.id?'W':'L') : f > a ? 'W' : f < a ? 'L' : 'D', opp: T(m.h === u.id ? m.a : m.h) }; };
     const R = all.map(res);
@@ -13692,6 +13886,21 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     UI._natList = { g: G, list };
     return list;
   }
+  // При пролистывании списка и переключении карточек порядок остаётся прежним.
+  // Сверяем также сами значения, чтобы учесть рост рейтинга и смену состава.
+  const marketOrder=new WeakMap();
+  const byName=new Intl.Collator().compare;
+  function orderMarket(G,list,key,dir,value){
+    const last=marketOrder.get(G);
+    if(last&&last.key===key&&last.dir===dir&&last.items.length===list.length&&
+        list.every((p,i)=>p===last.items[i]&&last.values[i]===value(p)&&last.ratings[i]===p.ovr&&last.names[i]===p.name)){
+      return last.sorted;
+    }
+    const sorted=list.slice().sort((a,b)=>key==='name'?byName(a.name,b.name)*-dir:
+      (value(a)-value(b))*dir||b.ovr-a.ovr||byName(a.name,b.name));
+    marketOrder.set(G,{items:list,key,dir,sorted,values:list.map(value),ratings:list.map(p=>p.ovr),names:list.map(p=>p.name)});
+    return sorted;
+  }
   function viewTransfers(main) {
     const G = g(), s = G.s, u = G.userTeam();
     const f = UI.tf;
@@ -13701,13 +13910,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const daysLeft = open ? Math.round((FM.parseDate(end) - FM.parseDate(s.date)) / 864e5) : null;
     const wages = G.wageBill(u), room = Math.round((u.sponsor - wages) * 10) / 10;
     const n = u.players.length;
+    const bids=s.inbox.filter(m=>m.type==='offer'&&m.data&&!m.data.closed&&m.data.until>=s.date
+      &&P(m.data.pid)?.club===u.id&&T(m.data.from)).sort((a,b)=>a.data.until.localeCompare(b.data.until));
+    const talks=Object.values(s.nego||{}).filter(x=>x.log?.length&&P(x.pid)&&P(x.pid).club===x.club&&x.season===s.season
+      &&(x.until?x.until>s.date:!x.expires||x.expires>=s.date));
     const head = `<div class="band tf-band" style="--hcb:${glow(u)}">
         <div class="tf-win ${open ? 'on' : ''}"><span class="label">Трансферное окно</span><b>${open ? `открыто · ${daysLeft} дн.` : 'закрыто'}</b><span class="small muted">${esc(G.windowText())}</span></div>
-        <div class="band-big"><span class="label">Бюджет</span><b class="${u.money < 0 ? 'bad' : ''}">${FM.money(u.money)}</b></div>
+        <div class="band-big"><span class="label">Бюджет</span><b class="${u.money < 0 ? 'bad' : ''}">${FM.balance(u.money)}</b></div>
         <div class="band-big"><span class="label">Запас по зарплатам</span><b class="${room < 0 ? 'bad' : 'good'}">${room >= 0 ? '+' : ''}${FM.money(room)}<small>/нед</small></b></div>
         <div class="band-meter"><span class="label">Заявка — ${n} из 24</span><div class="meter"><i class="${n >= 24 ? 'bad' : n >= 22 ? 'warn' : 'good'}" style="width:${Math.min(100, (n / 24) * 100)}%"></i></div></div>
       </div>
-      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
+      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['talks','Переговоры'+(bids.length+talks.length?' · '+(bids.length+talks.length):'')], ['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
     let body = '';
     if (view === 'search') {
       const preset = f.preset || 'all';
@@ -13736,19 +13949,16 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const PR = { 'ветеран':0, 'звёздный': 7, 'очень высокий': 6, 'высокий': 5, 'средний': 4, 'невысокий': 3, 'раскрыт': 2, 'на пике': 1, 'на спаде': 0 };
       const pk = new Map();
       const val = k === 'pot' ? (p) => { let v = pk.get(p); if (v == null) pk.set(p, v = PR[G.potLabel(p)] * 100 + p.pot); return v; } : (p) => p[k];
-      list.sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name) * -d : (val(a) - val(b)) * d || b.ovr - a.ovr || a.name.localeCompare(b.name)));
-      const page = UI.tfPage, per = 48;
+      list=orderMarket(G,list,k,d,val);
+      const per=48, page=UI.tfPage=FM.clamp(UI.tfPage,0,Math.max(0,Math.ceil(list.length/per)-1));
       const shown = list.slice(page * per, page * per + per);
       const winter = s.date >= `${s.season + 1}-01-01`;
       const th = (key, nm, cls = 'num') => `<th class="sort ${cls}" data-sort="${key}">${nm}${UI.sortKey === key ? ' ' + icon(UI.sortDir < 0 ? 'chevDown' : 'chevUp', 'sm') : ''}</th>`;
       const sh = (key, nm) => `<button class="tf-sort ${UI.sortKey === key ? 'on' : ''}" data-sort="${key}">${nm}${UI.sortKey === key ? ' ' + icon(UI.sortDir < 0 ? 'chevDown' : 'chevUp', 'sm') : ''}</button>`;
       const sortBtns = [['ovr', 'Рейтинг'], ['value', 'Цена'], ['age', 'Возраст'], ['pot', 'Потенциал']].map(([key, nm]) => `<button data-sort="${key}" class="${UI.sortKey === key ? 'on' : ''}">${nm}${UI.sortKey === key ? ' ' + icon(UI.sortDir < 0 ? 'chevDown' : 'chevUp', 'sm') : ''}</button>`).join('');
-      const potBar = (p) => `<span class="potbar" title="Потенциал: ${G.potLabel(p)}"><i style="width:${FM.clamp((p.ovr - 40) * 1.8, 4, 100)}%"></i><i class="room" style="width:${FM.clamp((p.pot - p.ovr) * 1.8, 0, 60)}%"></i></span>`;
+
       const rowTags = (p) => (p.pre ? '<span class="tag">предв. контракт</span>' : '') + (!p.pre && p.club && p.contract <= s.season ? `<span class="tag free">${winter ? 'бесплатно летом' : 'контракт до лета'}</span>` : '') + (p.listed ? '<span class="tag warn">на продаже</span>' : '') + (!p.club ? '<span class="tag free">свободен</span>' : '');
-      const rows = shown.map((p) => `<div class="tf-row" data-player="${p.id}" style="--kc:${p.club ? glow(T(p.club)) : 'transparent'}">
-          <span class="tf-kit">${kitSvg(p.club ? T(p.club) : { colors: ['#3a4256', '#8f9bcc'] }, p.pos === 'GK')}</span>${pos(p.pos)}<div class="tf-who">${flag(p.nat)}<b>${esc(p.name)}</b>${p.gen ? '<span class="gen">*</span>' : ''}${status(p)}<div class="tf-tags">${rowTags(p)}</div></div>
-          <div class="tf-club">${p.club ? tname(T(p.club)) : '<span class="muted small">без клуба</span>'}</div>
-          <span class="tf-age">${p.age}<small>лет</small></span>${ovr(p.ovr)}${potBar(p)}<span class="tf-val">${FM.money(p.value)}</span></div>`).join('');
+
       body = `<div class="tf-presets">${TF_PRESETS.map(([k,label])=>`<button data-preset="${k}" class="${preset===k?'on':''}">${label}</button>`).join('')}</div>
       <div class="tf-layout">
         <aside class="card tf-filters ${UI.tfFiltersOpen ? 'open' : ''}">
@@ -13775,6 +13985,23 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           <div class="row tf-pages"><button class="btn sm" id="pp" ${page ? '' : 'disabled'}>‹ Назад</button><span class="small">${page + 1} / ${Math.max(1, Math.ceil(list.length / per))}</span><button class="btn sm" id="pn" ${(page + 1) * per < list.length ? '' : 'disabled'}>Дальше ›</button></div>
         </div>
       </div>`;
+    } else if(view==='talks'){
+      const row=(p,t,action,price,status,date,paused=false)=>`<button class="market-talk" ${action} style="--deal:${t?glow(t):'#7892b7'}">
+        ${t?badge(t,'lg'):'<span class="ng-free">FA</span>'}
+        <span class="market-name"><b>${esc(p.name)}</b><small>${t?esc(t.name):'Свободный агент'} · ${status}</small></span>
+        <span class="market-price"><b>${price}</b><small class="${date===s.date?'warn':''}">${date?(paused?'Пауза до ':date===s.date?'Ответить сегодня':'До ')+(date===s.date&&!paused?'':FM.fmtDate(date)):''}</small></span>
+        <span aria-hidden="true">›</span></button>`;
+      const incoming=bids.map(m=>{
+        const d=m.data;
+        return row(P(d.pid),T(d.from),'data-sale="'+m.id+'"',FM.money(d.fee),d.agreed?'Цена согласована':d.rounds?'Торг':'Предложение',d.until);
+      });
+      const outgoing=talks.map(n=>{
+        const p=P(n.pid),price=n.deal?.fee??n.lastFee;
+        const amount=price?FM.money(price):n.lastWage?FM.money(n.lastWage)+'/нед':'Без выплаты';
+        return row(p,T(n.club),'data-resume="'+p.id+'"',amount,n.until?'Перерыв':({club:'Торг',player:'Контракт',done:'Подписание'}[n.stage]||'Условия'),n.until||n.expires,!!n.until);
+      });
+      const column=(title,rows,empty)=>`<section class="card"><h3>${title}<span>${rows.length}</span></h3>${rows.join('')||`<p class="muted small">${empty}</p>`}</section>`;
+      body=`<div class="market-talks">${column('Входящие предложения',incoming,'Пока нет предложений за ваших игроков.')}${column('Исходящие предложения',outgoing,'Найдите игрока в поиске и отправьте предложение его клубу или агенту.')}</div>`;
     } else if (view === 'mine') {
       const sq = G.squad(u).sort((a, b) => FM.POS.indexOf(a.pos) - FM.POS.indexOf(b.pos) || b.ovr - a.ovr);
       const expiring = sq.filter((p) => p.contract <= s.season && !p.loan);
@@ -13804,6 +14031,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             <span class="tf-fee ${x.loan ? 'loan' : x.fee ? '' : 'free'}">${x.loan ? 'аренда' : x.fee ? FM.money(x.fee) : 'бесплатно'}</span></div>`; }).join('') || '<div class="card muted" style="padding:14px">Сделок пока нет.</div>'}</div>`;
     }
     main.innerHTML = head + body;
+    main.querySelectorAll('[data-sale]').forEach(b=>b.onclick=()=>saleModal(+b.dataset.sale));
+    main.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>negoModal(+b.dataset.resume));
     main.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { f.view = b.dataset.view; render(); });
     main.querySelectorAll('[data-lf]').forEach((b) => b.onclick = () => { f.logFilter = b.dataset.lf; render(); });
     main.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => {
@@ -14091,13 +14320,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
 
   // Шкала торга: где ваше последнее предложение относительно запроса другой стороны
-  function gapMeter(mine, ask, l1, l2, fmt) {
+  function gapMeter(mine, ask, l1, l2, fmt, note) {
     if (!ask) return '';
     const max = Math.max(ask, mine) * 1.25;
     const pm = Math.min(100, (mine / max) * 100), pa = Math.min(100, (ask / max) * 100);
     const close = mine && mine >= ask ? 'ok' : mine >= ask * 0.85 ? 'near' : 'far';
     return `<div class="gap ${close}"><div class="gap-track"><i class="gap-fill" style="width:${pm}%"></i><span class="gap-ask" style="left:${pa}%"><b>${fmt(ask)}</b><em>${l2}</em></span>${mine ? `<span class="gap-me" style="left:${pm}%"><b>${fmt(mine)}</b><em>${l1}</em></span>` : ''}</div>
-      <div class="gap-say">${!mine?'Сделайте первое предложение':mine>=ask?'Сумма покрывает запрос. Отправьте предложение.':'Разница '+fmt(Math.round((ask-mine)*10)/10)}</div></div>`;
+      <div class="gap-say">${note||(!mine?'Сделайте первое предложение':mine>=ask?'Сумма покрывает запрос. Отправьте предложение.':'Разница '+fmt(Math.round((ask-mine)*10)/10))}</div></div>`;
   }
 
   // ================== посадочный талон после подписания ==================
@@ -14144,15 +14373,64 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           <div class="tk-bar"></div>
         </div>
         <div class="tk-stub"><span>RATING</span><b>${p.ovr}</b><span>${FM.POS_RU[p.pos]} · ${p.age}</span><div class="tk-bar v"></div></div>
-        <div class="tk-stamp"><span>ПОДПИСАН</span></div>
+        <div class="tk-stamp"><span>${d.sale?'ПРОДАН':'ПОДПИСАН'}</span></div>
       </div>
-      <div class="center tk-msg">${d.pre ? `${esc(p.name)} присоединится к «${esc(to.name)}» летом.` : `${esc(p.name)} — игрок «${esc(to.name)}»!`}</div>
+      <div class="center tk-msg">${d.sale?`${esc(p.name)} переходит в «${esc(to.name)}». Клуб получит ${FM.money(d.net)}.`:d.pre ? `${esc(p.name)} присоединится к «${esc(to.name)}» летом.` : `${esc(p.name)} — игрок «${esc(to.name)}»!`}</div>
       <div class="row" style="justify-content:center"><button class="btn primary" data-close>Отлично</button></div></div>`, 'ticket');
     flyPlane(el);
     return el;
   }
 
   // ================== переговоры ==================
+  // Один стол переговоров для обеих сторон сделки. Слева клуб, из которого уходит игрок.
+  function negotiationDesk({p,club,n,it,stage,steps,form,selling=false}){
+    const G=g(),u=G.userTeam(),s=G.s,from=selling?u:club,to=selling?club:u;
+    const caption=t=>t===u?'ваш клуб · '+FM.balance(u.money):esc(s.leagues[t.league]?.short||'');
+    const header=(t,right=false)=>{
+      const crest=t?badge(t,'lg'):'<span class="ng-free">FA</span>';
+      const label=`<div><b>${t?esc(t.name):'Свободный агент'}</b><span>${t?caption(t):'без клуба'}</span></div>`;
+      return `<div class="nx-club ${right?'me':''}">${right?label+crest:crest+label}</div>`;
+    };
+    const dots = (k, max) => `<span class="pat">${icon('dot').repeat(Math.max(0, k))}${icon('ring').repeat(Math.max(0, max - k))}</span>`;
+    const ic = interestColor(it.score);
+    const apps = p.st.apps + p.cst.apps;
+    const ava = (m) => (m.who === 'you' ? badge(u, 'sm') : m.who === 'club' && club ? badge(club, 'sm') : `<span class="ava-kit">${kitSvg(club || { colors: ['#3a4256', '#8f9bcc'] }, p.pos === 'GK')}</span>`);
+    const el=modal(`<div class="nx ${selling?'nx-sale':'nx-purchase'}" style="--hcb:${from?glow(from):'#3a4256'};--acb:${awayColor(from?glow(from):'#3a4256',to)}">
+      <header class="nx-top">
+        ${header(from)}
+        <div class="nx-steps">${steps.map(([l, k], i) => `${i ? '<i class="nx-link ' + (k <= stage ? 'done' : '') + '"></i>' : ''}<span class="${k < stage ? 'done' : k === stage ? 'on' : ''}"><em>${k < stage ? icon('check', 'sm') : i + 1}</em>${l}</span>`).join('')}</div>
+        ${header(to,true)}
+      </header>
+      <div class="nx-body">
+        <aside class="nx-dossier">
+          <div class="nx-who">${futCard(p, []).replace('class="fut ', 'class="fut sm ')}<div class="nx-id"><b>${flag(p.nat)}${esc(p.name)}</b><span>${FM.POS_NAME[p.pos]} · ${p.age} лет</span></div></div>
+          <div class="nx-facts">
+            <div><span>Стоимость</span><b>${FM.money(p.value)}</b></div>
+            <div><span>Зарплата</span><b>${p.club ? FM.money(p.wage) : '—'}</b></div>
+            <div><span>Контракт</span><b>${p.club ? `до ${p.contract + 1}` : 'нет'}</b></div>
+            <div><span>Потенциал</span><b>${esc(G.potLabel(p))}</b></div>
+            <div><span>Сезон</span><b>${apps ? `${apps} и · ${p.st.g + p.cst.g} г` : '—'}</b></div>
+            <div><span>Другой паспорт</span><b class="${p.nat!==G.countryOf(to.league) ? 'warn' : 'good'}">${p.nat!==G.countryOf(to.league) ? 'да' : 'нет'}</b></div>
+          </div>
+          <div class="nx-int">${ring(it.score, it.score >= 50 ? 'good' : it.score >= 30 ? 'warn' : 'bad', 'интерес')}<div><b style="color:${ic}">${it.label}</b><div class="nx-why">${it.why.map((w) => `<span>${esc(w)}</span>`).join('')}</div></div></div>
+          ${selling?`<div class="nx-pat">
+            <div><span>Ответить до</span><b>${FM.fmtDate(n.until)}</b></div>
+            <div><span>Раунды торга</span>${dots(Math.min(3,n.rounds||0),3)}</div>
+          </div>`:
+          `<div class="nx-pat">${club && !n.precontract ? `<div><span>Терпение клуба</span>${dots(n.patience, p.listed ? 6 : 5)}</div>` : ''}<div><span>Терпение игрока</span>${dots(n.pPatience, 4)}</div></div>`}
+          <button class="btn danger sm nx-end" id="n-end">${selling?'Отклонить предложение':'Закончить переговоры'}</button>
+        </aside>
+        <section class="nx-main">
+          ${n.precontract ? '<div class="note small">Контракт игрока истекает летом — можно подписать предварительный контракт без выплаты клубу. Игрок перейдёт после окончания сезона.</div>' : ''}
+          <div class="chat ng-chat nx-chat" id="chat">${n.log.map((m, i) => `<div class="msg ${['you','club','agent','player'].includes(m.who)?m.who:'club'} ${i === n.log.length - 1 ? 'new' : ''}"><span class="ava">${ava(m)}</span><span>${esc(m.text)}</span></div>`).join('') || `<div class="nx-empty">${icon(n.stage === 'club' ? 'shield' : 'user')}<b>${n.stage === 'club' ? `Сначала — сумма трансфера с «${esc(club.name)}»` : 'Предложите игроку условия контракта'}</b><span>${n.stage === 'club' ? 'Клуб ответит на ваше предложение и назовёт свою цену.' : 'Агент ответит и назовёт ориентир по зарплате.'}</span></div>`}</div>
+          <div class="nx-compose">${form}</div>
+        </section>
+      </div>
+    </div>`, 'wide nego nx-modal');
+    const chat=el.querySelector('#chat');
+    chat.scrollTop=chat.scrollHeight;
+    return el;
+  }
   function negoModal(pid) {
     const G = g(), s = G.s, u = G.userTeam();
     const p = P(pid);
@@ -14161,7 +14439,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const it = G.playerInterest(p, u);
     const blocked = G.negoBlocked(n);
     const stage = { club: 0, player: 1, done: 2 }[n.stage];
-    const dots = (k, max) => `<span class="pat">${icon('dot').repeat(Math.max(0, k))}${icon('ring').repeat(Math.max(0, max - k))}</span>`;
+
     let form = '';
     if (blocked) form = `<div class="note bad">${esc(blocked)}</div>`;
     else if (n.stage === 'club') {
@@ -14196,40 +14474,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           <div><span>Платим сейчас</span><b class="${c.now > u.money ? 'bad' : ''}">${FM.money(c.now)}</b><span>на счёте ${FM.money(u.money)}</span></div></div>
         <div class="row nx-signrow"><button class="btn primary" id="n-sign">${n.precontract ? 'Подписать предварительный контракт' : 'Подписать контракт'}</button></div>`;
     }
-    // Раскладка «стол переговоров»: сверху — откуда → этапы → куда; слева — досье игрока (интерес, факты, терпение);
-    // справа — переписка на всю высоту и закреплённая снизу панель предложения со шкалой разницы.
-    const ic = interestColor(it.score);
     const steps = [club && !n.precontract ? ['Клуб', 0] : null, ['Игрок', 1], ['Подписание', 2]].filter(Boolean);
-    const apps = p.st.apps + p.cst.apps;
-    const ava = (m) => (m.who === 'you' ? badge(u, 'sm') : m.who === 'club' && club ? badge(club, 'sm') : `<span class="ava-kit">${kitSvg(club || { colors: ['#3a4256', '#8f9bcc'] }, p.pos === 'GK')}</span>`);
-    const el = modal(`<div class="nx" style="--hcb:${club ? glow(club) : '#3a4256'};--acb:${awayColor(club ? glow(club) : '#3a4256', u)}">
-      <header class="nx-top">
-        <div class="nx-club">${club ? badge(club, 'lg') : '<span class="ng-free">FA</span>'}<div><b>${club ? esc(club.name) : 'Свободный агент'}</b><span>${club ? esc(s.leagues[club.league].short) : 'без клуба'}</span></div></div>
-        <div class="nx-steps">${steps.map(([l, k], i) => `${i ? '<i class="nx-link ' + (k <= stage ? 'done' : '') + '"></i>' : ''}<span class="${k < stage ? 'done' : k === stage ? 'on' : ''}"><em>${k < stage ? icon('check', 'sm') : i + 1}</em>${l}</span>`).join('')}</div>
-        <div class="nx-club me"><div><b>${esc(u.name)}</b><span>ваш клуб · ${FM.money(u.money)}</span></div>${badge(u, 'lg')}</div>
-      </header>
-      <div class="nx-body">
-        <aside class="nx-dossier">
-          <div class="nx-who">${futCard(p, []).replace('class="fut ', 'class="fut sm ')}<div class="nx-id"><b>${flag(p.nat)}${esc(p.name)}</b><span>${FM.POS_NAME[p.pos]} · ${p.age} лет</span></div></div>
-          <div class="nx-facts">
-            <div><span>Стоимость</span><b>${FM.money(p.value)}</b></div>
-            <div><span>Зарплата</span><b>${p.club ? FM.money(p.wage) : '—'}</b></div>
-            <div><span>Контракт</span><b>${p.club ? `до ${p.contract + 1}` : 'нет'}</b></div>
-            <div><span>Потенциал</span><b>${esc(G.potLabel(p))}</b></div>
-            <div><span>Сезон</span><b>${apps ? `${apps} и · ${p.st.g + p.cst.g} г` : '—'}</b></div>
-            <div><span>Другой паспорт</span><b class="${p.nat!==G.countryOf(u.league) ? 'warn' : 'good'}">${p.nat!==G.countryOf(u.league) ? 'да' : 'нет'}</b></div>
-          </div>
-          <div class="nx-int">${ring(it.score, it.score >= 50 ? 'good' : it.score >= 30 ? 'warn' : 'bad', 'интерес')}<div><b style="color:${ic}">${it.label}</b><div class="nx-why">${it.why.map((w) => `<span>${esc(w)}</span>`).join('')}</div></div></div>
-          <div class="nx-pat">${club && !n.precontract ? `<div><span>Терпение клуба</span>${dots(n.patience, p.listed ? 6 : 5)}</div>` : ''}<div><span>Терпение игрока</span>${dots(n.pPatience, 4)}</div></div>
-          <button class="btn danger sm nx-end" id="n-end">Закончить переговоры</button>
-        </aside>
-        <section class="nx-main">
-          ${n.precontract ? '<div class="note small">Контракт игрока истекает летом — можно подписать предварительный контракт без выплаты клубу. Игрок перейдёт после окончания сезона.</div>' : ''}
-          <div class="chat ng-chat nx-chat" id="chat">${n.log.map((m, i) => `<div class="msg ${m.who} ${i === n.log.length - 1 ? 'new' : ''}"><span class="ava">${ava(m)}</span><span>${esc(m.text)}</span></div>`).join('') || `<div class="nx-empty">${icon(n.stage === 'club' ? 'shield' : 'user')}<b>${n.stage === 'club' ? `Сначала — сумма трансфера с «${esc(club.name)}»` : 'Предложите игроку условия контракта'}</b><span>${n.stage === 'club' ? 'Клуб ответит на ваше предложение и назовёт свою цену.' : 'Агент ответит и назовёт ориентир по зарплате.'}</span></div>`}</div>
-          <div class="nx-compose">${form}</div>
-        </section>
-      </div>
-    </div>`, 'wide nego nx-modal');
+    const el=negotiationDesk({p,club,n,it,stage,steps,form});
     el.querySelector('#n-end').onclick = () => {
       // переговоры сбрасываются: договорённости с клубом и игроком забываются, начать можно заново
       if(!blocked)delete s.nego[pid];
@@ -14238,9 +14484,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       render();
       toast(`Переговоры по ${esc(p.name)} завершены.`);
     };
-    const chat = el.querySelector('#chat');
-    chat.scrollTop = chat.scrollHeight;
-    const after = (r) => { save(); negoModal(pid); if (r && r.status === 'broken') toast(esc(r.text)); };
+
+    const after = (r) => { save(); if(UI.tab==='transfers'&&UI.tf.view==='talks')render(); negoModal(pid); if (r && r.status === 'broken') toast(esc(r.text)); };
     const bid = el.querySelector('#n-bid');
     const q=id=>el.querySelector('#n-'+id);
     if(bid){
@@ -14251,10 +14496,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       function update(){
         const price=ask();
         q('price').textContent='Подставить '+FM.money(price);
-        q('meter').innerHTML=gapMeter(n.lastFee||0,price,'Вы предложили','Запрос клуба',FM.money);
+        q('meter').innerHTML=gapMeter(readMoney(fee),price,'Ваша сумма','Запрос клуба',FM.money);
       }
-      inst.onchange=sell.onchange=update;update();
-      q('price').onclick=()=>{fee.value=ask();fee.focus();};
+      inst.onchange=sell.onchange=fee.oninput=update;update();
+      q('price').onclick=()=>{fee.value=ask();update();fee.focus();};
     }
     if (bid) bid.onclick = () => {
       const fee = readMoney(el.querySelector('#n-fee'));
@@ -14267,11 +14512,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       function update(){
         const t={years:+q('years').value,role:q('role').value,bonus:readMoney(q('bonus')),release:readMoney(q('release'))};
         const ask=G.contractQuote(p,t,G.playerDemand(p,u,t.role),n.pPatience);
-        q('agent-meter').innerHTML=gapMeter(n.lastWage||0,ask,'Вы предложили','Запрос агента',v=>FM.money(v)+'/нед');
+        q('agent-meter').innerHTML=gapMeter(readMoney(q('wage')),ask,'Ваша сумма','Запрос агента',v=>FM.money(v)+'/нед');
         q('demand').textContent='Подставить '+FM.money(ask)+'/нед';
-        q('demand').onclick=()=>{q('wage').value=ask;q('wage').focus();};
+        q('demand').onclick=()=>{q('wage').value=ask;update();q('wage').focus();};
       }
-      for(const id of ['role','bonus','release','years'])q(id).oninput=update;
+      for(const id of ['role','bonus','release','years','wage'])q(id).oninput=update;
       update();
     }
     if (off) off.onclick = () => {
@@ -14456,7 +14701,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   function countUp(el, to, fmt, ms = 700) {
     if (reduceMotion() || !el) return;
     const t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    const step = (t) => { if(!el.isConnected)return; const k = FM.clamp((t - t0) / ms,0,1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
 
@@ -14747,11 +14992,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(diff>.05)items.push(['Ранее',diff,CAT_COL.other,'other']);
     }
     const hist = (u.fin.hist || []).map((h) => ({ y: h.m, label: FM.fmtDate(h.d), short: FM.fmtDate(h.d).replace(/^(\d+) (\S{3})\S*.*/, '$1 $2') }));
-    const money = (v) => FM.money(v).replace(' млн €', 'м').replace(' тыс. €', 'к');
+    const money = (v) => FM.balance(v).replace(' млн €', 'м').replace(' тыс. €', 'к');
     const maxW = top[0]?.wage || 1;
     const trend = hist.length >= 2 ? hist[hist.length - 1].y - hist[Math.max(0, hist.length - 5)].y : 0;
     main.innerHTML = `<div class="band" style="--hcb:${glow(u)}">${badge(u, 'lg')}
-        <div class="band-big"><span class="label">Деньги клуба</span><b class="${u.money < 0 ? 'bad' : ''}">${FM.money(u.money)}</b></div>
+        <div class="band-big"><span class="label">Деньги клуба</span><b class="${u.money < 0 ? 'bad' : ''}">${FM.balance(u.money)}</b><span class="fin-exact">${FM.euros(u.money)}</span></div>
         <div class="band-big"><span class="label">Итог недели</span><b class="${net < 0 ? 'bad' : 'good'}">${net >= 0 ? '+' : ''}${FM.money(net)}</b></div>
         <div class="band-meter"><span class="label">Зарплаты — ${ratio}% спонсорских денег</span><div class="meter"><i class="${ratio > 100 ? 'bad' : ratio > 85 ? 'warn' : 'good'}" style="width:${Math.min(100, ratio)}%"></i></div></div>
       </div>
@@ -14768,7 +15013,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="card"><h3>Доходы сезона</h3>${donut(inc, FM.money(incT), 'доходы')}</div>
         <div class="card"><h3>Расходы сезона</h3>${donut(exp, FM.money(expT), 'расходы')}</div>
         <div class="card"><h3>Домашние матчи</h3>
-        ${(()=>{const home=Object.values(s.matches).filter(m=>m.played && m.h===u.id && m.att).sort((a,b)=>b.date.localeCompare(a.date));
+        ${(()=>{const home=G.matchesFor(u.id).filter(m=>m.played && m.h===u.id && m.att).sort((a,b)=>b.date.localeCompare(a.date));
           const avg=home.length?Math.round(home.reduce((sum,m)=>sum+m.att,0)/home.length):0;
           return `<div class="brd-row">${ring(Math.min(100,Math.round(100*avg/(u.cap||1))),'good','заполняемость')}<div><b>${esc(u.stadium)}</b><div class="small muted">${home.length?'В среднем '+avg.toLocaleString('ru-RU')+' зрителей':'Домашних матчей пока нет'}</div></div></div>`+
           home.slice(0,4).map(m=>`<div class="list-item" data-match="${m.id}">${badge(T(m.a),'sm')}<span class="grow">${esc(T(m.a).name)}</span><b>${m.att.toLocaleString('ru-RU')}</b></div>`).join('');})()}</div>
@@ -15031,6 +15276,86 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const senderOf = (m) => SENDER[m.type] || SENDER.info;
   const IB_FILTERS = [['all', 'Все'], ['unread', 'Непрочитанные'], ['board', 'Руководство'], ['squad', 'Команда'], ['transfer', 'Трансферы'], ['job', 'Карьера']];
   const ibMatch = (m, f) => f === 'all' || (f === 'unread' ? !m.read || (m.data && !m.data.closed && ['offer', 'event', 'job'].includes(m.type)) : f === 'transfer' ? ['transfer', 'offer'].includes(m.type) : f === 'board' ? ['board', 'job', 'cup', 'awards'].includes(m.type) : m.type === f);
+  // Запрос на покупку нашего игрока. Сумма не списывается до финального подтверждения.
+  function saleModal(id,mode='offer',draft){
+    const G=g(),u=G.userTeam(),m=G.s.inbox.find(x=>x.type==='offer'&&x.id===id);
+    if(!m?.data||m.data.closed)return toast('Предложение уже закрыто.');
+    const d=m.data,p=P(d.pid),club=T(d.from);
+    if(!p||!club||p.club!==u.id){
+      d.closed=true;d.result='Предложение больше неактуально';m.read=true;
+      closeModal();save();render();return toast(d.result);
+    }
+    const reason=G.saleIssue(d),fee=d.fee;
+    const cut=G.sellOnCut(p,club,fee),net=Math.round((fee-cut)*10)/10;
+    const n={...d,log:d.log?.length?d.log:[{who:'club',text:m.text,date:m.date}]};
+    const it=G.playerInterest(p,club);
+    const steps=[['Предложение',0],['Торг',1],['Решение',2]];
+    const confirm=mode==='confirm'||!!d.agreed;
+    const stage=mode==='decline'||confirm?2:d.rounds?1:0;
+    const back='<button class="btn" id="sale-back">Назад</button>';
+    let form;
+    if(mode==='decline'){
+      form=`<b>Отклонить предложение «${esc(club.name)}» на ${FM.money(fee)}?</b>
+        <div class="row nx-signrow">${back}<button class="btn danger" id="sale-reject">Отклонить</button></div>`;
+    }else if(reason){
+      form=`<div class="note warn">${esc(reason)}</div><div class="row nx-signrow"><button class="btn" data-close>Вернуться к письму</button></div>`;
+    }else if(confirm){
+      form=`<b class="good">${d.agreed?'Цена согласована':'Подтверждение продажи'} · ${FM.money(fee)}</b>
+        <div class="kv">
+          ${cut?`<div><span>Прежнему клубу · ${p.sellOn.pct}%</span><b>−${FM.money(cut)}</b><span>${esc(T(p.sellOn.club).name)}</span></div>`:''}
+          <div><span>Клуб получит</span><b class="good">${FM.money(net)}</b><span>Единовременно</span></div>
+          <div><span>Освободится в неделю</span><b>${FM.money(p.wage)}</b></div>
+          <div><span>Баланс после сделки</span><b>${FM.euros(u.money+net)}</b></div>
+        </div><div class="row nx-signrow">${d.agreed?'<button class="btn" data-close>Решить позже</button>':back}
+        <button class="btn primary" id="sale-sign">Продать за ${FM.money(fee)}</button></div>`;
+    }else{
+      const initial=draft||Math.round(fee*(d.rounds?1.06:1.15)*10)/10;
+      form=`<div class="sale-price"><span>Предложение клуба</span><b>${FM.money(fee)}</b><span>до ${FM.fmtDate(d.until)}</span></div>
+        <div id="sale-meter"></div>
+        <div class="row nego-form sale-form">
+          ${moneyField('sale-ask','Ваша цена',initial,'тыс.')}
+          <button class="btn" id="sale-send">Запросить больше</button>
+          <button class="btn primary" id="sale-accept">Принять ${FM.money(fee)}</button>
+        </div>
+        <div class="small muted sale-warning">${d.rounds>=2?'Клуб может выйти из переговоров при новом запросе.':'Слишком высокий запрос может сорвать сделку.'} Продажу нужно подтвердить отдельно.</div>`;
+    }
+    const el=negotiationDesk({p,club,n,it,stage,steps,form,selling:true});
+    const find=key=>el.querySelector('#sale-'+key);
+    const field=find('ask'),value=()=>field?readMoney(field):draft;
+    el.querySelector('#n-end').onclick=()=>saleModal(id,'decline',value());
+    const finish=accept=>{
+      if(d.closed||p.club!==u.id||d.fee!==fee)return toast('Условия изменились. Откройте письмо заново.');
+      const reply=G.answerOffer(id,accept);
+      if(!d.closed)return toast(esc(reply));
+      save();render();
+      if(accept&&p.club===club.id){
+        ticketModal(p,u,club,{sale:true,fee,net,terms:{years:p.contract-G.s.season,wage:p.wage}});
+      }else{closeModal();toast(esc(reply));}
+    };
+    if(find('back'))find('back').onclick=()=>saleModal(id,'offer',draft);
+    if(find('reject'))find('reject').onclick=()=>finish(false);
+    if(find('sign'))find('sign').onclick=()=>finish(true);
+    if(!field)return;
+    const update=()=>{
+      const ask=value(),valid=Number.isFinite(ask)&&ask>fee;
+      find('send').disabled=!valid;
+      find('meter').innerHTML=gapMeter(fee,valid?ask:fee,'Клуб предлагает','Ваша цена',FM.money,
+        valid?'Разница '+FM.money(ask-fee):'Укажите цену выше предложения');
+    };
+    field.oninput=update;update();
+    find('accept').onclick=()=>saleModal(id,'confirm',value());
+    find('send').onclick=()=>{
+      const ask=value();
+      if(!Number.isFinite(ask)||ask<=fee||d.closed)return;
+      const rounds=d.rounds||0;
+      const reply=G.counterOffer(id,ask);
+      if((d.rounds||0)===rounds)return toast(esc(reply));
+      save();render();
+      if(d.closed){closeModal();toast(esc(reply),4000);}
+      else saleModal(id);
+    };
+  }
+
   // действия письма: предложения, вакансии, события, церемонии
   function offerCard(m) {
     if(!m.data || m.data.closed)return '';
@@ -15044,8 +15369,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <span>${moodLabel(p.morale)} · ${FM.money(p.wage)}/нед · контракт до лета ${p.contract+1}</span></div></div>`:''}</div>`;
   }
   function msgActions(m) {
-    if (m.type === 'offer' && m.data) return m.data.closed ? `<div class="ib-res">${esc(m.data.result || 'Закрыто')}</div>` : `<div class="row ib-acts"><button class="btn sm primary" data-acc="${m.id}">Принять</button><button class="btn sm" data-dec="${m.id}">Отклонить</button>
-        <span class="haggle">${(() => { const k = FM.roundValue(m.data.fee * 1.2), un = moneyUnit(k), mm = un === 'млн'; return `<input class="sm" type="number" min="0" step="${mm ? 0.05 : 5}" data-unit="${un}" data-ask="${m.id}" value="${mm ? Math.round(k / 10) / 100 : k}" title="Ваша цена"><span class="small muted">${un} €</span>`; })()}<button class="btn sm" data-haggle="${m.id}">Попросить больше</button></span><span class="small muted">до ${FM.fmtDate(m.data.until)}</span></div>`;
+    if(m.type==='offer'&&m.data){
+      const d=m.data;
+      if(d.closed)return `<div class="ib-res">${esc(d.result||'Закрыто')}</div>`;
+      return `<div class="row ib-acts sale-entry">
+        <div class="grow"><b>${FM.money(d.fee)}</b><small>Ответить до ${FM.fmtDate(d.until)}</small></div>
+        <button class="btn primary" data-sale="${m.id}">${d.agreed?'Проверить условия':d.rounds?'Продолжить переговоры':'Открыть переговоры'}</button>
+        <button class="btn sm" data-decline="${m.id}">Отклонить</button></div>`;
+    }
     if (m.type === 'job' && m.data) return m.data.closed ? (m.data.result ? `<div class="ib-res">${esc(m.data.result)}</div>` : '') : `<div class="row ib-acts"><button class="btn sm primary" data-job="${m.id}">Принять предложение</button><button class="btn sm" data-jobno="${m.id}">Отказаться</button></div>`;
     return '';
   }
@@ -15074,12 +15405,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     main.querySelectorAll('[data-ibf]').forEach((b) => b.onclick = () => { UI.ibFilter = b.dataset.ibf; UI.ibSel = null; render(); });
     main.querySelectorAll('[data-msg-id]').forEach((b) => b.onclick = () => { UI.ibSel = +b.dataset.msgId; render(); });
     main.querySelector('#ib-readall').onclick = () => { s.inbox.forEach((m) => { if (!msgOpen(m)) m.read = true; }); save(); render(); };
-    main.querySelectorAll('[data-acc]').forEach((b) => b.onclick = () => { toast(esc(G.answerOffer(+b.dataset.acc, true))); save(); render(); });
-    main.querySelectorAll('[data-haggle]').forEach((b) => b.onclick = () => {
-      const v = readMoney(main.querySelector(`[data-ask="${b.dataset.haggle}"]`));
-      toast(esc(G.counterOffer(+b.dataset.haggle, v)), 4000); save(); render();
-    });
-    main.querySelectorAll('[data-dec]').forEach((b) => b.onclick = () => { G.answerOffer(+b.dataset.dec, false); save(); render(); });
+    main.querySelectorAll('[data-sale]').forEach(b=>b.onclick=()=>saleModal(+b.dataset.sale));
+    main.querySelectorAll('[data-decline]').forEach(b=>b.onclick=()=>saleModal(+b.dataset.decline,'decline'));
     main.querySelectorAll('[data-jobno]').forEach((b) => b.onclick = () => {
       const m = s.inbox.find((x) => x.id === +b.dataset.jobno);
       if (m && m.data) { m.data.closed = true; m.data.result = 'Вы отказались'; }
