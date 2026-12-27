@@ -3447,6 +3447,50 @@ html.rot .q-actions{padding-bottom:10px}
  .dv-peak{display:block}
 }
 
+
+
+/* Штаб клуба */
+.cx-box{--cx:#77b1ff;background:radial-gradient(ellipse 65% 230px at 0 -25%,color-mix(in srgb,var(--cx) 16%,transparent),transparent),linear-gradient(120deg,#162443,#101a35);border:1px solid var(--stroke);border-radius:16px;margin:12px 0;padding:16px 18px;font-size:var(--fs-md);line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.cx-box h3{margin:3px 0 7px;font:700 var(--fs-xl)/1.2 var(--f-display)}
+.cx-box p,.cx-box small,.cx-top small,.cx-box summary,.cx-rule{color:var(--muted);font-size:var(--fs-sm);line-height:1.5}
+.cx-box p{margin:6px 0}.cx-box small,.cx-box strong{display:block}
+.cx-top,.cx-line{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.cx-box strong{font:700 var(--fs-xl)/1.2 var(--f-display);margin:3px 0;color:var(--cx)}
+.cx-top>*,.cx-line>*{min-width:0}
+.cx-line,.cx-player{width:100%;padding:11px 0;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.cx-line{border-top:1px solid var(--stroke);flex-wrap:nowrap}
+.cx-player{width:auto;padding:2px 0;font-weight:650}
+button.cx-line,.cx-player{cursor:pointer}button.cx-line:hover,.cx-player:hover,.cx-box summary:hover{color:var(--cx)}
+.cx-box summary{cursor:pointer;color:var(--cx);font-weight:700}
+.cx-box details,.cx-rule{margin-top:11px;border-top:1px solid var(--stroke);padding-top:10px}
+.cx-box details .cx-line:first-of-type{border-top:0}
+.cx-right{text-align:right;flex-shrink:0;max-width:49%}
+.cx-3,.cx-split,.cx-price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.cx-3>div{background:var(--glass);padding:10px;border-radius:11px}
+.cx-3 b{display:block;font:600 var(--fs-lg)/1.4 var(--f-display)}
+.cx-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cx-split .cx-box{margin:0}.cx-ledger{margin-bottom:16px}
+.cx-price{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cx-price button{background:var(--glass);font-size:var(--fs-sm);color:var(--text);border:1px solid var(--stroke);border-radius:8px;padding:8px 0;font-weight:700;cursor:pointer}
+.cx-price button[aria-pressed=true]{color:#091330;background:#ffca30}
+.cx-price button:hover{border-color:#ffca30}
+.cx-pips{display:flex;gap:4px;margin-top:6px}
+.cx-pips i{height:5px;border-radius:5px;flex:1;background:var(--stroke2)}
+.cx-pips i.on{background:var(--cx)}
+.cx-med,.cx-forecast{--cx:#69e6bd}
+.cx-forecast strong{font-size:var(--fs-2xl)}
+.cx-story,.cx-partners{--cx:#f8cc62}
+.cx-story>.cx-top{padding:10px;border-radius:12px;background:var(--glass)}
+.cx-quote,.cx-press blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid #6aacff;background:var(--glass);font-size:var(--fs-sm);line-height:1.5}
+.cx-talk .rm-choice,.cx-press .rm-choice{white-space:normal;height:auto;padding:11px 14px;margin:7px 0;line-height:1.4}
+.cx-press h3{margin:14px 0}.cx-rule small{margin-top:4px}
+@media(max-width:850px){.cx-split{grid-template-columns:1fr}.cx-loans .cx-line{flex-wrap:wrap}}
+@media(max-width:600px){
+.cx-box{padding:12px}.cx-3>div{padding:7px}.cx-3{gap:4px}.cx-ledger .cx-3{grid-template-columns:1fr}
+.cx-ledger .cx-3>div{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.cx-3 small,.cx-price button{font-size:var(--fs-xs)}.cx-box strong{font-size:var(--fs-lg)}
+.cx-box .cx-line{gap:7px}.cx-pips{gap:2px}.cx-line .cx-player{max-width:75%}}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -3812,7 +3856,7 @@ FM.wageFor = (value, tier) => Math.max([0, 0.5, 0.15, 0.05][tier] || 0.05, value
 
 FM.FIN_CATS = { sponsor: 'Спонсоры', wages: 'Зарплаты', tickets: 'Билеты', transfers: 'Трансферы', prizes: 'Призовые', other: 'Прочее' };
 FM.finCat = (what, amount) => {
-  if (what === 'Спонсоры') return 'sponsor';
+  if(['Спонсоры','Спонсорский бонус','Партнёр клуба'].includes(what))return 'sponsor';
   if (what === 'Зарплаты') return 'wages';
   if (what === 'Билеты') return 'tickets';
   if (/^(Покупка|Продажа|Рассрочка|Агент|Аренда|Расторжение|Продление|\d+% с перепродажи)/.test(what)) return 'transfers';
@@ -8484,7 +8528,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.skills = new Map();
       for(const p of this.onPitch.map(o=>o.p).concat(this.bench)){
         this.fitness[p.id]=this.startFit[p.id]=p.fit;
-        this.skills.set(p,{attr:FM.profile(p),base:game.rating(p),GK:0,DF:0,UN:0,FW:0});
+        this.skills.set(p,{health:game.medical(p),attr:FM.profile(p),base:game.rating(p),GK:0,DF:0,UN:0,FW:0});
       }
       this.slotMinutes={};
       this.recalc();
@@ -8558,7 +8602,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     constructor(game, home, away, opts = {}) {
       this.game = game;
       this.opts = opts;
-      const lh = game.matchLineup(home), la = game.matchLineup(away);
+      const lh = game.matchLineup(home,opts), la = game.matchLineup(away,opts);
       this.home = new Side(game, home, lh.xi, lh.bench, true);
       this.away = new Side(game, away, la.xi, la.bench, false);
       this.minute = 0;
@@ -8782,7 +8826,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         }
         this.discipline(s, o);
         const load = s.onPitch.reduce((v,o)=>v+Math.max(0,85-s.fitness[o.p.id]),0)/100;
-        if (s.onPitch.length>2 && Math.random() < .00135 * (1+load+.13*(t.press-1))) this.injury(s);
+        const hazard=s.onPitch.reduce((v,o)=>v+s.skills.get(o.p).health.risk,0)/Math.max(1,s.onPitch.length);
+        if (s.onPitch.length>2 && Math.random() < .00135 * hazard*(1+load+.13*(t.press-1))) this.injury(s);
         this.tire(s);
       }
       if (!happened && Math.random() < 0.12) {
@@ -9083,10 +9128,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
 
     injury(s) {
-      const o = FM.weighted(s.onPitch,x=>1+Math.max(0,90-s.fitness[x.p.id])/18);
+      const o=FM.weighted(s.onPitch,x=>s.skills.get(x.p).health.risk*(1+Math.max(0,90-s.fitness[x.p.id])/18));
       if (!o) return;
       const days = FM.weighted([[3, 5], [7, 3], [14, 2], [28, 1], [60, 0.4], [150, 0.15]], (x) => x[1])[0];
-      const d = FM.ri(Math.ceil(days * 0.6), days);
+      const h=s.skills.get(o.p).health,again=h.watch&&Math.random()<FM.clamp(1-1/h.risk,0,.8);
+      const d=again?FM.clamp(Math.round(h.h.days*(.6+Math.random()*.55)),4,100):FM.ri(Math.ceil(days*.6),days);
+      if(again)(s.relapses||={})[o.p.id]=true;
       s.injured = s.injured || {};
       s.injured[o.p.id] = d;
       this.log('injury', `${o.p.name} получает травму и не может продолжать игру.`, s, { pid: o.p.id, days: d });
@@ -9337,6 +9384,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
       for(const p of Object.values(this.players)){
         if(!Number.isFinite(p.pot))p.pot=p.ovr;
+        if(p.inj&&!p.cases?.length)p.cases=[{name:p.diagnosis||'Травма',source:'До обновления',days:p.inj,until:FM.addDays(state.date,p.inj),club:p.club,rehab:!!p.rehab}];
         p.devStart??=p.ovr;
         const minutes=p.st.mins+p.cst.mins;
         if(minutes&&p.devRated==null){
@@ -9538,7 +9586,46 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return w;
     }
     squadValue(team) { return this.squad(team).reduce((a, p) => a + p.value, 0); }
-    isAvailable(p) { return !p.inj && !p.sus && !this.onStrike(p); }
+    isAvailable(p) { return !p.inj && !p.sus && !this.onStrike(p)&&!(p.holdUntil>this.s.date); }
+    medical(p){
+      const h=p.cases?.[0],watch=!!h&&!p.inj&&p.watchUntil>this.s.date,rest=p.holdUntil>this.s.date;
+      let risk=1;
+      if(watch)risk+=((h.relapse?1.8:1.15)+(h.days>=28?.45:0))*(h.rehab?.71:1)*(h.care?.4:1);
+      if(p.plan==='growth')risk+=.22;
+      if(p.fit<75)risk+=.18;
+      if(p.age>32)risk+=.13;
+      if(p.plan==='rest')risk*=.82;
+      return {risk,watch,rest,h};
+    }
+    openCase(p,days,source,relapse=false,label=''){
+      const prev=p.cases?.[0],now=this.s.date;
+      if(p.club===this.s.user&&this.s.room?.story?.key==='clinic')this.s.room.story.value++;
+      const name=relapse&&prev?prev.name:label|| (days<=5?'Ушиб':days<=14?'Растяжение мышц':days<=40?'Повреждение голеностопа':'Травма связок колена');
+      const record={name,source,days,start:now,club:p.club,relapse:!!(prev&&relapse),until:FM.addDays(now,days)};
+      p.cases=[record,...(p.cases||[])].slice(0,10);
+      p.inj=days;p.diagnosis=name;p.rehab=false;delete p.holdUntil;delete p.watchUntil;
+      if(p.club===this.s.user)this.msg((record.relapse?'Рецидив':'Травма')+' · '+p.name,name+'. Срок восстановления '+days+' дн. Возвращение около '+FM.fmtDate(record.until)+'. В карточке игрока можно выбрать курс восстановления.','squad',{devPage:'development',devPid:p.id,club:p.club});
+    }
+    careDays(p){return Math.min(7,Math.ceil(FM.clamp(Math.round((p.cases?.[0]?.days||1)*.6)+6,7,35)/3));}
+    endCase(p){
+      const h=p.cases?.[0];p.fit=Math.min(p.fit,p.rehab?83:72);
+      if(h){
+        h.end=this.s.date;h.rehab=!!p.rehab;
+        const period=FM.clamp(Math.round(h.days*.6)+6,7,35);
+        p.watchUntil=FM.addDays(this.s.date,period);
+        if(h.care||p.club&&p.club!==this.s.user&&h.days>=21){
+          h.care=true;p.holdUntil=FM.addDays(this.s.date,this.careDays(p));
+        }
+      }
+      p.rehab=false;p.diagnosis=null;
+    }
+    protect(p){
+      const {watch,h}=this.medical(p);
+      if(!h||h.care||p.club!==this.s.user||!p.inj&&!watch)return false;
+      h.care=true;
+      if(!p.inj)p.holdUntil=FM.addDays(this.s.date,this.careDays(p));
+      return true;
+    }
     onStrike(p) { return !!p.strikeUntil && p.strikeUntil>this.s.date; }
     ratingParts(p) {
       const t=this.teams[p.club], ratings=p.rh;
@@ -9597,7 +9684,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const peers=d.groups.filter(g=>g.ids.includes(p.id));
         const wave=peers.some(g=>g.mood<35)?-1:peers.some(g=>g.mood>=76)?1:0;
         const boost=(d.leaders.includes(p.id)?0:tone)+wave;
-        if(boost && (boost>0?p.morale<75:p.morale>35))p.morale=FM.clamp(p.morale+Math.sign(boost),10,100);
+        if(boost && (boost>0?p.morale<75:p.morale>35))p.morale=FM.clamp(p.morale+Math.sign(boost)*(this.nature(p).group===5?1.5:1),10,100);
       }
     }
     mentorPool(t=this.userTeam()){
@@ -9639,8 +9726,9 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(s.room?.team===s.user && s.room.year===s.season) return s.room;
       const remaining=Object.values(s.matches).filter(m=>!m.played && m.comp===u.league && (m.h===u.id || m.a===u.id)).length;
       const young=this.squad(u).some(p=>p.age<=22 && !p.inj);
-      return s.room={team:s.user,year:s.season,young,minutes:0,target:remaining*(young?6:8),floor:Math.min(0,Math.floor(u.money)),
-        chat:{},press:[],event:null,log:[],pending:null};
+      const prev=s.room?.team===s.user?s.room:null;
+      return s.room={cred:prev?.cred??50,team:s.user,year:s.season,young,minutes:0,target:remaining*(young?6:8),floor:Math.min(0,Math.floor(u.money)),
+        chat:prev?.chat||{},press:prev?.press||[],story:prev?.story,storyLast:prev?.storyLast,event:prev?.event?.part?prev.event:null,log:prev?.log||[],pending:null};
     }
     goals() {
       const b=this.room(),u=this.userTeam(),row=this.table(u.league).find(r=>r.id===u.id);
@@ -9665,7 +9753,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const buffered=res<0&&this.squad(t).some(p=>p.pers==='leader'&&side.mins[p.id]>0);
       for(const p of this.squad(t)){
         const mins=side.mins[p.id]||0;
-        if(!p.inj&&!this.onStrike(p)||mins){
+        if(p.loan){const q=p.loan;q.games=(q.games||0)+1;q.minutes=(q.minutes||0)+mins;q.apps=(q.apps||0)+(mins>0?1:0);}
+        if(!p.inj&&!(p.holdUntil>this.s.date)&&!this.onStrike(p)||mins){
           const last=p.devMins||=[];
           last.push(mins);
           if(last.length>6)last.shift();
@@ -9673,22 +9762,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         p.devGoal??=this.devGoal(p);
         p.devGames=(p.devGames||0)+1;
         const swing=res<0?-2-Math.min(5,streak)+(buffered?1:0)+(p.pers==='pro'?1:0):res>0?5:1;
-        p.morale=FM.clamp(p.morale+swing+(p.pers==='volatile'?Math.sign(res)*2:0),10,100);
+        p.morale=FM.clamp(p.morale+swing+(res<0?this.nature(p).grit-3:0)+(p.pers==='volatile'?Math.sign(res)*2:0),10,100);
         if(mins) p.lastPlayed=this.s.date;
         if(!mine) continue;
         if(m.comp===t.league && (b.young?p.age<=22:!side.starters.has(p.id))) b.minutes+=mins;
-        if(p.promise && (mins>0||(!p.inj && !p.sus && !side.suspended?.has(p.id))) && !this.onStrike(p)){
-          p.promise.left--;
-          if(mins>=5 || !p.promise.left){
-            const ok=mins>=5;
-            p.morale=FM.clamp(p.morale+(ok?9:-18),10,100);
-            this.chatLine(p,ok?'Спасибо за шанс. Слово вы держите.':'Вы обещали мне игровое время. Доверять вам будет трудно.');
-            this.msg(p.name+' • обещание',ok?'Игрок благодарен за игровое время.':'Обещание нарушено. Игрок разочарован.','squad');
-            p.promise=null;
-          }
+        if(p.promise && (mins>0||(!p.inj&&!(p.holdUntil>this.s.date) && !p.sus && !side.suspended?.has(p.id))) && !this.onStrike(p)){
+          this.promiseMatch(p,side,mins);
         }
       }
       if(!mine)return;
+      this.storyMatch(m,side,res);
+      this.pressResult(b,side,m,res);
       if(streak===3)this.msg('Болельщики требуют реакции','Три поражения подряд. Давление с трибун снижает игровой рейтинг. Обратитесь к прессе или поговорите с игроками.','squad');
       const rival=this.teams[m.h===t.id?m.a:m.h];
       b.pending={mid:m.id,date:this.s.date,op:rival.name,score:m.hg+'–'+m.ag+(m.pens?' (пен. '+m.pens.join('–')+')':''),result:res,streak,
@@ -9702,36 +9786,97 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(!n || n.date>FM.addDays(d,3) || b.preview===n.id) return null;
       return {date:n.date,id:n.id,op:this.teams[n.h===this.s.user?n.a:n.h].name,pre:true};
     }
-    questions(){
-      const a=this.pressTopic();
-      if(!a)return [];
-      const issue=a.pre?['Что важнее в подготовке к этому матчу?',[
-        ['Поработаем над стандартами',1,0,1],['Дадим шанс молодым',2,-3,-1],['Соберём сильнейших',-1,-3,2]]]
-      :a.injuries?['Как команда справится с травмами?',[
-        ['Дадим игрокам время на лечение',4,0,-1],['Доверимся резерву',2,-3,0],['Попросим усиление',1,-5,-2]]]
-      :a.red?['Удаление повлияло на игру. Поддержите своего игрока?',[
-        ['Ответственность общая',4,1,-1],['Разберём фол с игроком',1,-3,1],['Дисциплина важнее всего',-3,-4,2]]]
-      :a.streak>=2?['Это уже '+a.streak+' поражений подряд. Что измените?',[
-        ['Вместе с капитаном пересмотрим тактику',3,-3,-1],['Проведём встречу с болельщиками',0,-9,0],['В старт вернётся конкуренция',-3,-4,2]]]
-      :a.shots>=15&&a.scored<3?['Удары — '+a.shots+', голы — '+a.scored+'. Как улучшить реализацию?',[
-        ['Потренируем выходы один на один',2,-2,0],['Моим форвардам нужно доверие',4,3,0],['Изменим состав звеньев',-2,-4,2]]]:null;
-      const lead=a.pre?'Как сыграете против «'+a.op+'»?':a.result>0?'Кому вы обязаны этой победой?':a.result<0?'Кто отвечает за поражение?':'Что помешало победить в основное время?';
-      return [[lead,[
-        [a.pre?'Доверяю всей обойме':a.result>0?'Каждому игроку, включая запасных':'Беру ответственность на себя',5,1,-1],
-        [a.pre?'Будем играть на победу':a.result>0?'Это победа наших трибун':'Фанаты заслуживают большего',-2,-10,1],
-        ['Главное — выполнить задачу руководства',-2,4,3]]],
-        issue||[(this.userTeam().pressure||0)>=30?'Трибуны недовольны. Что им ответите?':'Какой будет следующая неделя?',[
-          ['Проведём открытую тренировку',-1,-9,0],['Защищу команду от лишнего шума',3,4,0],['Разберём ошибки с руководством',0,1,1]]]];
+    pressResult(b,side,m,res){
+      const q=b.claim;
+      if(!q||q.mid!==m.id)return;
+      const minutes=this.squad(side.team).filter(p=>p.age<=22).reduce((n,p)=>n+(side.mins[p.id]||0),0);
+      const ga=side.team.id===m.h?m.ag:m.hg;
+      const ok={win:res>0,safe:ga<=2,kids:minutes>=10,attack:side.goals>=3,solid:res>=0}[q.kind];
+      b.cred=FM.clamp((b.cred??50)+(ok?7:-10),0,100);
+      this.adjust(ok?2:-2,ok?-5:6,ok?2:-2);
+      const text=(ok?'Слово сдержано':'Заявление не подтвердилось')+' · '+q.quote+(q.kind==='kids'?' Молодёжь сыграла '+minutes+' мин.':' Счёт '+m.hg+'–'+m.ag+'.');
+      b.verdict={mid:m.id,ok,text};delete b.claim;
+      b.log.unshift({date:this.s.date,text});b.log=b.log.slice(0,10);
+      this.news('«'+side.team.name+'». '+text);
+    }
+    questions(first=0){
+      const a=this.pressTopic(),b=this.room(),u=this.userTeam();if(!a)return [];
+      const id=a.mid||a.id,m=this.s.matches[id],opp=this.teams[m?.h===u.id?m?.a:m?.h];
+      const sq=this.squad(u),fit=sq.filter(p=>this.isAvailable(p)),kids=fit.filter(p=>p.age<=22);
+      const last=b.press[0],roll=k=>FM.devRoll(this.s.devSeed,id,k,this.s.season);
+      const pick=(list,k)=>list[Math.floor(roll(k)*list.length)];
+      const pool=[],add=(q,...o)=>pool.push([q,o]);
+      const firstQ=a.pre?pick(['Что пообещаете трибунам перед игрой с «'+a.op+'»?','Каким результатом против «'+a.op+'» будете довольны?','О чём сегодня говорили с командой перед матчем?'],300):
+        b.verdict?.mid===id?b.verdict.text+' Как отреагировала раздевалка?':
+        a.result>0?pick(['За счёт чего обыграли «'+a.op+'»?','Что скажете об игре с «'+a.op+'»?','Чем особенно гордитесь сегодня?'],305):
+        a.result<0?pick(['Что не сработало против «'+a.op+'»?','Кто возьмёт ответственность за этот результат?','Что скажете болельщикам после поражения?', 'Какой урок извлекли из этой игры?'],305):'Чего не хватило для победы?';
+      const claims=[['Выйдем за победой. Другой цели нет.',2,-5,1,'win'],['Удержим соперника в пределах двух голов.',0,-3,2,'safe'],['Забьём хотя бы три.',3,-4,0,'attack'],['Не проиграем этот матч.',1,-2,1,'solid']];
+      if(kids.length)claims.push(['Молодёжь до 22 лет включительно получит минимум 10 минут в сумме.',4,-1,0,'kids']);
+      const k=Math.floor(roll(306)*claims.length);
+      const reviewed=b.verdict?.mid===id;
+      const post=reviewed&&b.verdict.ok?[
+        ['Игроки рады, что сдержали слово. Это их заслуга.',4,0,-1,'group'],
+        ['Слышали поддержку даже на разминке. Этот вечер для болельщиков.',2,-5,0,'fans'],
+        ['Отметили результат и уже обсуждаем, что улучшить.',1,1,2,'boss']
+      ]:reviewed?[
+        ['Ребята расстроены. За мои обещания отвечаю я.',4,1,-1,'group'],
+        ['Понимаем недовольство трибун. Нам есть что исправить.',1,-5,0,'fans'],
+        ['Разговор был жёстким. На разборе пересмотрим роли.',-2,-2,2,'boss']
+      ]:a.result===0?[
+        ['Я слишком поздно поменял сочетания. Ответственность на мне.',3,0,-1,'group'],
+        ['Мы осторожничали. Зрители ждали смелой игры.',-1,-5,0,'fans'],
+        ['Не хватило хладнокровия на чужой половине.',0,-1,1,'boss']
+      ]:a.result>0?[['Всё решили смены со скамейки.',4,0,-1,'group'],['Победа для трибун.',1,-6,0,'fans'],['Мы точно выполнили план.',0,2,2,'boss']]:
+        [['Ответственность беру на себя.',4,1,-1,'group'],['Болельщики заслуживают большего.',-1,-7,0,'fans'],['Пора усилить конкуренцию за место.',-2,-2,2,'boss']];
+      const lead=a.pre?[claims[k],claims[(k+2)%claims.length],['Не буду раздавать обещания до стартового свистка.',1,2,0,'quiet']]:post;
+      const topic=lead[first]?.[4];
+      if(a.pre){
+        if(topic==='win')add('А если к последней минуте будет ничья?',['Пойдём с пятым полевым, если соперник сядет глубоко.',0,-4,1],['Доверюсь решению капитана.',3,0,0],['Сначала исключим потерю в центре.',1,1,2]);
+        if(topic==='solid')add('Это означает, что сыграете от обороны?',['Мы нацелены на победу.',2,-4,0],['Сначала нужна дисциплина при потерях.',0,1,2],['Не хочу давить на ребят.',4,1,-1]);
+        if(topic==='kids')add('Кого из молодых выделите?', [kids[0].name+' готов к ответственности.',2,1,0,'praise',kids[0].id],['У нас нет любимчиков.',1,-2,1],['Пусть ответят своей игрой.',0,-3,0]);
+        if(topic==='safe')add('Будете перестраиваться ради обороны?',['Начнём с контроля мяча.',2,1,0],['Хочу видеть плотную опеку.',0,-2,1],['Доверяю нашему вратарю.',3,-1,-1]);
+        if(topic==='attack')add('Готовы открыться ради третьего гола?',['Риск оправдан в концовке.',2,-2,0],['Доверюсь чутью нападающих.',3,0,-1],['Только если позволит счёт.',0,1,2]);
+        if(opp?.rep>u.rep+4)add('Вас считают аутсайдером. Это давит?',['Сниму давление с ребят.',4,1,-1],['Соперник может нас недооценить.',2,-3,0],['Таблица не даёт никому форы.',0,-2,1]);
+        if(m?.ko)add('Что будете делать, если дело дойдёт до пенальти?',['Удары отрабатывали все.',3,0,0],['Решающим станет хладнокровие.',1,-3,0],['Отвечу за выбор бьющих.',2,1,1]);
+      }else{
+        const hero=Object.entries(m?.ratings||{}).filter(([pid])=>this.players[pid]?.club===u.id).sort((a,b)=>b[1]-a[1])[0];
+        if(a.injuries)add('Кого ждать на площадке после сегодняшних травм?',['Решение за врачами.',4,0,-1],['Пора довериться резерву.',2,-3,0],['Нам потребуется усиление.',0,-4,-1]);
+        if(a.red)add('Осудите удалённого игрока публично?',['Разговор останется в раздевалке.',3,1,0],['Нельзя так подводить клуб.',-2,-2,2],['Разберём все командные фолы.',1,-2,1]);
+        if(a.streak>=2)add('Уже '+a.streak+' поражений подряд. Не потеряли команду?',['Капитан поможет сплотиться.',3,-3,-1],['Готов к встрече с трибунами.',0,-7,0],['У каждого будет шанс на тренировке.',1,-1,1]);
+        if(hero&&hero[1]>=7)add(this.players[hero[0]].name+' получил '+hero[1].toFixed(1)+'. Его вклад решающий?',['Сегодня он был примером для всех.',1,-2,0,'praise',+hero[0]],['Это работа всей четвёрки.',3,0,0],['Хочу увидеть стабильность.',-1,0,2]);
+        if(a.shots>0)add('Удары — '+a.shots+', голы — '+a.scored+'. Как оцените завершение?',['Любой удар должен быть подготовлен.',0,-2,1],['Я доверяю нашим форвардам.',3,1,0],['Посмотрим карту ударов вместе.',2,-1,0]);
+        if(topic==='fans')add('С трибун вас слышно. А вы слышите болельщиков?',['Обсудим с ними игру лично.',0,-6,0],['Игроков от критики защищу.',4,2,-1],['Лучший ответ дадим в следующем туре.',1,0,1]);
+      }
+      if(u.money<0)add('Долги клуба мешают подготовке?',['Штаб бережёт каждое евро.',0,-2,2],['Не позволю отвлекать игроков.',3,1,0],['Решение за руководством.',1,-2,-2]);
+      if((u.pressure||0)>=30)add('Почему растёт недовольство на трибунах?',['Сами подняли ожидания.',1,-6,-1],['Приходите поддержать ребят.',2,-4,0],['Впереди ещё много работы.',1,1,1]);
+      if(sq.some(p=>this.onStrike(p)))add('Игроки отказываются тренироваться. Есть выход?',['Готов к личным разговорам.',4,0,-1],['Поставим интересы клуба выше.',-2,-3,2],['Команде нужно время.',1,2,0]);
+      const fresh=pool.filter(x=>x[0]!==last?.follow);
+      const direct=a.pre&&topic!=='quiet';
+      const second=direct&&(!last||last.follow!==pool[0]?.[0])&&roll(322)<.68?pool[0]:pick(fresh.length?fresh:pool,309+first);
+      return [[firstQ,lead],second||pick([
+        ['Какая роль сегодня у капитана?',[['Собрать команду после неудач.',3,1,0],['Управлять сменами на площадке.',1,-2,0],['Спрашивать за дисциплину.',-1,-2,2]]],
+        ['Чего ждёте от игроков ротации?',[['Сохранить темп первых минут.',2,-1,0],['Дать отдых лидерам.',1,-1,1],['Выиграть место в основе.',0,-3,0]]],
+        ['Кому доверите ключевые решения?',[['Опытным игрокам.',1,-2,0],['Сделаем ставку на весь состав.',3,0,-1],['Последнее слово за штабом.',0,1,2]]]
+      ],314+first)];
     }
     pressAnswer(ids){
-      const a=this.pressTopic(),q=this.questions(),b=this.room();
-      if(!a||ids.length!==q.length||q.some((v,i)=>!v[1][ids[i]]))return false;
+      const a=this.pressTopic(),q=this.questions(ids[0]),b=this.room(),u=this.userTeam();
+      if(!a||ids.length!==2||q.some((v,i)=>!v[1][ids[i]]))return false;
       const quotes=q.map((v,i)=>v[1][ids[i]]);
-      for(const [,m,f,c] of quotes)this.adjust(m,f,c);
-      const headline=this.userTeam().name+' • '+a.op+' '+(a.score||'')+' — «'+quotes[0][0]+'». '+quotes[1][0]+'.';
-      b.press.unshift({date:this.s.date,text:headline});b.press.length=Math.min(8,b.press.length);
-      this.news(headline);
-      if(a.pre)b.preview=a.id;else b.pending=null;
+      const repeat=b.press[0]?.quote===quotes[0][0];
+      for(const [,m,f,c,tag,pid] of quotes){
+        this.adjust(m,f,c);
+        if(tag==='praise'&&this.players[pid]?.club===u.id){
+          const p=this.players[pid];this.bond(p,4);p.morale=Math.min(100,p.morale+5);
+          this.chatLine(p,'Слышал, что вы сказали обо мне журналистам. Спасибо за поддержку!');
+        }
+      }
+      if(a.pre&&quotes[0][4]!=='quiet')b.claim={mid:a.id,kind:quotes[0][4],quote:quotes[0][0]};
+      if(repeat){b.cred=Math.max(0,(b.cred??50)-3);this.adjust(-1,3,0);}
+      if((b.cred??50)<35)this.adjust(0,3,-1);
+      const text=u.name+' · '+a.op+' '+(a.score||'')+' — «'+quotes[0][0]+' '+quotes[1][0]+'»';
+      b.press.unshift({date:this.s.date,text,quote:quotes[0][0],follow:q[1][0]});b.press.length=Math.min(12,b.press.length);
+      this.news(text);if(a.pre)b.preview=a.id;else b.pending=null;
       return true;
     }
     chatLine(p,text,coach=false) {
@@ -9739,46 +9884,125 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       thread.push({date:this.s.date,text,coach});
       if(thread.length>16)thread.shift();
     }
-    concern(p){
-      if(this.onStrike(p))return 'Я не выйду на площадку, пока мы не обсудим мою роль.';
-      if(p.inj)return 'Врачи пока не разрешают тренироваться. Хочу вернуться в строй.';
-      if(p.promise)return 'Жду обещанных пяти минут. Осталось матчей — '+p.promise.left+'.';
-      if(p.morale<42||p.roleWarned)return 'Мне нужно понять, рассчитываете ли вы на меня.';
-      if(p.contract<=this.s.season)return 'Хочу обсудить будущее. Скоро заканчивается контракт.';
-      if(p.pers==='leader')return 'Могу поговорить с ребятами. Что передать команде?';
-      if(p.pers==='ambitious')return 'Как вы видите мою роль? Хочу расти и бороться за трофеи.';
-      if(p.pers==='loyal')return 'Мне важна судьба нашего клуба. На что нацелимся в этом сезоне?';
-      if(p.pers==='pro')return 'Я готов к дополнительной работе. Что подтянуть на тренировках?';
-      if(p.pers==='volatile')return 'Выкладываюсь в каждом эпизоде. Как вам моя игра?';
-      return this.userTeam().pressure>=30?'Свист трибун мешает сосредоточиться.':'Тренер, над чем мне поработать?';
+    nature(p){
+      const bag=this._traits||=new WeakMap();if(bag.has(p))return bag.get(p);
+      const n=k=>1+Math.floor(this.devRoll(p,k,0)*5);
+      const drive=FM.clamp(n(103)+(p.pers==='ambitious'?2:0),1,5),grit=FM.clamp(n(105)+(p.pers==='pro'?2:p.pers==='volatile'?-2:0),1,5);
+      const group=FM.clamp(n(107)+(p.pers==='leader'||p.pers==='loyal'?2:0),1,5);
+      const desire=['Практика','Трофеи','Стабильность','Развитие','Признание'][Math.floor(this.devRoll(p,108,0)*5)];
+      const profile={drive,grit,group,desire};
+      bag.set(p,profile);return profile;
     }
+    trust(p){return p.bond?.club===this.s.user?p.bond.score:50;}
+    bond(p,change){
+      const old=p.bond?.club===this.s.user?p.bond:{club:this.s.user,score:50};
+      old.score=FM.clamp(old.score+change,0,100);p.bond=old;return old;
+    }
+    conversation(p){
+      const a=this.nature(p),b=p.bond?.club===this.s.user?p.bond:{};
+      const practice=(p.devMins||[]).reduce((x,y)=>x+y,0);
+      const poor=(p.devMins?.length||0)>=3&&practice<(p.pos==='GK'?30:12);
+      const ctx=this.onStrike(p)?'strike':p.inj?'inj':p.promise?'promise':this.medical(p).watch?'back':
+      p.roleWarned||poor?'bench':p.contract<=this.s.season?'deal':p.morale<43?'low':p.rh?.at(-1)>=75?'star':
+      a.desire==='Развитие'||p.age<=21?'kid':this.captainOf(this.userTeam())===p.id?'lead':'team';
+      const lines={
+        strike:['Тренер, мне нужна гарантия. Будут смены или опять смотреть со скамейки?','Мне надо понимать, есть ли у меня место в четвёрках.'],
+        inj:['Смотрю все матчи с трибуны. Тяжело, когда не можешь помочь.','Ещё '+p.inj+' дн. лечения. Надеюсь, меня не спишут за это время.'],
+        promise:['Помню наш разговор. Осталось матчей — '+p.promise?.left+'.','Договор в силе? '+this.promiseText(p)],
+        back:['Снова тренируюсь. Давайте без резких нагрузок?','Стараюсь вернуться в ритм. Нужен аккуратный первый матч.'],
+        bench:[practice?'За последние игры у меня всего '+practice+' мин. Как мне прибавлять без практики?':'Я совсем не играю. Что мне сделать, чтобы попасть в состав?','Сколько ещё ждать своего шанса? Давайте решим, какая у меня роль.'],
+        deal:['Хочу понимать, где буду играть в следующем сезоне.','Агент спрашивает, есть ли смысл ждать предложения клуба.'],
+        low:['Мне трудно собраться. Не хочу подводить ребят.','Кажется, на площадке всё делаю невпопад.'],
+        star:['Концовка получилась! Доверите мне больше ответственности?','Почувствовал уверенность. Что скажете про последнюю игру?'],
+        kid:['Хочу стать полезнее в атаке. Что для меня сейчас важнее?','Вижу, сколько работы впереди. Давайте поставим цель.'],
+        lead:['Ребята ждут от нас ясного плана. Что им передать?','Могу взять на себя разговор с раздевалкой.'],
+        team:['Как оцените мою игру на этой неделе?','Есть пара минут поговорить о моей роли?','Хочется понять, что у меня получается лучше всего.']
+      };
+      const turn=((b.count||0)+p.id)%lines[ctx].length;
+      const reminders={
+        'Слово нарушено':'После той истории с выходом на площадку я осторожнее отношусь к обещаниям. ',
+        'Выполнено':'Спасибо за тот шанс, тренер. ',
+        'Цель не достигнута':'С оценкой в прошлый раз не получилось. '
+      };
+      const recent=b.record&&!b.heard&&reminders[b.record];
+      const title=ctx==='inj'&&p.cases?.[0]?.relapse?'Опять та же травма. Боюсь, что поторопился с возвращением.':
+        b.renewBy&&ctx==='deal'?'Я помню наш срок — '+FM.fmtDate(b.renewBy)+'. Жду предложения.':
+        (recent&&!['inj','strike','promise'].includes(ctx)?recent:'')+lines[ctx][turn];
+      const safe=a.grit<=2,care=a.group>=4,driven=a.drive>=4;
+      const opts=[];
+      const choice=(key,name,reply,energy,trust,tag='')=>opts.push({key,name,reply,energy,trust,tag});
+      if(!this.onStrike(p)){
+        const act={inj:'Ты остаёшься частью команды. Восстанавливайся спокойно.',back:'Давай обсудим нагрузку с врачом.',bench:'Разберём твою смену вместе. По минутам пока без гарантий.',deal:'Открыт к разговору о твоём будущем.',star:'Отлично сыграно. Покажи ребятам, как ты выбирал позицию.',low:'Ошибки бывают у всех. Я тебе доверяю.',kid:'Давай выстроим план под твою сильную сторону.'};
+        choice('support',act[ctx]||['Можешь говорить со мной прямо. Я слушаю.','Твой вклад заметен. Продолжай работать.'][turn%2],
+          ctx==='deal'?'Тогда жду конкретных условий от клуба.':ctx==='bench'&&driven?'Одного разбора мне мало. Хочу играть.':ctx==='inj'?'Спасибо, тренер. Так гораздо спокойнее.':safe?'Спасибо, мне сейчас этого не хватало.':care?'Понял. Передам партнёрам, что вы нас поддерживаете.':'Понял. Буду работать дальше.',
+          ctx==='bench'&&driven?-2:safe||p.morale<50||p.inj?6:2,safe||p.inj?5:2);
+        if(ctx==='inj'||ctx==='back'){
+          const studies=driven||care||a.desire==='Развитие';
+          choice('study','Разберём видео следующего соперника. Что посоветуешь партнёрам?',
+            studies?'Дайте мне последние две игры. Посмотрю, как они разыгрывают угловые.':'Сейчас мне бы сосредоточиться на восстановлении.',studies?4:-2,studies?5:-2);
+          choice('space','Пока освобожу тебя от командных собраний. Побудь с близкими.',
+            care?'Мне важнее оставаться с ребятами. Даже сейчас.':'Как раз хотел об этом попросить. Спасибо!',care?-2:5,care?-1:4);
+        }
+        if(ctx==='promise')choice('plan','Договор в силе. Сверим его после следующего матча.',
+          a.drive>=4?'Буду готов. Только не забудьте про срок.':'Теперь понятно. Спасибо, тренер.',2,2);
+        if(!p.inj&&ctx!=='back'){
+          const positive=!safe&&(driven||p.pers==='pro'||p.morale>57);
+          choice('push',ctx==='star'?'Один удачный матч ничего не решает. Нужна серия.':ctx==='bench'?'Выиграй конкуренцию на тренировках.':'Хочу, чтобы ты чаще брал игру на себя.',
+            positive?'Хорошо. На следующей смене увидите разницу.':safe?'Я и так на пределе. Не думал, что вы этого не видите.':'Понял. Но мне бы больше доверия.',positive?5:-5,positive?3:-4);
+        }
+        if(!p.inj&&p.age<=26&&!p.promise&&ctx!=='back'){
+          choice('target','Поставим цель — оценка 6,8 в одном из трёх выходов.','Договорились. Разберём результат после игры.',2,2,'goal');
+        }
+        if(this.captainOf(this.userTeam())===p.id&&!(this.room().rallyAfter>this.s.date))choice('rally','Собери команду перед тренировкой.','Хорошо, поговорю с ребятами.',1,3,'team');
+        if(ctx==='deal'&&!b.renewBy&&p.renewed!==this.s.season&&!p.loan&&!p.pre)choice('deal','Обещаю продлить контракт в течение 21 дня.','Тогда отложу другие варианты на три недели.',3,5,'renew');
+        if((ctx==='inj'||ctx==='back')&&!this.medical(p).h?.care)choice('care','Согласуем щадящее возвращение. Пропустишь ещё '+this.careDays(p)+' дн.','Так спокойнее. Вернусь, когда буду готов.',4,6,'care');
+      }
+      if(!p.inj&&!p.promise){
+        choice('promise','Гарантирую 5 минут в одном из трёх матчей.','Хорошо, жду вызова.',4,3,'minutes');
+        choice('start','Начнёшь один из двух ближайших матчей в основе.','Спасибо за доверие! Не подведу.',6,4,'start');
+      }
+      if(!opts.length)choice('support','Давай вернёмся к разговору после восстановления.','Хорошо, тренер.',1,1);
+      return {ctx,title,opts};
+    }
+    promiseText(p){
+      return !p.promise?'':p.promise.kind==='goal'?'Оценка 6,8 за 3 выхода':p.promise.kind==='start'?'Старт за 2 матча':'5 минут за 3 матча';
+    }
+    concern(p){return this.conversation(p).title;}
     talk(p,key){
-      if(!p||p.club!==this.s.user || (p.talkAfter>this.s.date&&(!this.onStrike(p)||key!=='promise')))return false;
-      const opening=this.concern(p);
-      let act,reply,delta;
-      if(key==='promise'&&!p.promise&&!p.inj){
-        p.promise={left:3};p.strikeUntil=null;
-        act='Дам тебе минимум пять минут в одном из трёх ближайших матчей.';reply='Договорились. Готов играть.';delta=6;
-      }else if(key==='support'){
-        act='Я на твоей стороне. Давай спокойно разберёмся.';delta=p.morale<50||p.inj?7:2;
-        reply=this.onStrike(p)?'Спасибо. Но мне нужны гарантии игрового времени.':p.inj?'Спасибо, сосредоточусь на восстановлении.':'Спасибо за поддержку, тренер.';
-        if(p.pers==='volatile'){delta+=3;if(!this.onStrike(p)&&!p.inj)reply='Спасибо, тренер. На эмоциях могу наговорить лишнего. Сейчас уже полегче.';}
-        if(p.pers==='loyal')delta++;
-      }else if(key==='push'){
-        act='Нужно прибавить. Докажи, что заслуживаешь место.';delta=p.morale>=55&&!p.inj?4:-6;
-        reply=delta>0?'Вызов принят!':'Сейчас мне нужна поддержка, а не критика.';
-        if(p.pers==='pro'&&!p.inj){delta=5;reply='Понял. Разберу свои ошибки и поработаю над ними.';}
-        if(p.pers==='volatile'){delta=-8;reply='Я и так выкладываюсь! Обидно, что вы этого не видите.';}
-        if(p.pers==='ambitious'&&!p.inj&&delta>0)delta+=2;
-      }else if(key==='rally'&&this.captainOf(this.userTeam())===p.id&&!this.onStrike(p)&&!(this.room().rallyAfter>this.s.date)){
+      if(!p||p.club!==this.s.user||p.talkAfter>this.s.date&&(!this.onStrike(p)||!['promise','start'].includes(key)))return false;
+      const d=this.conversation(p),opt=d.opts.find(o=>o.key===key);if(!opt)return false;
+      const h=this.bond(p,0),same=h.last===key&&h.ctx===d.ctx;
+      if(opt.tag==='care'&&!this.protect(p))return false;
+      if(['minutes','start','goal'].includes(opt.tag)){
+        p.promise={left:opt.tag==='start'?2:3,kind:opt.tag};
+        if(opt.tag!=='goal')p.strikeUntil=null;
+      }
+      if(opt.tag==='renew')h.renewBy=FM.addDays(this.s.date,21);
+      if(opt.tag==='team'){
         this.room().rallyAfter=FM.addDays(this.s.date,28);
-        act='Собери команду. Хочу, чтобы ребята поддержали друг друга.';
-        delta=0;this.adjust(p.pers==='leader'?4:2,0);
-        reply='Соберу ребят после тренировки. Договоримся, как помочь друг другу на площадке.';
-      }else return false;
-      this.chatLine(p,opening);this.chatLine(p,act,true);this.chatLine(p,reply);
-      p.morale=FM.clamp(p.morale+delta,10,100);p.talkAfter=FM.addDays(this.s.date,7);
-      return true;
+        this.adjust(p.pers==='leader'||this.nature(p).group>=4?4:2,0);
+      }
+      this.chatLine(p,d.title);this.chatLine(p,opt.name,true);
+      const repeat=same&&!opt.tag;
+      this.chatLine(p,repeat?'Мы это уже обсуждали. Хотелось бы увидеть перемены.':opt.reply);
+      this.bond(p,repeat?-2:opt.trust);
+      p.morale=FM.clamp(p.morale+(repeat?0:opt.energy),10,100);
+      h.count=(h.count||0)+1;h.ctx=d.ctx;h.last=key;h.heard=true;
+      p.talkAfter=FM.addDays(this.s.date,7);return true;
+    }
+    promiseMatch(p,side,mins){
+      const goal=p.promise.kind==='goal',start=p.promise.kind==='start';
+      if(goal&&!mins)return;
+      const ok=goal?side.rating[p.id]>=6.8:start?side.starters.has(p.id):mins>=5;
+      if(--p.promise.left>0&&!ok)return;
+      const name=this.promiseText(p);
+      p.morale=FM.clamp(p.morale+(ok?8:goal?-3:-15),10,100);
+      const b=this.bond(p,ok?9:goal?0:-17);
+      b.record=ok?'Выполнено':goal?'Цель не достигнута':'Слово нарушено';
+      b.note=name;b.heard=false;
+      this.chatLine(p,goal?(ok?'Получилось! Спасибо за ориентир.':'Пока не вышло. Давайте разберём ошибки.'):ok?'Вы держите слово. Буду бороться за место.':'Срок прошёл. В следующий раз будет трудно вам поверить.');
+      this.msg(p.name+' · '+b.record,name+'. Доверие '+b.score+'/100.','squad',{devPage:'development',devPid:p.id,club:p.club});
+      p.promise=null;
     }
 
     msg(title, text, type = 'info', data = null) {
@@ -9932,12 +10156,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       m.units={team:side.team.id,stats:r.stats.map(x=>({...x}))};
     }
 
-    matchLineup(team) {
+    matchLineup(team,match) {
       const units=this.unitSheet(team);
       if(units)return units;
       const slots = FM.FORMATIONS[team.formation];
       if (team.id !== this.s.user || !team.manualLineup || !team.lineup.length) {
         const r = this.autoPick(team, team.formation);
+        this.rotateProspects(team,r,slots,match);
         { team.lineup = r.lineup; team.bench = r.bench; }
         return { xi: r.lineup.map((pid, i) => ({ pid, slot: slots[i][0] })).filter((x) => x.pid), bench: r.bench };
       }
@@ -10004,6 +10229,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const id in this.teams) {
         const t = this.teams[id];
         if(!first) t.fin={ income:0,expense:0,log:[],prev:{income:t.fin.income,expense:t.fin.expense} };
+        if(t.partner?.year!==s.season){delete t.partner;delete t.campaign;}
+        if(id!==s.user){
+          const d=this.partnerOptions(t)[t.money<t.sponsor*5?0:t.rep>66?1:0];
+          t.partner={...d,ai:true,earned:0,hits:0,year:s.season};
+        }
+        if(id!==s.user)t.planAI=this.strategy(t);
         t.form = []; t.pressure=Math.round((t.pressure||0)/3);
         if (id !== s.user) this.pickFormation(t);
       }
@@ -10960,7 +11191,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         p.st = { apps: 0, g: 0, a: 0, yc: 0, rc: 0, rsum: 0, mins: 0, cs: 0 };
         p.cst = { apps: 0, g: 0, a: 0, yc: 0, rc: 0, rsum: 0, mins: 0, cs: 0 };
         p.ycAcc = 0;
-        p.sus = 0; p.roleApps=0;p.roleGames=0;p.promise=null;p.renewal=null;
+        p.sus = 0; p.roleApps=0;p.roleGames=0;if(p.club!==this.s.user)p.promise=null;p.renewal=null;
         p.age++;
         p.devStart=p.ovr;
         this.revalue(p);
@@ -11005,7 +11236,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       // воспитанники: сначала реальные игроки из академии клуба (ЮФЛ), старшие первыми; когда академия пуста — сгенерированные
       for (const tid in this.teams) {
         const t = this.teams[tid];
-        const n = FM.ri(1, 3);
+        const n = tid===s.user?FM.ri(1,3):t.players.length>=23?0:t.players.length>=19?1:FM.ri(1,3);
         const base = this.teamBaseOvr(t) - 12;
         const pool = s.academy && s.academy[tid];
         for (let i = 0; i < n; i++) {
@@ -11025,7 +11256,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         this.fillSquad(t);
         // спонсорский контракт пересматривается
         const bill = this.wageBill(t);
-        if (tid !== s.user) t.sponsor = Math.round(Math.max(bill * 0.97, t.sponsor * 0.9) * 10) / 10;
+        if (tid !== s.user) t.sponsor = Math.round(Math.max(bill * (t.money<0?1.01:.97), t.sponsor * 0.9) * 10) / 10;
         else t.sponsor = Math.round(Math.max(t.sponsor * (1 + (exp - pos) * 0.03 + (moved ? (moved.up ? 0.25 : -0.2) : 0)), bill * 0.6) * 10) / 10;
       }
       s.freeAgents = s.freeAgents.filter((id) => this.players[id] && this.players[id].age < 36).slice(-120);
@@ -11045,6 +11276,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
     removeFromTeam(p) {
       if (!p.club) return;
+      p.promise=null;delete p.bond?.renewBy;
       const t = this.teams[p.club];
       for(const key of Object.keys(t.sp||{}))if(t.sp[key]===p.id)delete t.sp[key];
       if(t.units){
@@ -11107,9 +11339,9 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const fitness=p.fit<65?.75:p.fit<82?.91:1;
       const motivation=FM.clamp(1+(p.morale-60)*.002,.86,1.07);
       const elite=FM.clamp(1-Math.max(0,p.ovr-67)*.026,.38,1);
-      const chance=(.32+.68*practice)*level*load*mind*fitness*motivation*elite;
+      const chance=(.32+.68*practice)*level*load*mind*(1+(this.nature(p).drive-3)*.035)*fitness*motivation*elite;
       const high=gap>=21?1+Math.min(.43,(gap-20)*.021):1;
-      const active=!!p.club&&!p.inj&&!this.onStrike(p);
+      const active=!!p.club&&!p.inj&&!(p.holdUntil>this.s.date)&&!this.onStrike(p);
       const gain=active&&gap>0&&p.age<c.fade?
         FM.clamp(Math.round(base*timing*c.pace*training*chance*high*(p.train?.65:1)*Math.min(1,.32+gap*.105)),1,17):0;
       return {gain,practice,recent,active,focus,played,mind,load};
@@ -11140,7 +11372,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(key){p.skills||={};p.skills[key]=(p.skills[key]||0)+1;}
     }
     developWeek(p,from){
-      if(!p.club||p.inj||this.onStrike(p))return;
+      if(!p.club||p.inj||p.holdUntil>this.s.date||this.onStrike(p))return;
       if(p.pot<=p.ovr&&(!p.plan||!Object.hasOwn(FM.drills(p),p.plan)))return;
       const w=this.devWork(p,from);
       if(w.focus){
@@ -11415,6 +11647,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       s.nego={};s.room=null;
       this.news(s.manager+' покидает «'+old.name+'» и возглавляет «'+t.name+'».');
       s.user = teamId;
+      if(t.partner&&t.partner.ai)delete t.partner;
+      if(!old.partner)old.partner={...this.partnerOptions(old)[0],year:s.season,earned:0,hits:0,ai:true};
       t.filledUntil=FM.addDays(s.date,90);t.manualLineup=false;
       const pick=this.autoPick(t,t.formation);t.lineup=pick.lineup;t.bench=pick.bench;
       s.sacked = false;
@@ -11573,10 +11807,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         }
         for (const pid in side.injured || {}) {
           const p = this.players[pid];
-          p.inj = Math.max(p.inj, side.injured[pid]);
-          p.diagnosis=p.inj<=5?'Ушиб':p.inj<=14?'Растяжение мышц':p.inj<=40?'Повреждение голеностопа':'Травма связок колена';
-          p.rehab=false;
-          if(t.id===s.user)this.msg('Травма',p.name+' • '+p.diagnosis+'. Возвращение около '+FM.fmtDate(FM.addDays(s.date,p.inj))+'. В раздевалке доступна реабилитация.','squad');
+          this.openCase(p,side.injured[pid],'Матч',!!side.relapses?.[pid]);
         }
         // отбывшие дисквалификацию
         side.suspended=new Set(t.players.filter(id=>this.players[id]?.sus>0));
@@ -11603,15 +11834,19 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
       // выручка от билетов
       const home = this.teams[m.h];
-      if (!m.neutral) {
-        const away = this.teams[m.a];
-        const fill = FM.clamp(0.12 + home.rep / 160 + (away.rep - 60) / 250 + (m.comp === 'cup' ? 0.05 : euro ? 0.15 : 0) + FM.gauss(0, 0.05), 0.08, 0.98);
-        m.att = Math.round(home.cap * fill);
-        const price = (s.leagues[home.league].ticket || 2) * (m.comp === 'po' ? 1.5 : euro ? 2 : 1);
-        const inc = Math.round((m.att * price) / 100) / 10;
-        home.money += inc;
-        if (home.id === s.user) this.finLog(home, 'Билеты', inc);
+      if(!m.neutral){
+        const {att,price,inc,pct,ratio}=this.gate(m,FM.gauss(0,.05));
+        if(home.id===s.user&&s.room?.story?.key==='block')s.room.story.value=Math.max(s.room.story.value,Math.floor(ratio*100));
+        m.att=att;m.price=price;m.gate=inc;home.money+=inc;
+        if(home.id===s.user)this.finLog(home,'Билеты',inc);
+        if(home.partner?.key==='arena'&&ratio>=.65)this.partnerPay(home,true);
+        const promo=home.campaign?.match===m.id;
+        home.fanBase=FM.clamp((home.fanBase||0)+(pct<100?1:pct>100?-1:0)+(promo?2:0),-12,12);
+        if(promo)delete home.campaign;
+        if(pct!==100||promo)home.pressure=FM.clamp((home.pressure||0)+(pct<100?-2:pct>100?2:0)-(promo?3:0),0,100);
       }
+      const winner=m.hg>m.ag?home:m.hg<m.ag?this.teams[m.a]:m.pens?this.teams[m.pens[0]>m.pens[1]?m.h:m.a]:null;
+      if(winner?.partner?.key==='win')this.partnerPay(winner,true);
       if (euro && m.md) {
         // премия за результат в общем этапе
         if (m.hg !== m.ag) this.euroReward(euro, [m.hg > m.ag ? m.h : m.a], euro.win, 'победа в общем этапе');
@@ -11684,8 +11919,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if (p.inj > 0) {
           p.devInj=(p.devInj||0)+1;
           p.inj--;
-          if(!p.inj){p.fit=Math.min(p.fit,p.rehab?88:76);p.rehab=false;p.diagnosis=null;}
-          if (p.inj === 0 && p.club === s.user) this.msg('Восстановление', `${p.name} восстановился после травмы.`, 'squad');
+          if(!p.inj){
+            this.endCase(p);
+            if(p.club===s.user)this.msg('Восстановление · '+p.name,(p.holdUntil?'Щадящий режим до '+FM.fmtDate(p.holdUntil)+'.':'Снова доступен для заявки.')+' Риск рецидива повышен до '+FM.fmtDate(p.watchUntil)+'.','squad',{devPage:'development',devPid:p.id,club:p.club});
+          }
         }
         p.fit = Math.min(100, p.fit + (p.inj ? 3 : p.plan==='rest'?17:13));
       }
@@ -11730,7 +11967,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       p.club = to.id;
       if(to.observations)delete to.observations[p.id];
       to.players.push(p.id);
-      p.loan = Object.assign({ from: from.id, start: this.s.date }, terms);
+      p.loan={...terms,from:from.id,start:this.s.date,minutes:0,games:0,apps:0,base:p.ovr};
       p.listed = false;
       p.train = null; p.promise=null;p.strikeUntil=null;p.plan=null;p.renewal=null;
       this.s.loans = (this.s.loans || []).concat(p.id);
@@ -11763,11 +12000,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (!this.inWindow()) return { ok: false, text: 'Трансферное окно закрыто — арендовать можно только в окно.' };
       if (u.players.length >= MAX_SQUAD) return { ok: false, text: `В заявке уже ${MAX_SQUAD} игроков.` };
       if (!this.canSell(p)) return { ok: false, text: `«${this.teams[p.club].name}» не готов сокращать короткий состав.` };
+      if(![t.fee||0,t.buy||0,t.wagePct].every(n=>Number.isFinite(n)&&n>=0)||t.wagePct>100)return {ok:false,text:'Проверь суммы и долю зарплаты.'};
       if ((t.fee || 0) > u.money) return { ok: false, text: `Не хватает денег: на счёте ${FM.money(u.money)}.` };
       const a = this.loanAsk(p);
       if (a.refuse) return { ok: false, text: a.refuse };
       if (t.wagePct < a.minPct) return { ok: false, text: `Клуб хочет, чтобы вы платили не меньше ${a.minPct}% зарплаты игрока.` };
-      const need = Math.round(a.fee * (t.buy ? 0.7 : 1) * (t.wagePct > a.minPct ? 0.7 : 1));
+      const need=Math.max(Math.min(.1,a.fee),Math.round(10*a.fee*(t.buy?.7:1)*(t.wagePct>a.minPct?.7:1))/10);
       if ((t.fee || 0) < need) return { ok: false, text: `Клуб просит за аренду не меньше ${FM.money(need)}.` };
       if (t.buy && t.buy < a.buyMin) return { ok: false, text: `Опция выкупа слишком дешёвая: клуб согласен от ${FM.money(a.buyMin)}.` };
       const it = this.playerInterest(p, u);
@@ -11782,23 +12020,19 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const p = this.players[pid], u = this.userTeam();
       const out = [];
       for (const t of Object.values(this.teams)) {
-        if (!this.buyerFit(p,t,true) || t.id === u.id || t.reserveOf || t.players.length >= MAX_SQUAD - 1 || t.rep > u.rep + 4 || t.rep < u.rep - 30) continue;
-        const better = this.squad(t).filter((x) => FM.GROUP[x.pos] === FM.GROUP[p.pos] && x.ovr >= p.ovr).length;
-        if (better >= { G: 1, D: 3, M: 3, F: 2 }[FM.GROUP[p.pos]]) continue;
-        out.push(t);
+        if(this.loanFit(p,t)>0&&this.aiBudget(t,p.wage*this.loanTerms(p,t).wagePct/100,this.loanTerms(p,t).fee))out.push(t);
       }
-      return FM.shuffle(out).slice(0, 4).sort((a, b) => b.rep - a.rep).map((t) => {
-        const wagePct = t.money > p.wage * 60 ? 100 : t.money > p.wage * 30 ? 75 : 50;
-        return { club: t.id, wagePct, fee: Math.round(p.value*(wagePct===100?.4:.2))/10 };
-      });
+      return out.map(t=>({...this.loanTerms(p,t),fit:this.loanFit(p,t)})).sort((a,b)=>b.fit-a.fit).slice(0,5);
     }
 
     loanOut(pid, offer) {
       const p = this.players[pid], t = this.teams[offer.club];
       if (!this.inWindow()) return 'Трансферное окно закрыто.';
       if (p.loan) return 'Игрок уже в аренде.';
-      if(!this.canSell(p)||!this.buyerFit(p,t,true))return 'Аренда не подходит одной из команд.';
-      this.loanMove(p, t, { wagePct: offer.wagePct, fee: Math.min(offer.fee, t.money), buy: 0 });
+      if(!t||p.club!==this.s.user||!this.canSell(p)||this.loanFit(p,t)<=0)return 'Аренда не подходит одной из команд.';
+      const terms=this.loanTerms(p,t);
+      if(!this.aiBudget(t,p.wage*terms.wagePct/100,terms.fee)||offer.fee!==terms.fee||offer.wagePct!==terms.wagePct)return 'Условия изменились. Обнови предложения.';
+      this.loanMove(p,t,terms);
       return `${p.name} уходит в аренду в «${t.name}» до конца сезона.`;
     }
 
@@ -11817,6 +12051,19 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return `${p.name} выкуплен у «${from.name}» за ${FM.money(price)}.`;
     }
 
+    recallAllowed(p){
+      const q=p?.loan,s=this.s;
+      return !!q&&q.from===s.user&&s.date>=s.window.from2&&s.date<=s.window.to2&&q.start<s.window.from2
+        &&this.userTeam().players.length<MAX_SQUAD&&this.canSell(p)&&!q.buy;
+    }
+    recall(p){
+      if(!this.recallAllowed(p))return false;
+      const u=this.userTeam(),old=this.teams[p.club];
+      this.removeFromTeam(p);p.club=u.id;u.players.push(p.id);
+      p.loan=null;p.plan=null;p.promise=null;p.recallYear=this.s.season;
+      this.s.loans=this.s.loans.filter(x=>x!==p.id);
+      this.news(p.name+' возвращается из «'+old.name+'» по решению тренера.');return true;
+    }
     returnLoans() {
       const s = this.s;
       for (const pid of s.loans || []) {
@@ -11828,7 +12075,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         p.club = owner.id;
         owner.players.push(p.id);
         p.plan=null;p.promise=null;p.strikeUntil=null;
-        if (owner.id === s.user) this.msg('Возвращение из аренды', `${p.name} вернулся из аренды в «${was.name}».`, 'squad');
+        if (owner.id === s.user) this.msg('Возвращение из аренды', `${p.name} вернулся из аренды в «${was.name}». За время аренды сыграл ${p.loan.minutes??"—"} мин. База ${p.loan.base??"—"} → ${p.ovr}.`, 'squad');
         if (was && was.id === s.user) this.msg('Аренда закончилась', `${p.name} вернулся в «${owner.name}».`, 'squad');
         p.loan = null;
       }
@@ -11869,12 +12116,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(!p.inj||p.rehab||p.club!==team.id||team.money<cost)return false;
       team.money-=cost;this.finLog(team,'Реабилитация • '+p.name,-cost);
       p.rehab=true;p.inj=Math.max(1,p.inj-Math.ceil(p.inj*.2));
+      const h=p.cases?.[0];if(h){h.rehab=true;h.until=FM.addDays(this.s.date,p.inj);}
       return true;
     }
     rehabCost(p){return Math.max(.5,Math.round(p.inj*.6)/10);}
     clubDay(){
       const s=this.s,b=this.room();
-      if(b.event && b.event.until<s.date)this.resolveEvent(1);
+      if(b.event&&b.event.until<s.date&&!this.resolveEvent(1))b.event=null;
+      this.storyFinish();
       for(const m of s.inbox){
         if(m.type==='job' && !m.data?.closed && m.data?.until<s.date){m.data.closed=true;m.data.result='Срок предложения истёк';}
       }
@@ -11887,6 +12136,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         }
       }
       for(const p of this.squad(this.userTeam())){
+        const bond=p.bond;
+        if(bond?.club===s.user&&bond.renewBy&&(p.renewed===s.season||bond.renewBy<s.date)){
+          const ok=p.renewed===s.season;delete bond.renewBy;this.bond(p,ok?12:-19);
+          p.morale=FM.clamp(p.morale+(ok?6:-12),10,100);
+          this.chatLine(p,ok?'Рад, что мы продлили контракт. Вы сдержали слово.':'Прошло три недели. Где обещанный контракт?');
+          this.msg('Контракт · '+p.name,ok?'Договорённость выполнена.':'Обещание продлить контракт нарушено.','squad');
+        }
         if(p.strikeUntil && p.strikeUntil<=s.date){
           p.strikeUntil=null;p.morale=Math.max(43,p.morale);
           this.msg('Возвращение в состав',p.name+' снова тренируется с командой.','squad');
@@ -11895,10 +12151,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
     clubWeek(){
       const s=this.s,b=this.room(),u=this.userTeam(),sq=this.squad(u);
-      const load=sq.filter(p=>!p.inj&&!this.onStrike(p)&&p.plan!=='rest'&&(p.fit<83||p.plan==='growth'));
-      if(load.length && FM.chance(Math.min(.12,.008*load.length))){
-        const p=FM.pick(load);p.inj=FM.ri(3,10);p.rehab=false;p.diagnosis='Перегрузка мышц';
-        this.msg('Травма на тренировке',p.name+' пропустит '+p.inj+' дн. из-за перегрузки. Уменьшите нагрузку и назначьте реабилитацию.','squad');
+      const load=sq.filter(p=>!p.inj&&!this.onStrike(p)&&!this.medical(p).rest&&(p.fit<83||p.plan==='growth'||p.watchUntil>s.date));
+      const total=load.reduce((n,p)=>n+this.medical(p).risk,0);
+      if(load.length&&FM.chance(Math.min(.13,.006*total))){
+        const p=FM.weighted(load,x=>this.medical(x).risk),h=this.medical(p),relapse=h.watch&&FM.chance(1-1/h.risk);
+        this.openCase(p,relapse?FM.clamp(Math.round(h.h.days*.65),5,40):FM.ri(3,10),'Тренировка',relapse,'Перегрузка мышц');
       }
       for(const t of Object.values(this.teams))t.pressure=Math.max(0,(t.pressure||0)-3);
       const unhappy=sq.filter(p=>!p.inj&&!p.sus&&!this.onStrike(p)&&!p.promise&&!(p.truce>s.date)&&p.morale<=32);
@@ -11914,7 +12171,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if(group.length)b.peaceUntil=FM.addDays(s.date,56);
         if(group.length)this.msg('Забастовка • игроки вне заявки',group.map(p=>p.name).join(', ')+' отказываются играть неделю. Обсудите игровое время в раздевалке.','squad');
       }
-      if(!b.event && FM.chance(.38)){
+      if(!b.event&&!b.story&&!(b.nextStory>s.date)&&FM.chance(.42)&&this.storyStart())return;
+      if(!b.event&&(!b.story||b.story.due>FM.addDays(s.date,6))&&FM.chance(.32)){
         const personal=this.personalIncidents(u).filter(x=>x[0]!==b.prev);
         const pool=(personal.length&&FM.chance(.52)?personal:this.incidents()).filter(x=>x[0]!==b.prev && (x[2][0][4]>=0||x[2][0][4]+u.money>=0));
         if(!pool.length)return;
@@ -11974,6 +12232,69 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         ['Утечка тактики','В прессе опубликован фрагмент закрытой тренировки.',[['Сменить план',0,-4,2,0,-4],['Сохранить доверие',3,4,-1,0,0]]]
       ];
     }
+    storyStart(pick){
+      const s=this.s,b=this.room(),t=this.userTeam(),sq=this.squad(t);
+      if(b.story||b.event||s.date>=(s.season+1)+'-05-12')return false;
+      const kid=sq.filter(p=>p.age<=22&&this.isAvailable(p)&&!p.loan).sort((a,b)=>a.st.mins-b.st.mins)[0];
+      const cap=this.players[this.captainOf(t)],n=this.nextUserMatch(),home=this.homeQueue()[0],cost=Math.max(.2,Math.round(t.sponsor*5)/10);
+      const near=n&&n.date<=FM.addDays(s.date,14),pool=[];
+      const offer=(key,title,body,objective,p,a,alt,days=18)=>pool.push({key,title,body,objective,pid:p?.id,options:[a,alt],days});
+      if(kid&&near)offer('debut','Семья на трибуне',kid.name+' хочет сыграть перед родными. Академия готова снять короткий фильм о его пути.','Дать игроку 10 минут в сумме',kid,['Снять фильм и подготовить дебют',2,-3,1,-cost,0],['Оставить встречу с семьёй личной',1,0,0,0,0],21);
+      if(home&&home.date<=FM.addDays(s.date,20))offer('block','Новый фан-сектор','Местные болельщики хотят превратить свободный сектор в постоянную трибуну поддержки.','Заполнить не менее 55% мест в одном матче дома',null,['Поддержать инициативу клуба',1,-5,0,-cost,0],['Начать с небольшой группы',0,-2,0,0,0],24);
+      if(cap)offer('captain','Совет игроков',cap.name+' предлагает собрать представителей разных поколений. Молодые хотят обсудить распределение ролей.','Удержать среднюю мораль не ниже 62',cap,['Доверить встречи капитану',3,0,-1,0,0],['Проводить встречи вместе со штабом',1,0,1,0,-2],14);
+      if(near)offer('wall','Цена сухих ворот','Школа вратарей предлагает совместный сбор. Тренеры готовы разобрать выходы один на один.','Пропустить не больше двух мячей в одном из матчей',null,['Оплатить занятия для команды',2,-1,1,-cost,-3],['Разобрать видео своими силами',0,0,0,0,-1],21);
+      if(near)offer('film','Внутри четвёрки','Городской канал хочет снимать команду по ходу матчей. Игроки опасаются лишнего давления.','Выиграть хотя бы один матч',null,['Разрешить доступ на скамейку',-1,4,0,cost,-2],['Ограничиться интервью после игр',1,-1,0,0,0],18);
+      offer('clinic','Выездной семинар','Медицинский штаб предлагает пересмотреть нагрузки. Отчёт о травмах получит и руководство.','Обойтись без новых травм 14 дней',null,['Запланировать восстановительный сбор',1,0,0,-cost,7],['Сохранить текущий график',0,0,1,0,0],14);
+      const available=pool.filter(x=>!b.storyLast?.includes(x.key));
+      const story=pick?pool.find(x=>x.key===pick):FM.pick(available.length?available:pool);
+      if(!story)return false;
+      b.event={...story,body:story.body+' Проверка через '+story.days+' дн. после решения. '+story.objective+'.',part:1,until:FM.addDays(s.date,5)};
+      b.storyLast=[story.key,...(b.storyLast||[])].slice(0,3);
+      this.msg('История · '+story.title,b.event.body+' Открой раздел «Раздевалка».','squad');return true;
+    }
+    storyChoice(e,i){
+      const b=this.room(),p=this.players[e.pid];
+      if(e.part===1){
+        b.story={key:e.key,title:e.title,pid:e.pid,objective:e.objective,decision:e.options[i][0],route:i,date:this.s.date,due:FM.addDays(this.s.date,e.days),value:0};
+        if(p?.club===this.s.user){this.bond(p,i?1:4);this.chatLine(p,i?'Понял, тренер. Попробуем так.':'Рад, что вы нас поддержали. Давайте сделаем это вместе.');}
+      }
+      if(e.part===2){
+        if(p?.club===this.s.user){this.bond(p,e.success?4:-2);this.chatLine(p,e.success?'Получилось! Спасибо за то, что не забыли про нашу идею.':'Жаль, что так вышло. Давайте вернёмся к этому позже.');}
+        if(e.success&&i===0)this.userTeam().fanBase=FM.clamp((this.userTeam().fanBase||0)+2,-12,12);
+        b.nextStory=FM.addDays(this.s.date,18);
+        this.news(this.userTeam().name+' · '+e.title+'. '+e.options[i][0]+'.');
+      }
+    }
+    storyMatch(m,side,res){
+      const x=this.room().story;if(!x)return;
+      if(x.key==='debut')x.value+=side.mins[x.pid]||0;
+      if(x.key==='wall'&&(m.h===this.s.user?m.ag:m.hg)<=2)x.value++;
+      if(x.key==='film'&&res>0)x.value++;
+    }
+    storyProgress(x){
+      if(!x)return null;
+      const list=this.squad(this.userTeam());
+      const level=Math.round(list.reduce((n,p)=>n+p.morale,0)/Math.max(1,list.length));
+      const metric={debut:[x.value,10,'мин'],block:[x.value,55,'% зала'],wall:[x.value,1,'матч.'],captain:[level,62,'мораль'],film:[x.value,1,'побед'],clinic:[x.value,0,'травм']}[x.key];
+      const [v,goal,unit]=metric;return {ok:x.key==='clinic'?v===0:v>=goal,label:x.key==='clinic'?(v?'Новых травм — '+v:'Без новых травм'):x.key==='film'?'Побед — '+v:x.key==='wall'?'Подходящих матчей — '+v:v+' / '+goal+' '+unit};
+    }
+    storyFinish(){
+      const b=this.room(),x=b.story;if(!x||b.event||x.due>this.s.date)return;
+      const {ok,label}=this.storyProgress(x),mult=x.route===0?1.4:1;
+      const value=Math.max(.2,Math.round(this.userTeam().sponsor*mult*7)/10);
+      const [yes,no,publicChoice,privateChoice]={
+        debut:['Воспитанник получил шанс, семья благодарит за поддержку.','Родные так и не увидели обещанного игрового времени.','Устроить встречу с академией','Похвалить игрока в раздевалке'],
+        block:['Сектор заполнился. Фанаты готовы продолжать.','Сектор остался полупустым. Болельщики хотят объяснений.','Закрепить сектор за фан-клубом','Привлечь партнёра на следующий матч'],
+        captain:['В раздевалке стало спокойнее. Совет просит закрепить встречи.','Разногласия остались. Капитан ждёт решения.','Провести открытую встречу','Сохранить регулярные собрания'],
+        wall:['Разбор обороны принёс результат. Есть приглашение на мастер-класс.','Не удалось сыграть достаточно надёжно. Вратари переживают.','Организовать занятие для детей','Дать вратарям выходной'],
+        film:['Победа попала в выпуск. Редакция предлагает продолжение.','У выпуска получилась непростая концовка. Редакция просит комментарий.','Выпустить фильм для болельщиков','Заключить сделку с каналом'],
+        clinic:['Команда прошла сбор без новых травм.','Пришлось менять план из-за травм.','Поделиться методикой с академией','Добавить день восстановления']
+      }[x.key];
+      const alt=['film','block'].includes(x.key)?[privateChoice,0,1,1,value,0]:[privateChoice,4,0,1,0,4];
+      b.event={title:x.title+' · развязка',body:'Твой выбор — «'+x.decision+'». '+label+'. '+(ok?yes:no),part:2,success:ok,pid:x.pid,until:FM.addDays(this.s.date,5),
+        options:ok?[[publicChoice,2,-6,2,0,-2],alt]:[['Взять ответственность на себя',3,-3,-2,0,0],['Разобрать причины внутри команды',-1,2,1,0,2]]};
+      delete b.story;this.msg(b.event.title,b.event.body+' Выбери решение в раздевалке.','squad');
+    }
     resolveEvent(i){
       const b=this.room(),e=b.event,t=this.userTeam(),o=e?.options[i];
       if(!o || (o[4]<0 && t.money+o[4]<0))return false;
@@ -11991,10 +12312,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         });
         this.chatLine(first,action,true);this.chatLine(first,change.reply);
       }
+      if(e.part)this.storyChoice(e,i);
       this.adjust(m,f,c);
       if(cash){t.money+=cash;this.finLog(t,e.title,cash);}
       for(const p of this.squad(t))if(fit&&!p.inj)p.fit=FM.clamp(p.fit+fit,40,100);
-      b.log.unshift({date:this.s.date,text:e.title+' • '+action});b.log=b.log.slice(0,6);b.event=null;
+      b.log.unshift({date:this.s.date,text:e.title+' • '+action});b.log=b.log.slice(0,12);b.event=null;
       return true;
     }
 
@@ -12009,6 +12331,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         this.dressingWeek(t);
         const wages = this.wageBill(t);
         t.money += t.sponsor - wages;
+        this.partnerPay(t,false);
         if (id === s.user) {
           this.finLog(t, 'Спонсоры', t.sponsor);
           this.finLog(t, 'Зарплаты', -wages);
@@ -12049,12 +12372,67 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (s.board.conf < 8 && row.p >= 8) this.sack('Руководство недовольно результатами и расторгает с вами контракт.');
     }
 
+    partnerOptions(t=this.userTeam()){
+      const unit=Math.max(.08,t.sponsor),r=n=>Math.round(n*100)/100;
+      return [
+        {key:'steady',title:'Местный партнёр',week:r(unit*.033),match:0,desc:'Гарантированная выплата каждую неделю.'},
+        {key:'win',title:'Премия за победы',week:r(unit*.009),match:r(unit*.216),desc:'Бонус за каждую победу, включая выезды и серии пенальти.'},
+        {key:'arena',title:'Полные трибуны',week:r(unit*.013),match:r(unit*.31),desc:'Премия за домашний матч при заполнении от 65%. Нейтральная площадка не считается.'}
+      ];
+    }
+    signPartner(key){
+      const t=this.userTeam(),deal=this.partnerOptions(t).find(x=>x.key===key);
+      if(!deal||t.partner)return false;
+      t.partner={...deal,year:this.s.season,earned:0,hits:0};
+      this.msg('Новый партнёр · '+deal.title,'Контракт до конца сезона. '+FM.euros(deal.week)+' в неделю. '+deal.desc,'board');
+      return true;
+    }
+    partnerPay(t,bonus){
+      const p=t.partner;if(!p)return;
+      const cash=bonus?p.match:p.week;
+      if(!cash)return;
+      if(bonus)p.hits++;
+      p.earned=Math.round((p.earned+cash)*100)/100;t.money+=cash;
+      if(t.id===this.s.user)this.finLog(t,bonus?'Спонсорский бонус':'Партнёр клуба',cash);
+    }
+    priceChoice(n){
+      if(![70,85,100,115,130].includes(n))return false;
+      this.userTeam().tariff=n;return true;
+    }
+    gate(m,noise=0,proposed=null){
+      const s=this.s,t=this.teams[m.h],away=this.teams[m.a],pct=proposed??t.tariff??100;
+      const euro=FM.EURO.some(x=>x.id===m.comp),cup=m.comp==='cup'||m.ko;
+      const price=Math.round((s.leagues[t.league].ticket||2)*(m.comp==='po'?1.5:euro?2:1)*pct)/100;
+      const run=t.form.slice(-5).reduce((v,x)=>v+(x==='W'?1:x==='L'?-1:0),0);
+      const interest=.24+t.rep/158+(away.rep-52)/245+(euro?.15:cup?.09:0)+run*.021-(t.pressure||0)*.0011+(t.fanBase||0)*.006;
+      const demand=interest*Math.pow(100/pct,FM.clamp(1.63-interest,.60,1.55))+noise;
+      const boost=t.campaign?.match===m.id?.18:0;
+      const att=Math.round(t.cap*FM.clamp(demand+boost,.08,1));
+      return {att,price,inc:Math.round(att*price)/1000,pct,ratio:att/t.cap};
+    }
+    homeQueue(){
+      return this.matchesFor(this.s.user).filter(m=>m.h===this.s.user&&!m.played&&!m.neutral).sort((a,b)=>a.date.localeCompare(b.date));
+    }
+    promoteArena(){
+      const t=this.userTeam(),m=this.homeQueue()[0],cost=this.promoCost(t);
+      if(!m||t.campaign||cost>t.money)return false;
+      t.campaign={match:m.id};t.money-=cost;this.finLog(t,'Реклама матча',-cost);return true;
+    }
+    promoCost(t){return Math.max(.02,Math.round(t.cap*(this.s.leagues[t.league].ticket||2)*.00013*100)/100);}
+    forecast(t=this.userTeam()){
+      const from=this.s.date,until=FM.addDays(from,28);
+      const home=this.homeQueue().filter(m=>m.date<=until);
+      const gate=home.reduce((a,m)=>a+this.gate(m).inc,0);
+      const payroll=4*(t.sponsor+(t.partner?.week||0)-this.wageBill(t));
+      const dues=(this.s.payments||[]).filter(x=>x.date<=until&&x.date>from).reduce((n,x)=>n+(x.to===t.id?x.amount:x.from===t.id?-x.amount:0),0);
+      return {until,gate,payroll,dues,games:home.length,end:t.money+payroll+gate+dues};
+    }
     finLog(t, what, amount) {
       const sums=t.fin.byCategory ||= {inc:{},exp:{}};
       const items=amount>=0?sums.inc:sums.exp;
       const k=FM.finCat(what,amount);
       items[k]=(items[k]||0)+Math.abs(amount);
-      t.fin.log.unshift({ date: this.s.date, what, amount: Math.round(amount * 10) / 10 });
+      t.fin.log.unshift({ date: this.s.date, what, amount: Math.round(amount * 1000) / 1000 });
       if (t.fin.log.length > 80) t.fin.log.length = 80;
       if (amount > 0) t.fin.income += amount;
       else t.fin.expense -= amount;
@@ -12087,8 +12465,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const key = p.pos === 'GK'
         ? this.squad(t).filter((x) => x.pos === 'GK').sort((a, b) => b.ovr - a.ovr).findIndex((x) => x.id === p.id) < 2
         : this.squadRank(p) <= 8;
-      if (key && p.age < 33) return 1;
-      return p.age >= 35 ? 0.5 : 0.75;
+      if(key&&p.age<33&&!p.pre)return 1;
+      const age=p.age,mode=this.strategy(t).kind,h=p.devHist?.at(-1);
+      const projected=this.project(p,p.ovr,p.pot,age,1).mid;
+      if(!key&&t.players.length>=18&&h&&h[4]<35&&age>21)return .14;
+      if(age<=22&&projected>=this.teamBaseOvr(t)+4)return mode==='youth'?.93:.79;
+      if(t.money<0&&!key||t.players.length>=23)return .16;
+      return key?.69:age>=32?.24:.48;
     }
 
     squadRank(p) {
@@ -12131,7 +12514,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (rank <= 3) { k += 0.45; notes.push('один из лидеров команды'); } else if (rank <= 11) { k += 0.2; notes.push('игрок основы'); } else notes.push('не основной игрок');
       const left = p.contract - s.season;
       if (left <= 0) { k -= 0.4; notes.push('контракт истекает летом'); } else if (left === 1) { k -= 0.15; notes.push('контракт заканчивается через год'); } else if (left >= 3) k += 0.1;
-      if (p.age <= 22 && this.estimate(p).mid - p.ovr >= 8) { k += 0.15; notes.push('оценка перспектив'); }
+      if (p.age <= 22 && this.project(p,p.ovr,p.pot,p.age,2).mid - p.ovr >= 8) { k += 0.15; notes.push('оценка перспектив'); }
       if (seller.money < 0) { k -= 0.15; notes.push('клубу нужны деньги'); } else if (seller.money > p.value * 4) k += 0.08;
       if (seller.league === buyer.league) { k += 0.1; notes.push('не хочет усиливать соперника'); }
       if (p.listed) { k -= 0.25; notes.push('выставлен на трансфер'); }
@@ -12296,6 +12679,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const better = this.squad(team).filter((x) => x.id !== p.id && FM.GROUP[x.pos] === FM.GROUP[p.pos] && x.ovr > p.ovr).length;
       const starter = better < { G: 1, D: 4, M: 3, F: 3 }[FM.GROUP[p.pos]];
       if (starter) { sc += 8; why.push('будет игроком основы'); } else { sc -= 8; why.push('придётся бороться за место'); }
+      const goal=this.nature(p).desire;
+      if(goal==='Стабильность'&&cur&&p.contract>s.season&&!p.listed){sc-=7;why.push('дорожит действующим контрактом');}
+      if(goal==='Признание'&&starter&&better===0){sc+=5;why.push('рассчитывает на ведущую роль');}
+      if(goal==='Практика'){sc+=starter?6:-9;why.push('важно игровое время');}
+      if(goal==='Трофеи'&&team.rep>=70){sc+=6;why.push('хочет бороться за титулы');}
+      if(goal==='Развитие'&&p.age<=24&&starter){sc+=4;why.push('есть условия для роста');}
       if (cur && p.morale < 45) { sc += 10; why.push('недоволен в нынешнем клубе'); }
       if (p.age >= 31) sc += 5;
       if (p.nat === this.countryOf(team.league)) { sc += 5; why.push('родная страна'); }
@@ -12491,10 +12880,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     renewalDemand(p,role){
       
       const rank=this.squadRank(p), max=p.age>=33?2:p.age>=30?3:5;
-      const prefYears=p.age<24?[3,4]:p.age>=33?[1]:[2,3];
+      const prefYears=this.nature(p).desire==='Стабильность'?[Math.min(max,p.age<24?4:3)]:p.age<24?[3,4]:p.age>=33?[1]:[2,3];
       const factor={key:.97,starter:1,rotation:rank<=6?1.22:1.04,backup:rank<=10?1.42:1.12}[role];
       const personal=p.pers==='loyal'? .9:p.pers==='ambitious'&&p.ovr>=this.teamBaseOvr(this.userTeam())+3?1.12:1;
-      const wage=Math.max(.1,Math.ceil(this.renewCost(p)*factor*personal*(1+Math.max(0,55-p.morale)/150+(p.contract<=this.s.season?.06:0))*10)/10);
+      const wage=Math.max(.1,Math.ceil(this.renewCost(p)*factor*personal*(1+(50-this.trust(p))*.002+(this.nature(p).desire==='Признание'&&role==='backup'?.07:0))*(1+Math.max(0,55-p.morale)/150+(p.contract<=this.s.season?.06:0))*10)/10);
       return {personal,wage,max,prefYears};
     }
     renew(pid,t){
@@ -12538,86 +12927,172 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         let pr = 0.0018 * Math.pow(p.ovr / 65, 4) * (rank <= 5 ? 1.4 : 1);
         if (p.listed) pr = 0.06;
         if (!FM.chance(pr)) continue;
-        const buyers=Object.values(this.teams).filter(t=>t!==u&&t.money>p.value*.91&&t.players.length<MAX_SQUAD).map(t=>[t,this.buyerFit(p,t)]).filter(x=>x[1]>0);
+        const fee = FM.roundValue(p.value * (p.listed ? FM.rnd() * 0.3 + 0.75 : FM.rnd() * 0.45 + 0.9));
+        const buyers=[];
+        for(const t of Object.values(this.teams)){
+          if(t===u||fee>t.money||t.nextRecruit>s.date)continue;
+          const fit=this.buyerFit(p,t);
+          if(!fit||!this.aiBudget(t,this.wageDemand(p,t),fee))continue;
+          const plan=this.outlook(t),need=plan.needs.find(x=>x.pos===p.pos);
+          if(fee>plan.budget||!need||need.priority<=0&&p.ovr<need.v+2)continue;
+          const bonus=plan.mode==='youth'&&p.age<=22||need.soon&&p.age<26?1.5:1;
+          buyers.push([t,fit*bonus*FM.clamp(1+need.priority*.09,.5,3)]);
+        }
         if(!buyers.length)continue;
         const b=FM.weighted(buyers,x=>x[1])[0];
         p.offerAfter=FM.addDays(s.date,18);
-        const fee = FM.roundValue(p.value * (p.listed ? FM.rnd() * 0.3 + 0.75 : FM.rnd() * 0.45 + 0.9));
-        if (fee > b.money) continue;
         this.msg(`Предложение за ${p.name}`, `«${b.name}» предлагает ${FM.money(fee)} за ${p.name}. Ответить нужно в течение 5 дней.`, 'offer', { pid, from: b.id, fee, until: FM.addDays(s.date, 5) });
       }
       // отступные в контрактах игроков пользователя
       for (const pid of u.players.slice()) {
         const p = this.players[pid];
         if (p.pre || p.loan || !p.release || p.release > p.value * 1.6 || !FM.chance(0.004)) continue;
-        const b = Object.values(this.teams).find((t) => t.id !== u.id && !t.reserveOf && t.rep >= u.rep - 5 && t.money > p.release * 1.5 && this.buyerFit(p,t));
+        const b = Object.values(this.teams).find((t) => t.id !== u.id && !t.reserveOf && t.rep >= u.rep - 5 && t.money > p.release * 1.5 && this.buyerFit(p,t)&&this.aiBudget(t,this.wageDemand(p,t),p.release)&&p.release<=this.outlook(t).budget);
         if (!b) continue;
         this.msg('Отступные активированы', `«${b.name}» выплатил отступные ${FM.money(p.release)} — ${p.name} уходит из клуба.`, 'transfer');
         this.transfer(p, b, p.release, null, FM.ri(3, 5));
       }
-      // трансферы между клубами ИИ
-      const ai = Object.values(this.teams).filter((t) => t.id !== u.id && !t.reserveOf);
-      for (let k = 0; k < 3; k++) {
-        if (!FM.chance(0.6)) continue;
-        const buyer = FM.pick(ai);
-        this.aiBuy(buyer);
+      const ai = Object.values(this.teams).filter(t=>t.id!==u.id&&!t.reserveOf);
+      if(!s.loanRoundAt||s.date>=s.loanRoundAt){this.loanRound();s.loanRoundAt=FM.addDays(s.date,19);}
+      for(let k=0;k<4;k++)this.aiBuy(FM.pick(ai));
+    }
+
+    // Планы на два сезона. На рынке используем только оценку скаутов.
+    strategy(t){
+      const y=this.s.season;
+      if(t.planAI?.through>=y&&t.planAI.tier===this.tierOf(t))return t.planAI;
+      const sq=this.squad(t),age=sq.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,8).reduce((n,p)=>n+p.age,0)/8;
+      const tier=this.tierOf(t),i=Array.from(t.id).reduce((x,c)=>x*17+c.charCodeAt(0)>>>0,3);
+      const kind=t.money<t.sponsor*2?'save':age>=29?'renew':tier===1&&t.rep>=72?'win':i%3===0?'youth':i%3===1?'renew':'value';
+      return {kind,tier,through:y+1};
+    }
+    outlook(t){
+      const mode=this.strategy(t).kind,market=this.marketSquad(t),base=market.base,bill=this.wageBill(t);
+      const due=(this.s.payments||[]).reduce((v,x)=>v+(x.from===t.id?x.amount:0),0);
+      const cash=t.money-due-Math.max(0,bill-t.sponsor)*16;
+      const budget=Math.max(0,Math.min(cash*.58,t.money*({save:.08,renew:.35,win:.54,youth:.32,value:.24}[mode])));
+      const needs=FM.POS.map(pos=>{
+        const group=market.byPos.get(pos)||[],first=group[0],n={GK:1,DF:2,UN:3,FW:2}[pos];
+        const core=group.slice(0,n),age=pos==='GK'?34:31;
+        const starter=core.at(-1),v=starter?.ovr??base-8;
+        const soon=core.some(p=>p.age>=age||p.pre||p.loan||p.contract<=this.s.season&&p.morale<47);
+        const cover=group.slice(n).some(p=>!p.loan&&!p.pre&&p.age<age-2&&p.ovr>=v-4);
+        const gap=group.length<SQUAD_NEED[pos]||!first||core.every(p=>p.inj>27);
+        const reason=gap?'Нужна глубина':soon&&!cover?'Нужен преемник':v<base?'Усилить основу':'Конкуренция';
+        return {pos,reason,v,soon:soon&&!cover,priority:(gap?19:0)+(soon&&!cover?(mode==='renew'?10:6):0)+FM.clamp(base-v,-4,9)+(group.length< n+1?3:0)};
+      }).sort((a,b)=>b.priority-a.priority);
+      return {mode,market,base,budget,bill,needs,cash};
+    }
+    aiBudget(t,wage,fee){
+      if(fee>t.money||t.money<=0)return false;
+      const weekly=this.wageBill(t)+wage-t.sponsor;
+      return weekly<=Math.max(.12,t.sponsor*.15)&&Math.max(0,weekly)*38+fee<=t.money;
+    }
+    aiBuy(t){
+      const s=this.s;
+      if(t.players.length>=23||t.reserveOf||t.id===s.user||t.nextRecruit>s.date)return;
+      const o=this.outlook(t),young=o.mode==='youth',win=o.mode==='win';
+      if(o.cash<=0||o.needs[0].priority<=0&&t.players.length>=20)return;
+      const choices=[],need=o.needs.slice(0,2);
+      const inspect=(p,from)=>{
+        if(!p||p.loan||p.pre||p.inj||p.movedUntil>s.date||from&&p.club!==from.id||!from&&p.club)return;
+        const n=need.find(x=>x.pos===p.pos);if(!n)return;
+        const heir=n.soon&&p.age<=25;
+        if(p.ovr<n.v+(heir||young&&p.age<=22?-3:1)||p.age>=(heir?29:win?36:34))return;
+        if(from&&(!this.canSell(p)||from.rep>t.rep+8&&!p.listed))return;
+        const fit=this.buyerFit(p,t,false,o.market);if(!fit)return;
+        const term=from?this.clubAsk(p,t):{ask:0},fee=term.ask;
+        if(term.untouchable||fee>o.budget||fee>0&&o.mode==='save')return;
+        const wage=this.wageDemand(p,t);
+        if(!this.aiBudget(t,wage,fee))return;
+        const future=this.project(p,p.ovr,p.pot,p.age,1).mid-p.ovr;
+        const score=n.priority+(p.ovr-n.v)*(win?2:1.35)+Math.min(14,future)*(young?.84:heir?.58:.19)
+          +(heir?6:0)+Math.min(3,fit*.1)-fee/Math.max(1,o.budget)*(win?3:9)-Math.max(0,p.age-29)*.65;
+        if(score>0)choices.push({p,fee,wage,score,n});
+      };
+      for(const id of s.freeAgents)inspect(this.players[id],null);
+      for(const from of Object.values(this.teams)){
+        if(from===t||from.id===s.user||from.reserveOf===t.id||from.players.length<=15)continue;
+        for(const id of from.players)inspect(this.players[id],from);
       }
-      // подписание свободных агентов и разгрузка составов
-      for (const t of ai) {
-        if (t.players.length < 21 && s.freeAgents.length) {
-          const candidates=this.marketSquad(t);
-          let best=null;
-          for(const id of s.freeAgents){
-            const p=this.players[id];
-            if(p&&(!best||p.ovr>best.ovr)&&p.ovr<=candidates.base+4&&this.buyerFit(p,t,false,candidates))best=p;
+      choices.sort((a,b)=>b.score-a.score);if(!choices.length)return;
+      const {p,fee,wage,n}=FM.pick(choices.filter(x=>x.score>=choices[0].score-1.6).slice(0,3));
+      this.transfer(p,t,fee,wage,p.age>=32?1:p.age<23?4:FM.ri(2,3));
+      t.nextRecruit=FM.addDays(s.date,18);
+      t.lastRecruit={id:p.id,reason:n.reason,date:s.date};
+    }
+    loanFit(p,t,profile=this.marketSquad(t)){
+      const owner=this.teams[p.club],team=this.squad(t);
+      if(!owner||t===owner||t.reserveOf||t.rep>owner.rep+7||t.players.length>=23||team.filter(x=>x.loan).length>=3)return 0;
+      if(p.inj||p.loan||p.pre||p.recallYear===this.s.season||p.movedUntil>this.s.date||t.money<=0)return 0;
+      if(this.countryOf(owner.league)!==this.countryOf(t.league)||this.tierOf(t)-this.tierOf(owner)>1)return 0;
+      const pos=profile.byPos.get(p.pos)||[],gk=p.pos==='GK',field=team.filter(x=>(x.pos==='GK')===gk&&x.ovr>p.ovr);
+      if(p.ovr<profile.base-3||p.ovr>profile.base+9||field.length>=(gk?1:9))return 0;
+      const above=pos.filter(x=>x.ovr>p.ovr).length;
+      if(above>=(gk?1:p.pos==='UN'?4:2)||pos.some(x=>x.loan))return 0;
+      return 14-above*3-field.length*.4+Math.min(4,p.ovr-profile.base)+(t.league===owner.league?1:0);
+    }
+    loanTerms(p,t){
+      const pct=t.money>p.wage*50?100:t.money>p.wage*25?75:50;
+      const fee=Math.min(Math.round(t.money*.5)/10,Math.round(p.value*(pct===100?.15:.31))/10);
+      return {club:t.id,wagePct:pct,fee,buy:0};
+    }
+    loanRound(){
+      const s=this.s;
+      const clubs=Object.values(this.teams).filter(t=>t.id!==s.user&&!t.reserveOf);
+      const reports=new Map(clubs.map(t=>[t,this.marketSquad(t)]));
+      for(const t of FM.shuffle(clubs)){
+        if(t.players.length<=16||t.loanPause>s.date)continue;
+        const list=this.squad(t).filter(p=>p.age<=23&&!p.pre&&!p.loan&&!p.inj&&p.contract>s.season&&!p.listed&&this.canSell(p)
+          &&this.squadRank(p)>(p.pos==='GK'?1:7)&&(!p.devGames||(p.st.mins+p.cst.mins)/p.devGames<(p.pos==='GK'?13:6)));
+        const score=p=>this.project(p,p.ovr,p.pot,p.age,1).mid+p.ovr*.6-p.age*.4;
+        list.sort((a,b)=>score(b)-score(a));
+        for(const p of list.slice(0,3)){
+          const options=[];
+          for(const dst of clubs){
+            if(dst.players.length>=22||dst.money<.5||dst===t)continue;
+            const fit=this.loanFit(p,dst,reports.get(dst));if(fit<=0)continue;
+            const terms=this.loanTerms(p,dst);
+            if(!this.aiBudget(dst,p.wage*terms.wagePct/100,terms.fee))continue;
+            options.push({dst,terms,fit});
           }
-          if (best) this.transfer(best, t, 0, null, FM.ri(1, 2));
-        }
-        if (t.players.length > 29) {
-          const worst = this.squad(t).sort((a, b) => a.ovr - b.ovr)[0];
-          this.removeFromTeam(worst);
-          s.freeAgents.push(worst.id);
+          if(!options.length)continue;
+          options.sort((a,b)=>b.fit-a.fit);
+          const {dst,terms}=FM.pick(options.slice(0,3));this.loanMove(p,dst,terms);
+          reports.set(dst,this.marketSquad(dst));reports.set(t,this.marketSquad(t));
+          t.loanPause=FM.addDays(s.date,32);break;
         }
       }
     }
-
-    aiBuy(buyer) {
-      const s = this.s;
-      if (buyer.players.length >= MAX_SQUAD - 2) return;
-      const r = this.autoPick(buyer, buyer.formation, { ignoreFitness: true });
-      const slots = FM.FORMATIONS[buyer.formation];
-      let weakest = -1, wv = 999;
-      r.lineup.forEach((pid, i) => {
-        const v = pid ? this.players[pid].ovr * FM.pfit(this.players[pid], slots[i][0]) : 0;
-        if (v < wv) { wv = v; weakest = i; }
-      });
-      if (weakest < 0) return;
-      const pos = slots[weakest][0];
-      const budget = buyer.money * 0.45;
-      const cands = [];
-      const candidates=this.marketSquad(buyer);
-      for (const tid in this.teams) {
-        const t = this.teams[tid];
-        if (t.id === buyer.id || t.id === s.user || t.reserveOf === buyer.id || t.players.length <= 15) continue;
-        if (t.rep > buyer.rep + 3) continue;
-        for (const pid of t.players) {
-          const p = this.players[pid];
-          if (p.pos !== pos || p.ovr < wv + 2 || p.inj || p.pre || p.loan || !this.canSell(p) || !this.buyerFit(p,buyer,false,candidates)) continue;
-          const terms=this.clubAsk(p,buyer);
-          if(terms.untouchable)continue;
-          const fee=terms.ask;
-          if (fee > budget) continue;
-          cands.push([p, fee]);
+    // Пробные старты идут по очереди и не меняют ручную заявку тренера.
+    rotateProspects(t,r,slots,m){
+      if(!m||!m.matchId||m.knockout||t.id===this.s.user||!this.s.leagues[m.comp])return;
+      const count=t.form.length,mode=this.strategy(t).kind;
+      const index=(m.matchId||0)+t.rep+count;
+      const sq=this.squad(t).filter(p=>this.isAvailable(p)&&p.fit>=78&&!r.lineup.includes(p.id));
+      for(const keeper of [false,true]){
+        const chance=FM.devRoll(this.s.devSeed,index,keeper?97:98,this.s.season);
+        if(chance>(keeper?.22:mode==='win'?.36:mode==='youth'?.83:.63))continue;
+        const viable=[];
+        for(const p of sq){
+          if((p.pos==='GK')!==keeper||p.age>22&&!p.loan)continue;
+          const need=keeper?24:11,mins=(p.loan?p.loan.minutes||0:p.st.mins+p.cst.mins);
+          const games=p.loan?p.loan.games||0:p.devGames||0;
+          if(mins>need*Math.max(1,games))continue;
+          for(let j=0;j<slots.length;j++){
+            const main=this.players[r.lineup[j]],slot=slots[j][0];
+            if(!main||(main.pos==='GK')!==keeper||slot!==p.pos&&FM.pfit(p,slot)<.94)continue;
+            const diff=main.ovr-p.ovr;if(diff>(keeper?12:mode==='win'?12:17))continue;
+            const score=10/(1+mins/need)+(p.loan?4:0)+this.devRoll(p,99,m.matchId)*5-diff*.31+(slot===p.pos?2:0);
+            viable.push({j,p,score});
+          }
         }
+        const best=viable.sort((a,b)=>b.score-a.score)[0];if(!best)continue;
+        const {j,p}=best,prior=r.lineup[j];r.lineup[j]=p.id;
+        r.bench=r.bench.filter(id=>id!==p.id);r.bench.unshift(prior);
+        if(keeper)r.bench=r.bench.filter(id=>id===prior||this.players[id].pos!=='GK');
+        r.bench=r.bench.slice(0,9);
       }
-      for (const pid of s.freeAgents) {
-        const p = this.players[pid];
-        if (p && p.pos === pos && p.ovr >= wv + 2 && this.buyerFit(p,buyer,false,candidates)) cands.push([p, 0]);
-      }
-      if (!cands.length) return;
-      cands.sort((a, b) => b[0].ovr - a[0].ovr);
-      const [p, fee] = FM.pick(cands.slice(0, 4));
-      this.transfer(p, buyer, fee, null, FM.ri(2, 4));
     }
 
     // Торг за своего игрока: у клуба-покупателя есть скрытый потолок, выше которого он не пойдёт.
@@ -12629,7 +13104,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(!this.inWindow())return 'Трансферное окно закрыто.';
       if(!this.canSell(p))return 'В команде останется слишком мало игроков этой позиции.';
       if(!Number.isFinite(d.fee)||d.fee<=0||b.money<d.fee)return 'Покупатель больше не может оплатить трансфер.';
-      if(!this.buyerFit(p,b))return 'Изменились условия перехода или состав клуба.';
+      if(!this.buyerFit(p,b)||!this.aiBudget(b,this.wageDemand(p,b),d.fee))return 'Изменились условия перехода или состав клуба.';
       return '';
     }
     counterOffer(msgId,ask){
@@ -12646,7 +13121,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       d.max=d.max||FM.roundValue(d.fee*(1.08+Math.random()*.27));
       d.rounds=(d.rounds||0)+1;
       d.lastAsk=ask;
-      const limit=Math.min(Math.max(d.max,d.fee),Math.floor(b.money*10)/10);
+      const reserve=38*Math.max(0,this.wageBill(b)+this.wageDemand(p,b)-b.sponsor);
+      const limit=Math.min(Math.max(d.max,d.fee),Math.max(d.fee,Math.floor(Math.min(b.money-reserve,this.outlook(b).budget)*10)/10));
       let reply;
       if(ask<=limit){
         d.fee=ask;d.agreed=true;
@@ -13046,7 +13522,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const form = (f) => `<span class="form">${f.map((x) => `<i class="${x}">${{ W: 'В', D: 'Н', L: 'П' }[x]}</i>`).join('')}</span>`;
   const pname = (p) => `<span class="pl" data-player="${p.id}" style="cursor:pointer">${esc(p.name)}</span>${p.gen ? '<span class="gen" title="Сгенерированный игрок — замените реальным в редакторе базы">*</span>' : ''}`;
   const posAlt = (p) => pos(p.pos) + ((p.alt || []).length ? `<span class="pos-alt" title="Также играет: ${p.alt.map((x) => FM.POS_NAME[x]).join(', ')}">+${p.alt.map((x) => FM.POS_RU[x]).join(',')}</span>` : '');
-  const status = (p) => (g().onStrike(p)?'<span class="bad"> • забастовка</span>':'') + (p.inj ? `<span class="ico bad" title="Травма: ${p.inj} дн.">${icon('medic')}${p.inj}</span>` : '') + (p.sus ? `<span class="ico bad" title="Дисквалификация">${icon('card', 'red')}${p.sus}</span>` : '') + (p.listed ? '<span class="ico warn" title="Выставлен на трансфер">$</span>' : '') + (p.contract <= g().s.season && !p.loan ? `<span class="ico warn" title="Контракт истекает летом">${icon('pencil')}</span>` : '') + (p.loan ? `<span class="ico loan" title="В аренде из «${esc(g().teams[p.loan.from].name)}»">А</span>` : '');
+  const status = (p) => (p.holdUntil>g().s.date?'<span class="warn"> · восстановление</span>':'')+(g().onStrike(p)?'<span class="bad"> • забастовка</span>':'') + (p.inj ? `<span class="ico bad" title="Травма: ${p.inj} дн.">${icon('medic')}${p.inj}</span>` : '') + (p.sus ? `<span class="ico bad" title="Дисквалификация">${icon('card', 'red')}${p.sus}</span>` : '') + (p.listed ? '<span class="ico warn" title="Выставлен на трансфер">$</span>' : '') + (p.contract <= g().s.season && !p.loan ? `<span class="ico warn" title="Контракт истекает летом">${icon('pencil')}</span>` : '') + (p.loan ? `<span class="ico loan" title="В аренде из «${esc(g().teams[p.loan.from].name)}»">А</span>` : '');
   const rt = (r) => `<span class="rt ${r >= 8 ? 'top' : r >= 7 ? 'hi' : r < 6 ? 'lo' : ''}">${r.toFixed(1)}</span>`;
   const euroOf = (c) => FM.EURO.find((E) => E.id === c);
   const ncupOf = (c) => (typeof c === 'string' && c.startsWith('cup_') && g().s.ncups ? g().s.ncups[c.slice(4)] : null);
@@ -13907,15 +14383,16 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <div class="rm-head">${badge(u,'lg')}<div class="grow"><div class="label">${seasonLabel(s)} · Раздевалка</div><h2>${esc(u.name)}</h2>${form(u.form.slice(-5))}</div>
       ${metrics.map(([name,v],i)=>`<div class="rm-stat"><small>${name}</small><b>${v}<small> / 100</small></b><div class="bar"><i style="width:${v}%;background:${(i===2?v>40:v<40)?'var(--bad)':'var(--good)'}"></i></div></div>`).join('')}</div>
       <div class="rm-grid"><div>
-      ${e?`<section class="card rm-action"><span class="label">Решение до ${FM.fmtDate(e.until)}</span><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p>${e.options.map((o,i)=>`<button class="btn rm-choice" data-incident="${i}" ${o[4]<0&&u.money+o[4]<0?'disabled':''}>${esc(o[0])}<small>${incidentEffects(e,i)}</small></button>`).join('')}<small class="muted">Если не ответить, штаб выберет второй вариант.</small></section>`:''}
-      <section class="card"><h3>Пресс-конференция</h3>${a?`<div class="rm-op">${a.pre?'Перед матчем':'После матча'} · ${FM.fmtDate(a.date)}<strong>${esc(a.op)} ${a.score||''}</strong></div><button class="btn primary" id="rm-press">Ответить журналистам</button>`:'<div class="small muted">Журналисты появятся за три дня до следующего матча и после финального свистка.</div>'}</section>
+      ${e?`<section class="card rm-action"><span class="label">${e.part?'История · '+e.part+'/2 · ':''}Решение до ${FM.fmtDate(e.until)}</span><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p>${e.options.map((o,i)=>`<button class="btn rm-choice" data-incident="${i}" ${o[4]<0&&u.money+o[4]<0?'disabled':''}>${esc(o[0])}<small>${incidentEffects(e,i)}</small></button>`).join('')}<small class="muted">Если не ответить, штаб выберет второй вариант.</small></section>`:''}
+      ${roomExtras(G,b,sq)}
+      <section class="card"><div class="cx-top"><h3>Пресс-конференция</h3><small>Репутация ${b.cred??50}/100</small></div>${b.claim?`<div class="cx-quote">«${esc(b.claim.quote)}» · проверка после матча</div>`:b.verdict&&b.verdict.mid===b.pending?.mid?`<p class="small">${esc(b.verdict.text)}</p>`:''}${a?`<div class="rm-op">${a.pre?'Перед матчем':'После матча'} · ${FM.fmtDate(a.date)}<strong>${esc(a.op)} ${a.score||''}</strong></div><button class="btn primary" id="rm-press">Ответить журналистам</button>`:'<div class="small muted">Журналисты появятся за три дня до следующего матча и после финального свистка.</div>'}</section>
       <section class="card role-short"><div class="row"><h3 class="grow">Роли и стандарты</h3><button class="btn sm" id="roles-room">Назначить</button></div>
         ${Object.entries(FM.ROLE_LABELS).map(([k,label])=>{const id=k==='cap'?G.captainOf(u):u.sp?.[k];return `<div class="rm-goal"><span>${label}</span><b>${id&&P(id)?esc(P(id).name):'Авто'}</b></div>`;}).join('')}</section>
       ${dressCard(G,u)}${mentorPanel(u)}
       <section class="card"><h3>Задачи руководства</h3>${G.goals().map(([name,value,ok])=>`<div class="rm-goal"><span>${esc(name)}</span><b class="${ok?'good':'muted'}">${esc(value)}</b></div>`).join('')}<p class="small muted">Итог сезона определит доверие руководства. Дополнительные задачи дают по ±4 пункта.</p></section>
       ${history.length?`<section class="card"><h3>Последние решения</h3>${history.map(r=>`<p class="small"><b>${shortDate(r.date)}</b> · ${esc(r.text)}</p>`).join('')}</section>`:''}
       </div><section class="card"><h3>Игроки · ${sq.length}</h3><p class="small muted">Нажми на имя для настройки тренировок и лечения. Вверху те, кому нужно внимание.</p>
-      ${sq.map(p=>`<div class="rm-row">${moodFace(p.morale,'sm')}<button class="rm-p grow" data-player="${p.id}"><b>${esc(p.name)}${captainBadge(u,p)}</b><small class="${G.onStrike(p)||p.inj?'bad':'muted'}">${G.onStrike(p)?'Забастовка до '+shortDate(p.strikeUntil):p.inj?(p.diagnosis||'Травма')+' · '+p.inj+' дн.':p.promise?'Обещано игровое время':p.roleWarned?'Недоволен ролью':(p.plan==='growth'?'Усиленный план':p.plan==='rest'?'Восстановление':({finish:'Завершение',defend:'Отбор',passing:'Пас',keeper:'Реакция'}[p.plan]||'Баланс'))+' · мораль '+Math.round(p.morale)}</small></button>${traitChip(p)}<span>${ovrCell(p)}</span><button class="btn sm" data-chat="${p.id}">Чат</button></div>`).join('')}</section></div></div>`;
+      ${sq.map(p=>`<div class="rm-row">${moodFace(p.morale,'sm')}<button class="rm-p grow" data-player="${p.id}"><b>${esc(p.name)}${captainBadge(u,p)}</b><small class="${G.onStrike(p)||p.inj?'bad':'muted'}">${G.onStrike(p)?'Забастовка до '+shortDate(p.strikeUntil):p.inj?(p.diagnosis||'Травма')+' · '+p.inj+' дн.':G.medical(p).rest?'Щадящий режим':p.promise?G.promiseText(p):p.roleWarned?'Недоволен ролью':(p.plan==='growth'?'Усиленный план':p.plan==='rest'?'Восстановление':({finish:'Завершение',defend:'Отбор',passing:'Пас',keeper:'Реакция'}[p.plan]||'Баланс'))+' · мораль '+Math.round(p.morale)}</small></button>${traitChip(p)}<span>${ovrCell(p)}</span><button class="btn sm" data-chat="${p.id}">Чат</button></div>`).join('')}</section></div></div>`;
     main.querySelectorAll('[data-chat]').forEach(x=>x.onclick=()=>playerChat(P(+x.dataset.chat)));
     main.querySelectorAll('[data-incident]').forEach(x=>x.onclick=()=>{if(!G.resolveEvent(+x.dataset.incident))return toast('Изменились условия или недостаточно денег');save();render();});
     main.querySelector('#roles-room').onclick=roleChooser;
@@ -13927,11 +14404,42 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     };
     if(a)main.querySelector('#rm-press').onclick=()=>pressRoom([]);
   }
+  function peoplePanel(G,p,mine){
+    const a=G.nature(p),bond=p.bond?.club===G.s.user?p.bond:null;
+    const levels=[['Амбиции',a.drive],['Стойкость',a.grit],['Командность',a.group]];
+    return `<section class="cx-box cx-nature"><div class="cx-top"><div><div class="label">Личный приоритет</div><strong>${a.desire}</strong></div>
+      ${mine?`<div class="cx-right"><span class="label">Доверие к тренеру</span><strong class="${G.trust(p)<40?'bad':'good'}">${G.trust(p)} / 100</strong></div>`:''}</div>
+      <div class="cx-3">${levels.map(([n,v])=>`<div><small>${n}</small><div class="cx-pips">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div></div>`).join('')}</div>
+      <p>${a.grit<=2?'Чувствителен к критике и сериям поражений.':a.grit>=4?'Спокойно переносит поражения и прямой разговор.':'Реакция на критику зависит от формы и настроения.'} ${a.drive>=4?'Любит сложные цели на тренировках. ':''}${a.group>=4?'Чутко реагирует на настроение раздевалки.':''}</p>
+      ${mine&&bond?.note?`<small>${esc(bond.note)} · ${esc(bond.record)}</small>`:''}
+      ${mine&&bond?.renewBy?`<p class="warn">Продлить контракт до ${FM.fmtDate(bond.renewBy)}</p>`:''}
+      ${mine&&p.promise?`<p class="warn">${G.promiseText(p)} · осталось ${p.promise.left}</p>`:''}
+    </section>`;
+  }
+  function casePanel(G,p,mine){
+    const {h,watch,rest,risk}=G.medical(p),records=p.cases||[];
+    return `<section class="cx-box cx-med"><div class="cx-top"><div><div class="label">Медкарта</div><strong class="${p.inj?'bad':watch?'warn':'good'}">${p.inj?esc(p.diagnosis||'Лечение'):rest?'Щадящий режим':watch?'После травмы':'В строю'}</strong></div>
+      <div class="cx-right">${p.inj?`<b>Ещё ${p.inj} дн.</b>`:`<small>Риск травмы в игре</small><strong>×${risk.toFixed(2).replace('.',',')}</strong>`}</div></div>
+      ${watch?`<p>${rest?'Без матчей до '+FM.fmtDate(p.holdUntil)+'. ':''}Повышенный риск рецидива до ${FM.fmtDate(p.watchUntil)}. ${h.care?'Действует щадящая программа.':'Избегай усиленных тренировок.'}</p>`:''}
+      ${mine&&h&&(p.inj||watch)?h.care?`<small>${p.inj?'После лечения ещё '+G.careDays(p)+' дн. без матчей.':'Снижен риск повторной травмы.'}</small>`:`<div class="cx-top cx-rule"><span>${G.careDays(p)} дн. без матчей ${p.inj?'после лечения':'с сегодняшнего дня'} снижают риск рецидива.</span><button class="btn sm" id="cx-care">Щадящий режим</button></div>`:''}
+      <details ${p.inj||watch?'open':''}><summary>История травм · ${records.length}</summary>${records.map(x=>`<div class="cx-line"><div><b>${esc(x.name)}</b> ${x.relapse?'<span class="bad">Рецидив</span>':''}<small>${esc(x.source)}${x.club&&T(x.club)?' · '+esc(T(x.club).name):''}${x.rehab?' · реабилитация':''}</small></div>
+        <div class="cx-right"><b>${x.start?Math.round((FM.parseDate(x.end||x.until)-FM.parseDate(x.start))/864e5)+' дн.':'Дата начала неизвестна'}</b><small>${x.start?FM.fmtDate(x.start,true)+' — ':'до '}${FM.fmtDate(x.end||x.until,true)}</small></div></div>`).join('')||'<p>С начала наблюдения травм не было.</p>'}</details></section>`;
+  }
+  function roomExtras(G,b,sq){
+    const x=b.story,watch=sq.filter(p=>p.inj||G.medical(p).watch);
+    return `${x?`<section class="cx-box cx-story"><div class="label">В работе · до ${FM.fmtDate(x.due)}</div><h3>${esc(x.title)}</h3><p>${esc(x.decision)}</p><div class="cx-top"><span>${esc(x.objective)}</span><b class="${G.storyProgress(x).ok?'good':'warn'}">${G.storyProgress(x).label}</b></div></section>`:''}
+    ${watch.length?`<section class="cx-box cx-med"><div class="cx-top"><h3>Медицинский штаб</h3><span class="label">${watch.length} под наблюдением</span></div>
+      ${watch.map(p=>`<button class="cx-line" data-player="${p.id}"><div><b>${esc(p.name)}</b><small>${p.inj?esc(p.diagnosis||'Травма'):G.medical(p).rest?'Без матчей':'Риск рецидива'}</small></div><b>до ${FM.fmtDate(p.inj?FM.addDays(G.s.date,p.inj):G.medical(p).rest?p.holdUntil:p.watchUntil)} ›</b></button>`).join('')}</section>`:''}`;
+  }
   function pressRoom(answers,pre=false){
-    const G=g(),a=G.pressTopic(),q=G.questions(),idx=answers.length;
+    const G=g(),a=G.pressTopic(),q=G.questions(answers[0]??0),idx=answers.length;
     if(!a)return;
-    const el=modal(`<div class="rm-panel"><span class="label">Пресс-конференция · ${idx+1} / ${q.length}</span><h2>${esc(a.op)} ${a.score||''}</h2><h3>${esc(q[idx][0])}</h3>
-      ${q[idx][1].map((o,i)=>`<button class="btn rm-choice" data-quote="${i}">${esc(o[0])}<small>${effects(o)}</small></button>`).join('')}</div>`);
+    const el=modal(`<div class="rm-panel cx-press"><span class="label">${a.pre?'Перед матчем':'После игры'} · вопрос ${idx+1} / ${q.length}</span>
+      <h2>${esc(a.op)} ${a.score||''}</h2><div class="cx-top"><small>Репутация в прессе</small><b>${G.room().cred??50} / 100</b></div>${devMeter(G.room().cred??50,100,'blue')}
+      ${idx?`<blockquote>«${esc(q[0][1][answers[0]][0])}»</blockquote>`:''}<h3>${esc(q[idx][0])}</h3>
+      ${q[idx][1].map((o,i)=>`<button class="btn rm-choice" data-quote="${i}">${esc(o[0])}<small>${a.pre&&!idx&&o[4]!=='quiet'?'Публичное обещание · проверим после матча':o[4]==='praise'?'Личная поддержка':o[1]>2?'Поддержка команды':o[2]<-2?'Реакция трибун':o[3]>0?'Сигнал руководству':'Позиция тренера'}</small></button>`).join('')}
+      ${idx?'<button class="btn sm" id="cx-back">← Изменить первый ответ</button>':'<p class="small muted">Слова сравнивают с результатом. Одинаковые заявления подряд снижают доверие.</p>'}</div>`);
+    if(idx)el.querySelector('#cx-back').onclick=()=>pressRoom([],pre);
     el.querySelectorAll('[data-quote]').forEach(x=>x.onclick=()=>{
       const next=answers.concat(+x.dataset.quote);
       if(next.length<q.length)return pressRoom(next,pre);
@@ -13940,12 +14448,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
   function playerChat(p){
     const G=g(),history=G.room().chat[p.id]||[],wait=p.talkAfter>G.s.date&&!G.onStrike(p);
-    const el=modal(`<div class="rm-panel"><span class="label">Личный чат · мораль ${Math.round(p.morale)}</span><h2>${esc(p.name)}</h2>${traitChip(p,true)}
+    const d=G.conversation(p);
+    const el=modal(`<div class="rm-panel"><span class="label">Личный разговор · мораль ${Math.round(p.morale)}</span><h2>${esc(p.name)}</h2>
+      <div class="cx-top">${traitChip(p)}<small>Важнее всего · ${G.nature(p).desire}</small><b>Доверие ${G.trust(p)} / 100</b></div>${devMeter(G.trust(p))}
       <div class="rm-thread">${history.map(r=>`<div class="rm-bubble ${r.coach?'mine':''}"><small>${r.coach?'Вы':esc(p.name)} · ${shortDate(r.date)}</small>${esc(r.text)}</div>`).join('')}
       ${!wait||!history.length?`<div class="rm-bubble">${esc(G.concern(p))}</div>`:''}</div>
-      ${wait?`<p class="muted">Следующая беседа ${FM.fmtDate(p.talkAfter)}</p>`:`<div class="row"><button class="btn" data-talk="support" ${p.talkAfter>G.s.date?'disabled':''}>Поддержать</button><button class="btn" data-talk="push" ${p.talkAfter>G.s.date?'disabled':''}>Потребовать большего</button>
-       ${G.captainOf(G.userTeam())===p.id&&!G.onStrike(p)?`<button class="btn" data-talk="rally" ${G.room().rallyAfter>G.s.date?'disabled':''}>Сплотить команду${G.room().rallyAfter>G.s.date?' · с '+shortDate(G.room().rallyAfter):p.pers==='leader'?' · мораль +4':' · мораль +2'}</button>`:''}
-       ${!p.inj&&!p.promise?'<button class="btn primary" data-talk="promise">Обещать 5 минут за 3 матча</button>':''}</div>`}
+      ${p.promise?`<p class="warn">${G.promiseText(p)} · осталось ${p.promise.left}</p>`:''}
+      ${wait?`<p class="muted">Следующая беседа ${FM.fmtDate(p.talkAfter)}</p>`:`<div class="cx-talk">${d.opts.map(o=>`<button class="btn rm-choice" data-talk="${o.key}" ${p.talkAfter>G.s.date&&!['promise','start'].includes(o.key)?'disabled':''}>${esc(o.name)}</button>`).join('')}</div>`}
        <button class="btn sm" id="rm-card">Открыть карточку игрока</button></div>`);
     const list=el.querySelector('.rm-thread');list.scrollTop=list.scrollHeight;
     el.querySelector('#rm-card').onclick=()=>playerModal(p.id);
@@ -14029,6 +14538,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
   function devReason(p,w){
     const G=g(),c=G.curve(p);
+    if(G.medical(p).rest)return 'Щадящий режим до '+FM.fmtDate(p.holdUntil)+'. Пауза в матчах и тренировках.';
     if(p.inj)return 'Восстановление после травмы. Занятия возобновятся через '+p.inj+' дн.';
     if(G.onStrike(p))return 'Игрок бастует. Сначала обсуди с ним условия возвращения.';
     if(p.age+1>=c.fade)return 'Следи за нагрузкой и давай регулярные минуты. Тренируй видение площадки и принятие решений.';
@@ -14181,7 +14691,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     return `<div class="rm-plan"><div class="row"><b>На матч ${ovrCell(p)}</b><span class="small muted">База ${p.ovr} · форма ${delta(r.form)} · мораль ${delta(r.mood)} · трибуны ${delta(r.fans)}</span>${mine?'<button class="btn sm" id="rm-chat">Чат</button>':''}</div>
       ${mine?`<div class="row"><label>План развития <select id="rm-plan">${devOptions(p)}</select></label>
       <span class="grow">${G.devWork(p).gain?`До +1 к базе · ${p.progress||0}%`:'Индивидуальный план'}</span></div>
-      <small class="muted">${p.inj||G.onStrike(p)?'Тренировки приостановлены.':drill?details:p.plan==='growth'?'Темп +55% до недельного лимита. Готовность −5 за неделю при развитии.':p.plan==='rest'?'Восстановление +17 в день. Рост вдвое медленнее.':'Регулярные минуты в последних шести матчах ускоряют рост. Переучивание замедляет его.'}</small>
+      <small class="muted">${p.inj||G.medical(p).rest||G.onStrike(p)?'Тренировки приостановлены.':drill?details:p.plan==='growth'?'Темп +55% до недельного лимита. Готовность −5 за неделю при развитии.':p.plan==='rest'?'Восстановление +17 в день. Рост вдвое медленнее.':'Регулярные минуты в последних шести матчах ускоряют рост. Переучивание замедляет его.'}</small>
       <div class="small">${skills.filter(([k])=>p.skills?.[k]).map(([k,label])=>label+' +'+p.skills[k]+'/5').join(' · ')||'Можно прибавить до 5 пунктов к каждому навыку.'}</div>
       ${p.inj?`<div class="row">${esc(p.diagnosis||'Травма')} · до ${FM.fmtDate(FM.addDays(G.s.date,p.inj))} ${p.rehab?' • курс начат':`<button id="rm-rehab" class="btn sm">Реабилитация −20% срока · ${FM.money(G.rehabCost(p))}</button>`}</div>`:''}
       ${G.onStrike(p)?`<p class="bad">Забастовка до ${FM.fmtDate(p.strikeUntil)}. Обсудите игровое время в чате.</p>`:''}`:''}</div>`;
@@ -14189,6 +14699,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   function bindPlan(el,p){
     const chat=el.querySelector('#rm-chat'),plan=el.querySelector('#rm-plan'),rehab=el.querySelector('#rm-rehab');
     if(chat)chat.onclick=()=>playerChat(p);
+    const protect=el.querySelector('#cx-care');if(protect)protect.onclick=()=>{if(!g().protect(p))return;save();render();playerModal(p.id);};
     if(plan)plan.onchange=()=>{p.plan=plan.value;save();render();playerModal(p.id);};
     if(rehab)rehab.onclick=()=>{if(!g().rehab(p))return toast('Не хватает денег на курс');save();render();playerModal(p.id);};
   }
@@ -14843,7 +15354,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const markOf = (p) => {
       if (!UI.sel || p.id === selCur) return null;
       if (selSlot) return fitMark(p, selSlot);
-      return G.isAvailable(p) ? { cls: inXI.has(p.id) ? 'opt-poor' : 'opt-ok', tag: '' } : { cls: 'opt-no', tag: p.inj ? 'травма' : G.onStrike(p)?'забастовка':'дисквал.' };
+      return G.isAvailable(p) ? { cls: inXI.has(p.id) ? 'opt-poor' : 'opt-ok', tag: '' } : { cls: 'opt-no', tag: p.inj ? 'травма' : G.onStrike(p)?'забастовка':G.medical(p).rest?'отдых':'дисквал.' };
     };
     // подходящие на выбранную позицию — наверх списка
     if (selSlot) sq.sort((a, b2) => (G.isAvailable(b2) - G.isAvailable(a)) || FM.pfit(b2, selSlot) - FM.pfit(a, selSlot) || b2.ovr - a.ovr);
@@ -14947,7 +15458,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   // Насколько игрок подходит на позицию: класс подсветки и подпись. Используется при выборе замены.
   function fitMark(p, slot) {
     const G = g();
-    if (!G.isAvailable(p)) return { cls: 'opt-no', tag: p.inj ? 'травма' : G.onStrike(p)?'забастовка':'дисквал.' };
+    if (!G.isAvailable(p)) return { cls: 'opt-no', tag: p.inj ? 'травма' : G.onStrike(p)?'забастовка':G.medical(p).rest?'отдых':'дисквал.' };
     const f = FM.pfit(p, slot);
     if (f >= 1) return { cls: 'opt-best', tag: 'своя позиция' };
     if (f >= 0.85) return { cls: 'opt-ok', tag: `${Math.round(f * 100)}%` };
@@ -15284,6 +15795,31 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     marketOrder.set(G,{items:list,key,dir,sorted,values:list.map(value),ratings:list.map(p=>p.ovr),names:list.map(p=>p.name)});
     return sorted;
   }
+  function clubPlan(G,t){
+    const {mode,needs}=G.outlook(t),h=t.lastRecruit,p=P(h?.id);
+    const label={save:'Сокращение затрат',youth:'Ставка на молодёжь',win:'Борьба за титул',renew:'Смена поколений',value:'Поиск недооценённых игроков'};
+    return `<section class="cx-box"><div class="cx-top"><div><div class="label">План до лета ${G.strategy(t).through+1}</div><strong>${label[mode]}</strong></div>
+      ${needs.slice(0,2).map(n=>`<div>${pos(n.pos)} ${n.reason}</div>`).join('')}</div>${p?.club===t.id?`<small>Последнее усиление · ${esc(p.name)} · ${h.reason.toLowerCase()}</small>`:''}</section>`;
+  }
+  function loanDesk(G){
+    const t=G.userTeam(),all=(G.s.loans||[]).map(P).filter(p=>p?.loan);
+    const draw=(p,out)=>{
+      const q=p.loan,other=T(out?p.club:q.from),d=p.ovr-(q.base??p.ovr);
+      const limit=Math.round((q.games||0)*(p.pos==='GK'?15:6));
+      const warning=out&&q.games>=3&&q.minutes<limit;
+      return `<div class="cx-line"><button class="cx-player" data-player="${p.id}">${pos(p.pos)} ${esc(p.name)} <b class="good">${d?delta(d):''}</b><small>${esc(other.name)} · ${p.age} г. · база ${p.ovr}</small></button>
+        <div><b>${q.minutes??'—'} мин</b><small class="${warning?'warn':''}">${warning?'Мало минут':(q.apps??'—')+' из '+(q.games??'—')+' матч.'}</small></div>
+        <div><b>${FM.euros(p.wage*(out?100-q.wagePct:q.wagePct)/100)}/нед.</b><small>Наша доля · ${out?100-q.wagePct:q.wagePct}%</small></div>
+        ${out&&G.recallAllowed(p)?`<button class="btn sm" data-recall="${p.id}">Отозвать</button>`:`<button class="btn sm" data-player="${p.id}">${q.buy?'Выкуп · '+FM.money(q.buy):'Профиль'}</button>`}</div>`;
+    };
+    return `<section class="cx-loans"><div class="cx-box cx-forecast"><div class="label">Аренды · ${seasonLabel(G.s)}</div><h3>Игровая практика</h3><p>Отозвать своего игрока можно зимой, если в соглашении нет выкупа и составы позволяют. Плата за аренду не возвращается. Для прежних договоров минуты считаются с обновления.</p></div>
+      ${[true,false].map(out=>{
+        const pool=all.filter(p=>out?p.loan.from===t.id:p.club===t.id);
+        return `<div class="cx-box"><h3>${out?'Отданы':'Взяты'} в аренду · ${pool.length}</h3>${pool.map(p=>draw(p,out)).join('')||`<p>${out?'Открой своего игрока и запроси предложения по аренде.':'Открой игрока другого клуба и выбери «Взять в аренду».'}</p>`}</div>`;
+      }).join('')}
+      <div class="cx-box"><div class="cx-top"><h3>Аренды в других клубах</h3><b>${all.filter(p=>p.club!==t.id&&p.loan.from!==t.id).length}</b></div>
+      ${all.filter(p=>p.club!==t.id&&p.loan.from!==t.id).sort((a,b)=>(T(b.club).league===t.league)-(T(a.club).league===t.league)||b.loan.start.localeCompare(a.loan.start)).slice(0,16).map(p=>`<div class="cx-line"><button class="cx-player" data-player="${p.id}">${pos(p.pos)} ${esc(p.name)}<small>${esc(T(p.loan.from).name)} → ${esc(T(p.club).name)}</small></button><b>${p.loan.minutes||0} мин</b></div>`).join('')||'<p>Ожидаем первые сделки.</p>'}</div></section>`;
+  }
   function viewTransfers(main) {
     const G = g(), s = G.s, u = G.userTeam();
     const f = UI.tf;
@@ -15291,7 +15827,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const w = s.window, open = G.inWindow();
     const end = s.date <= w.to ? w.to : w.to2;
     const daysLeft = open ? Math.round((FM.parseDate(end) - FM.parseDate(s.date)) / 864e5) : null;
-    const wages = G.wageBill(u), room = Math.round((u.sponsor - wages) * 10) / 10;
+    const wages = G.wageBill(u), room = Math.round((u.sponsor+(u.partner?.week||0) - wages) * 10) / 10;
     const n = u.players.length;
     const bids=s.inbox.filter(m=>m.type==='offer'&&m.data&&!m.data.closed&&m.data.until>=s.date
       &&P(m.data.pid)?.club===u.id&&T(m.data.from)).sort((a,b)=>a.data.until.localeCompare(b.data.until));
@@ -15303,9 +15839,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="band-big"><span class="label">Запас по зарплатам</span><b class="${room < 0 ? 'bad' : 'good'}">${room >= 0 ? '+' : ''}${FM.money(room)}<small>/нед</small></b></div>
         <div class="band-meter"><span class="label">Заявка — ${n} из 24</span><div class="meter"><i class="${n >= 24 ? 'bad' : n >= 22 ? 'warn' : 'good'}" style="width:${Math.min(100, (n / 24) * 100)}%"></i></div></div>
       </div>
-      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['scout','Скаутинг'+(G.activeScouts()?' · '+G.activeScouts()+'/3':'')], ['talks','Переговоры'+(bids.length+talks.length?' · '+(bids.length+talks.length):'')], ['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
+      <div class="seg tf-tabs">${[['search', 'Поиск игроков'], ['scout','Скаутинг'+(G.activeScouts()?' · '+G.activeScouts()+'/3':'')], ['talks','Переговоры'+(bids.length+talks.length?' · '+(bids.length+talks.length):'')], ['loans','Аренды'],['mine', 'Мой состав'], ['log', 'Лента переходов']].map(([v, nm]) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${nm}</button>`).join('')}</div>`;
     let body = '';
     if(view==='scout')body=devScoutDesk(G);
+    else if(view==='loans')body=loanDesk(G);
     else if (view === 'search') {
       const preset = f.preset || 'all';
       let list = Object.values(G.players).filter((p) => p.club !== u.id);
@@ -15413,6 +15950,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     }
     main.innerHTML = head + body;
     bindDevScouts(main,false);
+    main.querySelectorAll('[data-recall]').forEach(x=>x.onclick=()=>{
+      if(!x.dataset.confirm){x.dataset.confirm='yes';x.textContent='Подтвердить отзыв';return;}
+      if(!G.recall(P(+x.dataset.recall)))return toast('Отзыв сейчас недоступен');
+      save();render();toast('Игрок вернулся в состав');
+    });
     main.querySelectorAll('[data-sale]').forEach(b=>b.onclick=()=>saleModal(+b.dataset.sale));
     main.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>negoModal(+b.dataset.resume));
     main.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { f.view = b.dataset.view; render(); });
@@ -15481,7 +16023,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div><span>Физ. готовность</span><b class="${p.fit < 70 ? 'bad' : p.fit < 88 ? 'warn' : 'good'}">${Math.round(p.fit)}%</b><small>${p.inj ? 'травма' : p.fit >= 97 ? 'свежий' : `сейчас · +${p.plan==="rest"?17:13}% в день`}</small></div>
         <div class="mood-tile"><span>Настроение</span><b>${moodFace(p.morale, 'lg')}${moodLabel(p.morale)}</b><small>${Math.round(p.morale ?? 60)} из 100</small></div>
       </div></div></div>
-      ${traitChip(p,true)}${playerPlan(p,mine)}${devPanel(p,mine)}${gpProfile(p)}
+      ${traitChip(p,true)}${playerPlan(p,mine)}${peoplePanel(G,p,mine)}${casePanel(G,p,mine)}${devPanel(p,mine)}${gpProfile(p)}
       ${formBlock(p)}${heatBlock(p)}
       ${mine && !p.loan ? retrainBlock(p) : ''}
       ${p.inj ? `<div class="note bad">Травма: ещё ${G.injText(p.inj)}</div>` : ''}${p.sus ? `<div class="note bad">Дисквалификация: ${p.sus} матч(а)</div>` : ''}
@@ -15519,7 +16061,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       el.querySelector('[data-loanout]').onclick = () => {
         if (!G.inWindow()) { res.innerHTML = '<div class="note warn">Отдать в аренду можно только в трансферное окно.</div>'; return; }
         const offers = G.loanOffers(pid);
-        res.innerHTML = offers.length ? `<div class="note"><b>Готовы взять в аренду до конца сезона:</b>${offers.map((o, i) => `<div class="list-item">${badge(T(o.club), 'sm')}<div class="grow"><b>${esc(T(o.club).name)}</b><div class="small muted">${esc(s.leagues[T(o.club).league].name)} · платят ${o.wagePct}% зарплаты${o.fee ? ` · за аренду ${FM.money(o.fee)}` : ''}</div></div><button class="btn sm primary" data-lo="${i}">Отдать</button></div>`).join('')}</div>`
+        res.innerHTML = offers.length ? `<div class="note"><b>Готовы взять в аренду до конца сезона:</b>${offers.map((o, i) => `<div class="list-item">${badge(T(o.club), 'sm')}<div class="grow"><b>${esc(T(o.club).name)}</b><div class="small muted">${esc(s.leagues[T(o.club).league].name)} · ${o.fit>11?'Борьба за старт':'Ротация'} · платят ${o.wagePct}% зарплаты${o.fee ? ` · за аренду ${FM.money(o.fee)}` : ''}</div></div><button class="btn sm primary" data-lo="${i}">Отдать</button></div>`).join('')}</div>`
           : '<div class="note warn">Сейчас нет клубов, где этот игрок был бы игроком основы.</div>';
         res.querySelectorAll('[data-lo]').forEach((b) => b.onclick = () => { toast(esc(G.loanOut(pid, offers[+b.dataset.lo]))); save(); closeModal(); render(); });
       };
@@ -15939,6 +16481,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="tm-hn"><h2>${esc(t.name)}</h2><span>${esc(t.city)} · ${esc(t.stadium)} · ${t.cap.toLocaleString('ru-RU')} мест</span>
           <div class="tm-hl">${flag(G.countryOf(t.league))}<b>${esc(s.leagues[t.league].name)}</b>${row ? `<span class="tm-pos">${row.pos}-е · ${row.pts} очк.</span>${form(row.form)}` : ''}</div></div>
       </div>
+      ${tid!==s.user&&!t.reserveOf?clubPlan(G,t):''}
       ${(() => { if (tid === s.user || t.reserveOf) return ''; const m = G.coachMarket().find((x) => x.id === tid); const [lt, lc] = LEVEL[m ? m.level : 0];
         return `<div class="note job-note"><div class="row"><span class="grow">Интерес к вам как к тренеру: <span class="lvl ${lc}">${m && m.refused ? 'отказал в этом сезоне' : lt}</span>${m && m.vacancy ? ' · <span class="warn">ищут тренера</span>' : ''}</span>${m && m.level >= 1 && !m.refused ? `<button class="btn sm ${m.level >= 2 ? 'primary' : ''}" data-apply="${tid}">Подать заявку</button>` : ''}</div></div>`; })()}
       <div class="tm-grid">
@@ -16412,12 +16955,46 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const CAT_COL = { sponsor: '#3d8bff', tickets: '#2ef08f', transfers: '#f2c14e', prizes: '#b07cff', wages: '#ff5a6e', other: '#8f9bcc' };
   const CAT_ICON = { sponsor: 'coin', tickets: 'shirt', transfers: 'swap', prizes: 'trophy', wages: 'user', other: 'mail' };
 
+  function clubLedger(G,t){
+    const partner=t.partner,f=G.forecast(),m=G.homeQueue()[0],gate=m&&G.gate(m);
+    const amount=n=>(n>0?'+':'')+FM.euros(n);
+    return `<section class="cx-ledger">
+      <div class="cx-box cx-forecast">
+        <div class="cx-top"><div><div class="label">Прогноз · 28 дней</div><h3>Баланс к ${FM.fmtDate(f.until)}</h3></div><strong class="${f.end<0?'bad':'good'}">${FM.euros(f.end)}</strong></div>
+        <div class="cx-3">${[['Спонсоры и зарплаты',f.payroll],['Билеты · игр дома '+f.games,f.gate],['Платежи по сделкам',f.dues]].map(([label,v])=>`<div><small>${label}</small><b class="${v<0?'bad':''}">${amount(v)}</b></div>`).join('')}</div>
+        <p>По текущему календарю и тарифу. Без будущих бонусов, призовых и новых сделок. ${f.payroll<0?'Регулярные доходы не покрывают зарплаты.':''}</p>
+      </div>
+      <div class="cx-split"><section class="cx-box">
+        <div class="label">Доход с трибун</div><h3>${esc(!t.stadium||/^[—–-]$/.test(t.stadium)?'Домашняя арена':t.stadium)}</h3>
+        <div class="cx-price">${[70,85,100,115,130].map(n=>`<button data-price="${n}" aria-pressed="${n===(t.tariff||100)}">${n===100?'База':(n>100?'+':'−')+Math.abs(n-100)+'%'}</button>`).join('')}</div>
+        <p>Скидки привлекают зрителей и снижают давление. Дорогие билеты повышают ожидания трибун. Тариф действует до следующей смены.</p>
+        ${m?`<div class="cx-top"><b>${esc(T(m.a).name)} · ${shortDate(m.date)}</b><b>${gate.price.toFixed(2).replace('.',',')} € за билет</b></div>
+          ${devMeter(gate.att,t.cap,'blue')}<div class="cx-top"><span>≈ ${gate.att} из ${t.cap} мест</span><strong>≈ ${FM.euros(gate.inc)}</strong></div>
+          <div class="cx-rule">${t.campaign?'<b class="good">Реклама оплачена</b>':`<button class="btn sm" id="cx-promo" ${t.money<G.promoCost(t)?'disabled':''}>Реклама матча · ${FM.euros(G.promoCost(t))}</button>`}<small>+18 п. п. к спросу на один матч. Число зрителей ограничено вместимостью.</small></div>`:'<p>В календаре пока нет домашних матчей.</p>'}
+      </section>
+      <section class="cx-box cx-partners"><div class="label">Партнёр на сезон</div>
+        ${partner?`<h3>${esc(partner.title)}</h3><p>${esc(partner.desc)}</p>
+           ${[['Гарантия за неделю',FM.euros(partner.week)],['Бонус за матч',FM.euros(partner.match)],['Получено бонусов',partner.hits],['Заработано',FM.euros(partner.earned)]].map(([n,v])=>`<div class="cx-line"><span>${n}</span><b>${v}</b></div>`).join('')}<small>Новый выбор откроется летом.</small>`:
+         `<h3>Предложения спонсоров</h3><small>Выбери одно до конца сезона. Основной контракт сохранится.</small>
+          ${G.partnerOptions(t).map(o=>`<button class="cx-line" data-partner="${o.key}"><div><b>${o.title}</b><small>${o.desc}</small></div><div class="cx-right"><b class="good">${FM.euros(o.week)}/нед. ›</b>${o.match?`<small>+ ${FM.euros(o.match)} за матч</small>`:''}</div></button>`).join('')}`}
+      </section></div></section>`;
+  }
+  function bindLedger(main,G,t){
+    main.querySelectorAll('[data-price]').forEach(x=>x.onclick=()=>{if(G.priceChoice(+x.dataset.price)){save();render();}});
+    main.querySelectorAll('[data-partner]').forEach(x=>x.onclick=()=>{
+      const deal=G.partnerOptions(t).find(o=>o.key===x.dataset.partner);
+      const el=modal(`<div class="rm-panel"><span class="label">До конца сезона</span><h2>${deal.title}</h2><p>${deal.desc}</p><p>${FM.euros(deal.week)} в неделю. ${deal.match?'Бонус '+FM.euros(deal.match)+' за каждый подходящий матч.':''}</p><p>Заменить партнёра можно будет после окончания сезона.</p><div class="row"><button id="cx-sign" class="btn primary">Подписать</button><button class="btn" data-close>Отмена</button></div></div>`);
+      el.querySelector('#cx-sign').onclick=()=>{if(!G.signPartner(deal.key))return;closeModal();save();render();};
+    });
+    const ad=main.querySelector('#cx-promo');
+    if(ad)ad.onclick=()=>{if(!G.promoteArena())return;save();render();};
+  }
   function viewFinance(main) {
     const G = g(), s = G.s, u = G.userTeam();
     const wages = G.wageBill(u);
-    const net = u.sponsor - wages;
+    const fixed=u.sponsor+(u.partner?.week||0),net=fixed-wages;
     const top = G.squad(u).sort((a, b) => b.wage - a.wage).slice(0, 10);
-    const ratio = u.sponsor ? Math.round((wages / u.sponsor) * 100) : 0;
+    const ratio = fixed ? Math.round((wages / fixed) * 100) : 0;
     const sums = u.fin.byCategory || { inc:{},exp:{} };
     const byCategory=(side)=>Object.keys(FM.FIN_CATS).map(k=>[FM.FIN_CATS[k],sums[side][k] || 0,CAT_COL[k],k]).filter(x=>x[1]>0);
     const inc=byCategory('inc'), exp=byCategory('exp'), incT=u.fin.income, expT=u.fin.expense;
@@ -16431,16 +17008,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const trend = hist.length >= 2 ? hist[hist.length - 1].y - hist[Math.max(0, hist.length - 5)].y : 0;
     main.innerHTML = `<div class="band" style="--hcb:${glow(u)}">${badge(u, 'lg')}
         <div class="band-big"><span class="label">Деньги клуба</span><b class="${u.money < 0 ? 'bad' : ''}">${FM.balance(u.money)}</b><span class="fin-exact">${FM.euros(u.money)}</span></div>
-        <div class="band-big"><span class="label">Итог недели</span><b class="${net < 0 ? 'bad' : 'good'}">${net >= 0 ? '+' : ''}${FM.money(net)}</b></div>
+        <div class="band-big"><span class="label">В неделю без бонусов</span><b class="${net < 0 ? 'bad' : 'good'}">${net >= 0 ? '+' : ''}${FM.euros(net)}</b></div>
         <div class="band-meter"><span class="label">Зарплаты — ${ratio}% спонсорских денег</span><div class="meter"><i class="${ratio > 100 ? 'bad' : ratio > 85 ? 'warn' : 'good'}" style="width:${Math.min(100, ratio)}%"></i></div></div>
       </div>
+      ${clubLedger(G,u)}
       <div class="fin-grid">
         <div class="card fin-chart" style="--chc:${u.money < 0 ? 'var(--bad)' : 'var(--good)'}"><div class="row"><h3 class="grow">Баланс по неделям</h3>${hist.length >= 2 ? `<span class="pill ${trend >= 0 ? 'good' : 'bad'}">${trend >= 0 ? '+' : ''}${FM.money(trend)} за месяц</span>` : ''}</div>
           ${lineChart(hist, { id: 'fin', fmt: money, zero: true, title: 'Баланс клуба', empty: 'График появится через пару недель: баланс записывается каждый понедельник.' })}</div>
         <div class="card fin-week"><h3>Каждую неделю</h3>
-          <div class="fw-row"><span>Спонсоры</span><div class="fw-bar"><i style="width:${Math.min(100, u.sponsor / Math.max(u.sponsor, wages) * 100)}%;background:${CAT_COL.sponsor}"></i></div><b class="good">+${FM.money(u.sponsor)}</b></div>
-          <div class="fw-row"><span>Зарплаты</span><div class="fw-bar"><i style="width:${Math.min(100, wages / Math.max(u.sponsor, wages) * 100)}%;background:${CAT_COL.wages}"></i></div><b class="bad">−${FM.money(wages)}</b></div>
-          <div class="fw-total"><span>Итог без билетов</span><b class="${net < 0 ? 'bad' : 'good'}">${net >= 0 ? '+' : ''}${FM.money(net)}</b></div>
+          <div class="fw-row"><span>Спонсоры</span><div class="fw-bar"><i style="width:${Math.min(100, fixed / Math.max(fixed, wages) * 100)}%;background:${CAT_COL.sponsor}"></i></div><b class="good">+${FM.euros(fixed)}</b></div>
+          <div class="fw-row"><span>Зарплаты</span><div class="fw-bar"><i style="width:${Math.min(100, wages / Math.max(fixed, wages) * 100)}%;background:${CAT_COL.wages}"></i></div><b class="bad">−${FM.money(wages)}</b></div>
+          <div class="fw-total"><span>Итог без билетов</span><b class="${net < 0 ? 'bad' : 'good'}">${net >= 0 ? '+' : ''}${FM.euros(net)}</b></div>
           <div class="kv small"><div><span>Стоимость состава</span><b>${FM.money(G.squadValue(u))}</b></div>
           ${u.fin.prev ? `<div><span>Прошлый сезон</span><b class="${u.fin.prev.income - u.fin.prev.expense < 0 ? 'bad' : 'good'}">${FM.money(u.fin.prev.income - u.fin.prev.expense)}</b></div>` : ''}</div>
           <div class="small muted">Долг больше 300 тыс. € раздражает руководство.</div></div>
@@ -16450,10 +17028,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         ${(()=>{const home=G.matchesFor(u.id).filter(m=>m.played && m.h===u.id && m.att).sort((a,b)=>b.date.localeCompare(a.date));
           const avg=home.length?Math.round(home.reduce((sum,m)=>sum+m.att,0)/home.length):0;
           return `<div class="brd-row">${ring(Math.min(100,Math.round(100*avg/(u.cap||1))),'good','заполняемость')}<div><b>${esc(u.stadium)}</b><div class="small muted">${home.length?'В среднем '+avg.toLocaleString('ru-RU')+' зрителей':'Домашних матчей пока нет'}</div></div></div>`+
-          home.slice(0,4).map(m=>`<div class="list-item" data-match="${m.id}">${badge(T(m.a),'sm')}<span class="grow">${esc(T(m.a).name)}</span><b>${m.att.toLocaleString('ru-RU')}</b></div>`).join('');})()}</div>
+          home.slice(0,4).map(m=>`<div class="list-item" data-match="${m.id}">${badge(T(m.a),'sm')}<span class="grow">${esc(T(m.a).name)}</span><b>${m.att.toLocaleString('ru-RU')}${m.gate!=null?' · '+FM.euros(m.gate):''}</b></div>`).join('');})()}</div>
         <div class="card"><h3>Самые высокие зарплаты</h3><div class="wbars">${top.map((p) => `<div class="wb">${pos(p.pos)}<span class="wb-n">${pname(p)}</span><div class="wb-bar"><i style="width:${(p.wage / maxW * 100).toFixed(1)}%"></i></div><b>${FM.money(p.wage)}</b><em>до ${p.contract + 1}</em></div>`).join('')}</div></div>
-        <div class="card wide"><h3>Движение средств</h3><div class="flow">${u.fin.log.slice(0, 30).map((x) => { const k = FM.finCat(x.what, x.amount); return `<div class="fl-row"><span class="fl-ic" style="--c:${CAT_COL[k]}">${icon(CAT_ICON[k])}</span><span class="fl-w"><b>${esc(x.what)}</b><em>${FM.fmtDate(x.date)}</em></span><b class="${x.amount < 0 ? 'bad' : 'good'}">${x.amount > 0 ? '+' : ''}${FM.money(x.amount)}</b></div>`; }).join('') || '<div class="muted small">Пока пусто</div>'}</div></div>
+        <div class="card wide"><h3>Движение средств</h3><div class="flow">${u.fin.log.slice(0, 30).map((x) => { const k = FM.finCat(x.what, x.amount); return `<div class="fl-row"><span class="fl-ic" style="--c:${CAT_COL[k]}">${icon(CAT_ICON[k])}</span><span class="fl-w"><b>${esc(x.what)}</b><em>${FM.fmtDate(x.date)}</em></span><b class="${x.amount < 0 ? 'bad' : 'good'}">${x.amount > 0 ? '+' : ''}${FM.euros(x.amount)}</b></div>`; }).join('') || '<div class="muted small">Пока пусто</div>'}</div></div>
       </div>`;
+    bindLedger(main,G,u);
   }
   function dressCard(G, u) {
     const P=id=>G.players[id],d=G.dressing(u);
