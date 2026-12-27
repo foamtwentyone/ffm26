@@ -1744,7 +1744,7 @@ body:has(> #app > .mm) > .fx-bg{animation:fxDrift 26s ease-in-out infinite alter
 .fx-txt b { font: 800 clamp(64px, 14vw, 150px)/.9 var(--f-display); color: #fff; letter-spacing: .02em; text-shadow: 0 6px 0 rgba(0,0,0,.25), 0 0 40px rgba(255,255,255,.4); animation: fxSlam .5s .1s cubic-bezier(.3,1.5,.5,1) both; }
 .fx-txt span { font: 800 clamp(16px, 2.6vw, 24px) var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: #fff; background: rgba(0,0,0,.35); padding: 4px 14px; border-radius: var(--r-xs); animation: fxIn .4s .35s both; }
 @keyframes fxSlam { from { opacity: 0; transform: scale(3) rotate(-4deg); } }
-.fx-splash.theirs .fx-txt b { font-size: clamp(44px, 9vw, 96px); opacity: .9; }
+
 .fx-splash.loss .fx-band, .fx-splash.draw .fx-band { height: 120px; }
 .fx-splash.out { animation: fxOut .35s forwards; }
 @keyframes fxOut { to { opacity: 0; transform: scale(1.06); } }
@@ -4244,6 +4244,67 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
  .d-player .pf-facts{margin-top:6px;gap:4px}
  .d-player .pf-facts span{font-size:10px;padding:3px 4px}
 }
+
+
+/* Заставка гола в пределах окна матча. При серии голов движение продолжается без перезапуска ленты. */
+.goal-flash {
+  position:absolute; inset:0; z-index:95; overflow:hidden; pointer-events:none; display:grid;
+  place-items:center; container-type:size; contain:layout paint; isolation:isolate;
+}
+.goal-ribbon {
+  position:relative; width:100%; min-width:0; height:clamp(110px,29cqh,212px);
+  display:grid; place-items:center; transform:skewY(-5deg); transition:opacity .16s ease-out;
+}
+.goal-flash.out .goal-ribbon { opacity:0; }
+.goal-stripe, .goal-stripe::before, .goal-stripe::after { position:absolute; inset:0; }
+.goal-stripe { background:var(--hcb); box-shadow:0 6px 16px #02082845; animation:goalRibbonIn .22s cubic-bezier(.15,.82,.22,1); }
+.goal-stripe::before { content:""; background:var(--acb); opacity:0; transition:opacity .12s ease-out; }
+.goal-flash.away .goal-stripe::before { opacity:1; }
+.goal-stripe::after {
+  content:""; background:repeating-linear-gradient(115deg,#ffffff18 0 3px,transparent 3px 16px),
+  linear-gradient(90deg,#03082154,#0308211a 33%,#0308211a 67%,#03082154);
+}
+.goal-copy { position:relative; display:grid; justify-items:center; gap:clamp(5px,1.3cqh,10px); max-width:94cqw; min-width:0; color:#fff; }
+.goal-copy strong {
+  font:800 clamp(56px,min(16cqh,24cqw),124px)/1 var(--f-display); letter-spacing:.025em;
+  text-shadow:0 4px 0 #03112744,0 1px 5px #03112777; animation:goalWordIn .22s .02s cubic-bezier(.2,.8,.25,1.15) backwards;
+}
+.goal-info {
+  background:#060f27bf; border-radius:var(--r-xs); display:flex; align-items:center; max-width:92cqw;
+  min-width:0; padding:4px 14px; gap:.7em; text-transform:uppercase; letter-spacing:.04em;
+  font:700 clamp(14px,min(3cqh,4cqw),23px)/1.25 var(--f-display);
+}
+.goal-info span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.goal-info b { font-variant-numeric:tabular-nums; border-left:1px solid #ffffff70; padding-left:.7em; flex:none; }
+@keyframes goalRibbonIn { from { opacity:0; transform:scaleX(.65); } }
+@keyframes goalWordIn { from { opacity:0; transform:scale(1.16); } }
+.goal-paper { display:none; position:absolute; inset:0; }
+.goal-flash.mine .goal-paper { display:block; }
+.goal-paper i {
+  display:block; position:absolute; top:43%; left:50%; width:7px; height:4px; background:var(--paper); opacity:0;
+  animation:goalToss .96s linear var(--delay) backwards;
+}
+.goal-paper i:nth-child(3n) { background:#ffd166; }
+.goal-paper i:nth-child(3n+1) { background:#fff; }
+/* На ×4 три кусочка летят вместе, браузер двигает только восемь групп. */
+.goal-flash.fast .goal-paper i { animation-duration:.56s; box-shadow:15px -21px 0 -.5px #fff,-26px 6px 0 #ffdd88; }
+.goal-flash.fast .goal-paper i:nth-child(n+9) { display:none; animation:none; }
+@container (max-width:760px) or (max-height:480px) {
+  .goal-flash .goal-paper i:nth-child(n+17) { display:none; animation:none; }
+}
+@keyframes goalToss {
+  0% { opacity:0; transform:translate(0,0) rotate(0deg); }
+  10% { opacity:1; }
+  22% { transform:translate(calc(var(--dx) * .32),calc(var(--dy) * .82)) rotate(calc(var(--spin) * .22)); }
+  37% { transform:translate(calc(var(--dx) * .49),var(--dy)) rotate(calc(var(--spin) * .37)); }
+  62% { transform:translate(calc(var(--dx) * .74),calc(var(--dy) * .51 + 5cqh)) rotate(calc(var(--spin) * .62)); opacity:1; }
+  100% { opacity:0; transform:translate(var(--dx),57cqh) rotate(var(--spin)); }
+}
+@media (prefers-reduced-motion:reduce) { .goal-flash { display:none; } }
+
+.match .prog > #pg { transform-origin:0 50%; transition:transform .24s var(--ease); }
+.match #mside .ms-b i { transition:none; }
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -18239,7 +18300,63 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     };
     requestAnimationFrame(frame);
   }
-  // полноэкранная вспышка: «ГОЛ!», итог матча — текст влетает, фон в цветах команды
+  // Одна заставка на матч. При новом голе обновляем данные, не наслаивая полноэкранные эффекты.
+  function goalFlash(root,sim,G) {
+    const layer=document.createElement('div');
+    layer.className='goal-flash';
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML='<div class="goal-ribbon"><div class="goal-stripe"></div><div class="goal-copy"><strong>ГОЛ!</strong><div class="goal-info"><span></span><b></b></div></div></div><div class="goal-paper"></div>';
+    const info=layer.querySelector('.goal-info'),names=info.firstElementChild,score=info.lastElementChild;
+    const paper=layer.querySelector('.goal-paper'),mySide=sim.userSide===sim.home?'h':'a';
+    paper.style.setProperty('--paper',mySide==='h'?'var(--hcb)':'var(--acb)');
+    // Траектории считаются один раз. Движение и затухание выполняет браузер.
+    for(let i=0;i<32;i++){
+      const piece=document.createElement('i'),dir=i%2?-1:1;
+      piece.style.setProperty('--dx',dir*(6+(i*17)%40)+'cqw');
+      piece.style.setProperty('--dy',-(12+(i*11)%34)+'cqh');
+      piece.style.setProperty('--spin',dir*(260+(i*173)%640)+'deg');
+      piece.style.setProperty('--delay',(i*43)%96+'ms');
+      paper.appendChild(piece);
+    }
+    let timer=0,accent=null;
+    const clear=()=>{
+      clearTimeout(timer);
+      timer=0;
+      accent?.cancel();
+      accent=null;
+      layer.remove();
+      layer.className='goal-flash';
+    };
+    const hide=()=>{if(document.hidden)clear();};
+    document.addEventListener('visibilitychange',hide);
+    const dispose=()=>{clear();document.removeEventListener('visibilitychange',hide);};
+    const show=(events,speed)=>{
+      const goals=events.filter(e=>e.type==='goal' && e.side);
+      if(!goals.length)return;
+      if(reduceMotion()||document.hidden||!root.isConnected){clear();return;}
+      clearTimeout(timer);
+      const side=goals[goals.length-1].side, own=side===mySide;
+      const repeat=layer.isConnected;
+      layer.classList.remove('out');
+      layer.classList.toggle('away',side==='a');
+      layer.classList.toggle('mine',own);
+      layer.classList.toggle('fast',speed===4);
+      names.textContent=goals.map(e=>G.players[e.scorer]?.name||(e.side==='h'?sim.home:sim.away).team.name).filter(Boolean).join(' · ');
+      score.textContent=sim.home.goals+':'+sim.away.goals;
+      // При серии голов плашка остаётся на экране, акцент меняется только у подписи.
+      if(!repeat)root.appendChild(layer);
+      else if(info.animate&&accent?.playState!=='running'){
+        accent?.cancel();
+        accent=info.animate([{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:105,easing:'ease-out'});
+      }
+      timer=setTimeout(()=>{
+        layer.classList.add('out');
+        timer=setTimeout(clear,180);
+      },speed===4?570:speed===2?880:1300);
+    };
+    return {show,clear,dispose};
+  }
+  // Итог матча.
   function splash(big, small, color, cls = '', ms = 1700) {
     if (reduceMotion()) return;
     const el = document.createElement('div');
@@ -18277,6 +18394,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     root.style.setProperty('--board-home', boardColor(hc));
     root.style.setProperty('--board-away', boardColor(ac));
     document.body.appendChild(root);
+    const goalsFx=goalFlash(root,sim,G);
     let speed = 1, timer = null, tab = 'feed', subSel = null;
     // серия пенальти показывается по одному удару: so — показанные удары, soQueue — ещё не показанные события
     let so = null, soQueue = [], soTimer = null;
@@ -18287,7 +18405,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div><div class="tm-board-brand" title="${esc(compName(m.comp))}">${markImage(tourOf(m.comp,m.po))}</div><div class="sc" id="sc">0:0</div><div class="min" id="mn">0'</div>${m.firstLeg ? '<div class="agg" id="agg"></div>' : ''}<div id="so" class="so hidden"></div></div>
         <div class="tm">${badge(a, 'lg')}<b>${esc(a.name)}</b><div class="scorers" id="sa"></div></div></div>
           ${(() => { const c = G.matchContext(m); return c ? `<div class="center small muted" style="margin-top:8px">${esc(c)}</div>` : ''; })()}
-        <div class="prog"><i id="pg"  style="width:0"></i></div>
+        <div class="prog"><i id="pg" style="transform:scaleX(0)"></i></div>
       <div class="row mtabs"><div class="seg" id="spd">${[['0', icon('pause')], ['1', '×1'], ['2', '×2'], ['4', '×4']].map(([v, n]) => `<button data-s="${v}" class="${+v === speed ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div class="seg" id="tabs">${[['feed', 'Ход матча'], ['stats', 'Статистика'], ['analysis', 'Разбор'], ['lu', 'Составы']].map(([v, n]) => `<button data-tab="${v}" class="${v === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
         <span class="grow"></span><button class="btn" id="mng">Замены и тактика</button><button class="btn" id="fin">До конца</button></div>
@@ -18313,23 +18431,65 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const e of evs) { if (e.type === 'goal' && e.side) momGoals.push({ i: mom.length - 1, side: e.side }); if (e.type === 'half') momMarks.push(mom.length - 1); }
       last = { h: { ...H }, a: { ...A } };
     };
+    // График и статистика остаются в DOM до конца матча.
+    const chart=$('#momc');
+    chart.innerHTML='<svg viewBox="0 0 1000 90" preserveAspectRatio="none" class="mom-svg"><line x1="0" x2="1000" y1="45" y2="45" class="mom-axis"/><g></g><path class="mom-h-a"/><path class="mom-a-a"/><g></g></svg>';
+    const [breaks,dots]=chart.querySelectorAll('g'),[homePath,awayPath]=chart.querySelectorAll('path');
+    let chartLength=-1,chartSpan=0;
     const momChart = () => {
       const N = Math.max(sim.phase==="et"?50:40, mom.length), W = 1000, Hh = 90, mid = Hh / 2;
+      if(chartLength===mom.length&&chartSpan===N)return;
+      chartLength=mom.length;
       const mx = Math.max(0.35, ...mom.map(Math.abs));
       const X = (i) => (i / (N - 1)) * W, Y = (v) => mid - (v / mx) * (mid - 6);
       const path = (sign) => mom.length < 2 ? '' : `M0,${mid}` + mom.map((v, i) => `L${X(i).toFixed(1)},${Y(sign > 0 ? Math.max(0, v) : Math.min(0, v)).toFixed(1)}`).join('') + `L${X(mom.length - 1).toFixed(1)},${mid}Z`;
-      return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="mom-svg">
-        <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" class="mom-axis"/>
-        ${momMarks.map((i) => `<line x1="${X(i)}" x2="${X(i)}" y1="2" y2="${Hh - 2}" class="mom-ht"/>`).join('')}
-        <path d="${path(1)}" class="mom-h-a"/><path d="${path(-1)}" class="mom-a-a"/>
-        ${momGoals.map((g2) => `<circle cx="${X(g2.i)}" cy="${g2.side === 'h' ? 8 : Hh - 8}" r="5" class="mom-goal ${g2.side}"/>`).join('')}
-      </svg>`;
+      homePath.setAttribute('d',path(1));awayPath.setAttribute('d',path(-1));
+      const positionMarks=(group,list,isGoal)=>{
+        for(let i=chartSpan===N?group.childElementCount:0;i<list.length;i++){
+          const item=list[i],x=X(isGoal?item.i:item);
+          let marker=group.children[i];
+          if(!marker){
+            marker=document.createElementNS('http://www.w3.org/2000/svg',isGoal?'circle':'line');
+            marker.setAttribute('class',isGoal?'mom-goal '+item.side:'mom-ht');
+            if(isGoal){
+              marker.setAttribute('cy',item.side==='h'?8:Hh-8);
+              marker.setAttribute('r',5);
+            }else{
+              marker.setAttribute('y1',2);marker.setAttribute('y2',Hh-2);
+            }
+            group.appendChild(marker);
+          }
+          if(isGoal)marker.setAttribute('cx',x);
+          else{marker.setAttribute('x1',x);marker.setAttribute('x2',x);}
+        }
+      };
+      positionMarks(breaks,momMarks,false);positionMarks(dots,momGoals,true);
+      chartSpan=N;
     };
     // мини-статистика справа от ленты
+    const sideStats=$('#mside');
+    sideStats.innerHTML='<div class="ms">'+['Владение','xG','Удары','В створ','Угловые','Фолы за тайм'].map(n=>
+      '<div class="ms-r"><div class="ms-n"><b></b><span>'+n+'</span><b></b></div><div class="ms-b"><i></i><i></i></div></div>'
+    ).join('')+'</div>';
+    const statBars=Array.from(sideStats.querySelectorAll('.ms-r'),(row,i)=>{
+      const [left,right]=row.querySelectorAll('b'),[barL,barR]=row.querySelectorAll('i');
+      const fmt=v=>i===0?v+'%':i===1?(+v).toFixed(2):String(v);
+      let prevX,prevY;
+      return (x,y)=>{
+        if(x===prevX&&y===prevY)return;
+        if(prevX!==x)left.textContent=fmt(x);
+        if(prevY!==y)right.textContent=fmt(y);
+        const t=(+x)+(+y)||1;
+        barL.style.width=(x/t*100).toFixed(1)+'%';
+        barR.style.width=(y/t*100).toFixed(1)+'%';
+        prevX=x;prevY=y;
+      };
+    });
     const miniStats = () => {
       const H = sim.home.stats, A = sim.away.stats, tp = H.possTicks + A.possTicks || 1, ph = Math.round((H.possTicks / tp) * 100);
-      const bar = (n, x, y, fx = (v) => v) => { const t = (+x) + (+y) || 1; return `<div class="ms-r"><div class="ms-n"><b>${fx(x)}</b><span>${n}</span><b>${fx(y)}</b></div><div class="ms-b"><i style="width:${(x / t * 100).toFixed(1)}%"></i><i style="width:${(y / t * 100).toFixed(1)}%"></i></div></div>`; };
-      return `<div class="ms">${bar('Владение', ph, 100 - ph, (v) => v + '%')}${bar('xG', H.xg, A.xg, (v) => (+v).toFixed(2))}${bar('Удары', H.shots, A.shots)}${bar('В створ', H.sot, A.sot)}${bar('Угловые', H.corners, A.corners)}${bar('Фолы за тайм', sim.home.fouls, sim.away.fouls)}</div>`;
+      statBars[0](ph,100-ph);statBars[1](H.xg,A.xg);
+      statBars[2](H.shots,A.shots);statBars[3](H.sot,A.sot);
+      statBars[4](H.corners,A.corners);statBars[5](sim.home.fouls,sim.away.fouls);
     };
     const drawUnits=()=>{
       const sd=sim.userSide,r=sd?.rotation;
@@ -18386,7 +18546,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
       const total = sim.phase === 'et' ? 4 * FM.HALF / 2 + 10 : 2 * FM.HALF;
       const cur = Math.min(sim.minute, total);
-      $('#pg').style.width = `${sim.done ? 100 : (cur / total) * 100}%`;
+      $('#pg').style.transform='scaleX('+(sim.done?1:cur/total)+')';
       if(scoreChanged || sim.events.length!==lastEventCount){
         const reds=sim.events.filter(e=>e.type==='red');
         const gl = sd => scorerLines(sim.goalsList.filter(x=>x.side===sd), id=>esc(G.players[id].name)).join('<br>') + redLines(reds,sd);
@@ -18397,8 +18557,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         lastGoals=score;
         lastEventCount=sim.events.length;
       }
-      $('#momc').innerHTML = momChart();
-      $('#mside').innerHTML = miniStats();
+      momChart();
+      miniStats();
       const body = $('#body');
       if (tab === 'feed') {
         // Не пересоздаём всю ленту из-за одного события или новой минуты.
@@ -18437,6 +18597,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     };
     const tick = () => {
       const evs = sim.step().map(e => e.type==='pk' ? {...e, type:'penkick',ok:e.pk.ok,ph:e.pk.h,pa:e.pk.a} : e);
+      goalsFx.show(evs,speed);
       const si = evs.findIndex((e) => e.type === 'pens');
       if (si >= 0 && !so) {
         // началась серия пенальти: останавливаем матч и разыгрываем её по ударам
@@ -18450,11 +18611,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
       feed.push(...evs);
       momStep(evs);
-      for (const e of evs) if (e.type === 'goal' && e.side) {
-        const t = e.side === 'h' ? h : a, sc = G.players[e.scorer];
-        splash('ГОЛ!', `${esc(sc ? sc.name : '')} · ${sim.home.goals}:${sim.away.goals}`, glow(t), e.side === (m.h === G.s.user ? 'h' : 'a') ? 'mine' : 'theirs', 1500);
-        if (e.side === (m.h === G.s.user ? 'h' : 'a')) confetti([glow(t), '#ffffff', '#ffd166'], 1400);
-      }
+
       if (sim.done) { stop(); finish(); }
       else if (sim.halfTime || sim.needUserSub) {
         setSpeed(0);
@@ -18480,6 +18637,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const panel = $('#mgrPanel');
       const sd = sim.userSide;
       if (!sd) return;
+      goalsFx.clear();
       setSpeed(0);
       const t = sd.tactics;
       const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button data-mt="${key}" data-v="${v}" class="${t[key] === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
@@ -18526,6 +18684,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     $('#mng').onclick = openMgr;
     $('#fin').onclick = () => {
       stop();
+      goalsFx.clear();
       // идущая серия пенальти — сразу показать все удары
       if (soTimer) { clearTimeout(soTimer); soTimer = null; }
       for (const e of soQueue) { feed.push(e); if (e.type === 'penkick') { so.kicks.push({ side: e.side, ok: e.ok }); so.h = e.ph; so.a = e.pa; } }
@@ -18544,6 +18703,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       draw();
     };
     $('#done').onclick = () => {
+      goalsFx.dispose();
       G.applyMatch(m, sim);
       root.remove();
       afterUserMatch(m);
