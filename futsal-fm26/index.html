@@ -551,6 +551,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .zone.down { background: var(--bad); box-shadow: 0 0 10px color-mix(in srgb, var(--bad) 50%, transparent); }
 
 .ovr { display: inline-block; min-width: 34px; text-align: center; border-radius: var(--r-sm); padding: 2px 5px; font-family: var(--f-display); font-weight: 800; font-size: var(--fs-md); font-variant-numeric: tabular-nums; color: #fff; }
+/* Рейтинг и его изменение занимают одну и ту же ширину в каждой строке. */
+.rating-pair{display:inline-grid;grid-template-columns:34px 18px;gap:4px;align-items:center;text-align:center;flex:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rating-change{font:800 12px/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rating-change.bad{color:#ff8290}
+.rating-change.good{color:#5cefa5}
+table.lt th .rating-pair{letter-spacing:.04em}
 .o1 { background: #4a5179; } .o2 { background: linear-gradient(135deg, #b08a2e, #8a6a16); } .o3 { background: linear-gradient(135deg, #36a05a, #26794a); }
 .o4 { background: linear-gradient(135deg, #2ccf7a, #18995a); } .o5 { background: linear-gradient(135deg, #4da3ff, #2f6bff); } .o6 { background: linear-gradient(135deg, #b86bff, #7a3dff); box-shadow: 0 0 12px rgba(184,107,255,.45); }
 .pos { display: inline-block; min-width: 32px; text-align: center; border-radius: var(--r-xs); font-family: var(--f-head); font-size: var(--fs-sm); font-weight: 600; letter-spacing: .04em; padding: 2px 4px; }
@@ -3620,7 +3626,7 @@ html.rot .card.coach-market>h3:first-child{margin-left:-10px;margin-right:-10px}
  #app:is([data-view="tables"],[data-view="transfers"]) main{padding-top:6px}
 }
 /* Player dossier */
-#modal .modal.d-player{max-width:980px;height:min(100%,630px);container-type:inline-size}
+#modal .modal.d-player{max-width:1200px;height:min(100%,844px);container:player / size}
 .d-id,.d-summary,.d-seasonline{display:flex;align-items:center;gap:12px}
 .d-id{min-height:58px;flex:none;padding:10px 56px 10px 18px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 21%,#101930),#101831);border-bottom:1px solid var(--stroke2)}
 .d-id h2{flex:1;margin:0;font:700 clamp(16px,3cqw,26px)/1.1 var(--f-display);text-transform:uppercase;overflow-wrap:anywhere}
@@ -4138,6 +4144,106 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 .ib:not(.wide) .scout-name{display:block;color:white;font:700 var(--fs-xl) var(--f-display);margin:0 0 6px}
 @media(max-width:640px),(max-height:520px){.scout-letter{padding:10px}.scout-letter .gp-scout-row{gap:9px}.bc-head .brief-link{padding:6px 9px}}
 
+
+/* Обзор игрока подстраивается под высоту самого окна. */
+.d-player .pform2{margin-bottom:0}
+.d-player [data-page="overview"]>.note{margin:8px 0 0;padding:7px 12px}
+.d-player .d-metric{padding-block:clamp(2px,calc(2.2cqh - 13px),5px)}
+.d-player .d-decision{flex-wrap:wrap}
+@container player (min-width:940px) and (min-height:810px){
+ .d-dossier .pl-head{grid-template-columns:190px minmax(0,1fr);gap:22px}
+ .d-dossier .pl-head .kit-card{width:190px}
+}
+@container player (max-height:799px){
+ .d-player .d-dossier>.d-scroll{padding:12px 16px}
+ .d-player .d-actions{padding-block:8px}
+ .d-player .d-id{min-height:50px;padding-block:7px}
+ .d-player .pl-info{gap:4px}
+ .d-player .pl-info .kv{margin-top:5px;gap:8px}
+ .d-player .pl-info .kv>div{padding-block:7px}
+ .d-player .d-seasonline{padding-block:9px;margin-top:10px}
+ .d-player .d-decision{margin-top:8px}
+ .d-player .pform2{margin-top:8px;padding:10px 14px}
+ .d-player .pf-facts{margin-top:6px}
+ .d-player .pf-sum{gap:4px}
+ .d-player .d-comparebar+p{margin:6px 0}
+}
+@container player (min-width:930px) and (min-height:600px) and (max-height:760px){
+ .d-player .pform2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px}
+ .d-player .pform2 .pc-head{margin:0}
+ .d-player .pform2 .pc-head span{margin-left:2px}
+ .d-player .pf-facts{grid-area:1/2;margin:0}
+ .d-player .pf-wrap{grid-column:1/-1}
+}
+
+@container player (min-width:760px) and (min-height:600px){
+ .d-player [data-page="overview"]:has(.pform2){display:flex;flex-direction:column;min-height:100%}
+ .d-player .pform2{flex:auto;display:grid;grid-template-rows:auto 1fr auto}
+ .d-player .pf-wrap{grid-row:2;align-self:stretch}
+ .d-player .pf-chart{align-self:stretch;height:auto;min-height:clamp(96px,15cqh,130px)}
+}
+@container player (min-width:700px) and (max-height:599px){
+ .d-player .d-id{min-height:42px;padding-block:5px}
+ .d-player .d-actions{padding-block:5px}
+ .d-player .d-dossier>.d-scroll{padding:8px 10px}
+ .d-player [data-page="overview"]:has(.pform2){display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:6px 12px;align-items:center;grid-template-areas:"head head" "season chart" "decision chart"}
+ .d-player [data-page="overview"]:has(.pform2) .pl-head{grid-area:head}
+ .d-player [data-page="overview"]>.note{grid-column:1/-1;margin:0}
+ .d-player .d-dossier .pl-head{grid-template-columns:120px minmax(0,1fr);gap:12px}
+ .d-player .d-dossier .pl-head .kit-card{width:120px;align-self:center}
+ .d-dossier .kit-card.st0 .kc-no{font-size:60px}
+ .d-dossier .kit-card .kc-sn{font-size:13px}
+ .d-player .pl-info{gap:4px}
+ .d-player .pl-info .kv{margin:0;gap:6px}
+ .d-player .pl-info .kv>div{padding:4px 8px}
+ .d-player .pl-info .kv span:first-child,.d-player .pl-info .kv small{font-size:11px;margin:0}
+ .d-player .pl-info .kv b{font-size:16px}
+ .d-player .d-seasonline{grid-area:season;align-self:end;margin:0;padding:9px 0}
+ .d-player .d-seasonline div{font-size:11px}
+ .d-player .d-seasonline b{font-size:20px}
+ .d-player .d-decision{grid-area:decision;align-self:start;margin:0;gap:6px;font-size:12px;flex-wrap:wrap}
+ .d-player .pform2{grid-area:chart;min-width:0;padding:7px 10px;margin:0}
+ .d-player .pform2 .pc-head{margin-bottom:3px}
+ .d-player [data-page="overview"]:not(:has(.pform2)) .d-seasonline{margin-block:8px}
+ .d-player .pf-sum{grid-auto-flow:row;gap:2px}
+ .d-player .pf-wrap{grid-template-columns:auto minmax(0,1fr);gap:8px}
+ .d-player .pf-chart{height:clamp(75px,18cqh,110px)}
+ .d-player .pf-ringw{width:58px;height:58px}
+ .d-player .pf-rv b{font-size:15px}
+ .d-player .pf-rv span{font-size:8px;letter-spacing:0}
+ .d-player .pf-trend{font-size:10px;padding:2px 6px}
+ .d-player .pf-facts{gap:4px;margin-top:3px}
+ .d-player .pf-facts span{font-size:10px;padding:2px 6px}
+}
+
+@container player (min-width:760px) and (min-height:600px) and (max-height:675px){
+ .d-player .pl-info .kv>div{padding-block:4px}
+ .d-player .d-seasonline{padding-block:6px;margin-top:8px}
+ .d-player .d-dossier>.d-scroll{padding-block:8px}
+ .d-player .pf-ringw{width:72px;height:72px}
+ .d-player .pform2{padding-block:7px}
+}
+@container player (min-width:700px) and (max-height:425px){
+ .d-player .d-dossier>.d-scroll{padding-block:5px}
+ .d-player .pform2{padding-block:4px}
+ .d-player .pl-info .kv>div{padding-block:3px}
+}
+@container player (max-width:599px){
+ .d-player .d-seasonline{padding-block:6px;margin-top:8px}
+ .d-player .d-decision{margin-top:7px}
+ .d-player .d-dossier .pl-head .kit-card{width:104px}
+ .d-player .d-dossier .kit-card.st0 .kc-no{font-size:52px}
+ .d-player .d-dossier .kit-card .kc-sn{font-size:12px}
+ .d-player .pl-info .kv>div{padding:5px 8px}
+ .d-player .pform2{margin-top:7px;padding:8px 10px}
+ .d-player .pf-wrap{grid-template-columns:64px minmax(0,1fr);gap:8px}
+ .d-player .pf-sum{grid-auto-flow:row;gap:4px}
+ .d-player .pf-ringw{width:64px;height:64px}
+ .d-player .pf-trend{font-size:10px;padding:2px 6px}
+ .d-player .pf-chart{height:105px}
+ .d-player .pf-facts{margin-top:6px;gap:4px}
+ .d-player .pf-facts span{font-size:10px;padding:3px 4px}
+}
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -14767,8 +14873,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   const fitBar = (f) => `<div class="bar ${f < 70 ? 'bad' : f < 88 ? 'warn' : ''}" style="width:48px;display:inline-block;vertical-align:middle"><i style="width:${f}%"></i></div>`;
   const delta=v=>v>0?'+'+v:String(v);
   const ovrCell=p=>{
-    const v=g().rating(p),diff=v-p.ovr;
-    return ovr(v)+(diff?`<sup title="Базовый рейтинг ${p.ovr}" class="${diff>0?'good':'bad'}">${delta(diff)}</sup>`:'');
+    const parts=g().ratingParts(p),v=parts.total,diff=v-p.ovr;
+    const change=diff?delta(diff).replace('-', '−'):'';
+    const hint=`Базовый рейтинг ${p.ovr} · Форма ${delta(parts.form)} · Мораль ${delta(parts.mood)} · Трибуны ${delta(parts.fans)}`;
+    return `<span class="rating-pair" title="${hint}">${ovr(v)}<span class="rating-change ${diff>0?'good':diff<0?'bad':''}">${change}</span></span>`;
   };
   // Поле суммы: крупные суммы вводятся в миллионах, мелкие — в тысячах. Внутри игры деньги хранятся в тыс. €.
   const moneyUnit = (k) => (k >= 1000 ? 'млн' : 'тыс.');
@@ -16765,7 +16873,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         </div>
       </div>
       <div class="card tight"><div class="tbl-wrap"><table class="lt">
-        <tr><th></th><th>Поз</th><th>Игрок</th><th class="num">Возр</th><th class="num">Рейт</th><th title="Физическая готовность: падает после матчей, восстанавливается каждый день">Готовн.</th><th class="num hide-m">И</th><th class="num hide-m">Г</th><th class="num hide-m">П</th><th class="num hide-m">Оц</th><th class="num hide-m">Цена</th></tr>
+        <tr><th></th><th>Поз</th><th>Игрок</th><th class="num">Возр</th><th class="num" title="Рейтинг на матч и изменение от базового"><span class="rating-pair"><span>Рейт</span><span>±</span></span></th><th title="Физическая готовность: падает после матчей, восстанавливается каждый день">Готовн.</th><th class="num hide-m">И</th><th class="num hide-m">Г</th><th class="num hide-m">П</th><th class="num hide-m">Оц</th><th class="num hide-m">Цена</th></tr>
         ${sq.map((p) => { const mk = markOf(p); return `<tr class="click ${p.id === selCur ? 'sel' : ''} ${mk ? mk.cls : ''}" data-row="${p.id}">
           <td>${inXI.has(p.id) ? '<span class="lineup-mark" title="В стартовом составе">ОСН</span>' : onBench.has(p.id) ? '<span class="bench-mark" title="На скамейке">ЗАП</span>' : ''}</td>
           <td class="nowrap">${pos(p.pos)}${(p.alt || []).length ? `<span class="pos-alt" title="Также играет: ${p.alt.map((x) => FM.POS_NAME[x]).join(', ')}">+${p.alt.map((x) => FM.POS_RU[x]).join(',')}</span>` : ''}${p.train ? `<span class="pos-alt" title="Переучивается">→${FM.POS_RU[p.train.to]}</span>` : ''}</td><td>${moodFace(p.morale, 'sm')}${esc(p.name)}${captainBadge(u,p)}${p.gen ? '<span class="gen">*</span>' : ''}${status(p)}${mk && mk.tag ? ` <span class="fit-tag">${mk.tag}</span>` : ''}</td><td class="num">${p.age}</td><td class="num">${ovrCell(p)}</td>
