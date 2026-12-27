@@ -5910,7 +5910,7 @@ FM.addLeague({
 Михаил Чепукин|FW|19|0|RUS|47
 Степан Разоренов|FW|17|0|RUS|35` },
 
-    { id: 'kapkan', name: 'Капкан', city: 'Балаково', stadium: 'УСК «Форум»', cap: 300, colors: ['#1d1d1b', '#fdbe01'], rep: 36, money: 15, players: `
+    { id: 'kapkan', name: 'Капкан', city: 'Балаково', stadium: 'УСК «Форум»', cap: 1000, colors: ['#1d1d1b', '#fdbe01'], rep: 36, money: 15, players: `
 Глеб Епифанов|GK|18|0|RUS|43
 Денис Конкин|GK|37|0|RUS|38
 Максим Могутов|DF|35|0|RUS|44
@@ -10349,11 +10349,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       }
     }
 
-    // Старые карьеры и базы редактора хранили прочерк. Своё название арены сохраняем.
+    // Обновляем прежние стандартные данные «Капкана» в карьерах и базах редактора.
     static restoreKapkanArena(t) {
-      if (t?.id !== 'kapkan' || t.custom || t.name !== 'Капкан' || (t.stadium && t.stadium !== '—')) return;
+      if (t?.id !== 'kapkan' || t.custom || t.name !== 'Капкан') return;
       const club = FM.leagues.find(l => l.id === 'pl2')?.teams.find(c => c.id === t.id);
-      if (club) t.stadium = club.stadium;
+      if (!club || (t.stadium && t.stadium !== '—' && t.stadium !== club.stadium)) return;
+      t.stadium = club.stadium;
+      if (t.cap === 300 || t.cap == null) t.cap = club.cap;
     }
 
     static unpackPlayer(p) {
