@@ -1290,7 +1290,7 @@ table.lt td:first-child { font: 800 var(--fs-base) var(--f-display); }
 
 /* ===== превью матча ===== */
 .modal.prematch { max-width: 1020px; }
-.bc.pv { cursor: default; margin: 0 34px 12px 0; animation: none; }
+.bc.pv { cursor: default; animation: none; }
 .pv-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--gap); align-items: start; }
 .pv-xi { display: grid; gap: 2px; min-width: 0; }
 .pv-xi h3 { font: 800 var(--fs-base) var(--f-display); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 4px; }
@@ -1299,7 +1299,7 @@ table.lt td:first-child { font: 800 var(--fs-base) var(--f-display); }
 .pv-kit { width: 20px; height: 20px; flex: none; } .pv-kit svg { width: 100%; height: 100%; display: block; }
 .pv-star { display: grid; justify-items: center; gap: 6px; padding-top: 4px; }
 @media (max-width: 900px) { .pv-grid { grid-template-columns: 1fr 1fr; } .pv-star { display: none; } }
-@media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } .bc.pv { margin-right: 30px; } }
+@media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
 @media (max-width: 620px), (max-height: 500px) and (orientation: landscape) { .fut-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } .podium { gap: 10px; } }
 
 /* 2D-схема живого матча */
@@ -1366,15 +1366,7 @@ table.lt td:first-child { font: 800 var(--fs-base) var(--f-display); }
 /* телефон: компактное превью матча и живой матч */
 @media (max-width: 620px), (max-height: 500px) and (orientation: landscape) {
   .modal.prematch { padding: 10px; }
-  .bc.pv { padding: 10px 12px; gap: 8px; margin: 0 30px 8px 0; }
-  .bc.pv .bc-vs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
-  .bc.pv .bc-team.away { flex-direction: row-reverse; text-align: right; }
-  .bc.pv .bc-kick { order: 0; }
-  .bc.pv .badge.xl { width: 40px; height: 40px; }
-  .bc.pv .bc-tn b { font-size: var(--fs-xl) !important; }
-  .bc.pv .bc-tn span { font-size: var(--fs-xs); }
-  .bc.pv .bc-v { font-size: var(--fs-2xl); } .bc.pv .bc-where { display: none; }
-  .bc.pv .form-s { display: none; }
+
   .pv-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pv-star { display: none; }
   .pv-xi h3 { font-size: var(--fs-md); }
@@ -1670,10 +1662,10 @@ table.lt td:first-child { font: 800 var(--fs-base) var(--f-display); }
 @media (max-width: 620px), (max-height: 500px) and (orientation: landscape) {
   .pv-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
   .pv-xi, .pv-row { min-width: 0; } .pv-row .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bc.pv .bc-tn b, .bc.rep .rep-t > b { hyphens: none; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  .bc.pv .bc-tn { min-width: 0; } .bc.pv .bc-tn span { white-space: nowrap; }
+  .bc.rep .rep-t > b { hyphens: none; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
 }
-@media (max-width: 440px) { .bc.pv .bc-tn b { font-size: var(--fs-lg) !important; } .bc.pv .badge.xl { width: 34px !important; height: 34px !important; } .pv-row { font-size: var(--fs-xs); } }
+@media (max-width: 440px) { .pv-row { font-size: var(--fs-xs); } }
 /* шкала торга */
 .gap { margin: 14px 0 4px; display: grid; gap: 6px; }
 .gap-track { position: relative; height: 12px; border-radius: var(--r-xs); background: rgba(255,255,255,.07); margin: 30px 0 26px; }
@@ -2610,16 +2602,7 @@ html.rot .fut-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)
 html.rot .podium { gap: 10px; }
 html.rot .lp { aspect-ratio: 105 / 28; }
 html.rot .modal.prematch { padding: 10px; }
-html.rot .bc.pv { padding: 10px 12px; gap: 8px; margin: 0 30px 8px 0; }
-html.rot .bc.pv .bc-vs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
-html.rot .bc.pv .bc-team.away { flex-direction: row-reverse; text-align: right; }
-html.rot .bc.pv .bc-kick { order: 0; }
-html.rot .bc.pv .badge.xl { width: 40px; height: 40px; }
-html.rot .bc.pv .bc-tn b { font-size: var(--fs-xl) !important; }
-html.rot .bc.pv .bc-tn span { font-size: var(--fs-xs); }
-html.rot .bc.pv .bc-v { font-size: var(--fs-2xl); }
-html.rot .bc.pv .bc-where { display: none; }
-html.rot .bc.pv .form-s { display: none; }
+
 html.rot .pv-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
 html.rot .pv-star { display: none; }
 html.rot .pv-xi h3 { font-size: var(--fs-md); }
@@ -2689,9 +2672,8 @@ html.rot .mtabs .seg button,html.rot #spd button { min-height: 36px; min-width: 
 html.rot .pv-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 html.rot .pv-xi,html.rot .pv-row { min-width: 0; }
 html.rot .pv-row .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html.rot .bc.pv .bc-tn b,html.rot .bc.rep .rep-t > b { hyphens: none; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-html.rot .bc.pv .bc-tn { min-width: 0; }
-html.rot .bc.pv .bc-tn span { white-space: nowrap; }
+html.rot .bc.rep .rep-t > b { hyphens: none; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
 html.rot .tk-stamp span:first-child { font-size: var(--fs-base); }
 html.rot .mainnav { overflow: hidden; box-sizing: border-box; }
 html.rot .mainnav button { min-width: 0; white-space: nowrap; overflow: hidden; }
@@ -4416,6 +4398,127 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   #d3strip #d3advice{grid-column:1/-1;grid-row:2;padding:5px}
 }
 @media(max-width:480px){.d3-choices{grid-template-columns:1fr}.d3-sets>div{grid-template-columns:minmax(0,1fr) repeat(3,43px)}}
+/* Предматчевое окно. Ось турнира, VS и середины составов совпадают. */
+#modal .prematch>.pv-competition{
+  display:flex;align-items:center;justify-content:center;gap:16px;flex:none;
+  padding:10px 62px;min-height:54px;background:linear-gradient(180deg,#1b2b4a80,transparent)
+}
+.pv-competition:before,.pv-competition:after{
+  content:"";height:1px;flex:1;max-width:180px;background:linear-gradient(90deg,transparent,#9ab3da52)
+}
+.pv-competition:after{transform:scaleX(-1)}
+.prematch .pv-competition .tchip{
+  border:none;box-shadow:none;padding:0;background:none;color:#edf4ff;gap:10px;
+  min-width:0;font:700 15px/1.26 var(--f-display);letter-spacing:.065em;text-align:center
+}
+.prematch .pv-competition .tchip>span{overflow-wrap:anywhere;text-wrap:balance}
+.prematch .pv-competition .tchip .tlogo{width:28px;height:28px;flex:none}
+#modal .prematch>.d-scroll{padding:0 16px 16px;scrollbar-gutter:stable both-edges}
+#modal .prematch>.x{right:14px;top:10px}
+#modal .prematch .bc.pv{
+  --badge-size:88px;--middle:21%;--slope:42px;--edge:24px;
+  margin:0;padding:0;gap:0;isolation:isolate;
+  border:1px solid #bcceff35;border-radius:16px;box-shadow:0 6px 16px #02071b38;
+  background:linear-gradient(180deg,#18294a,#0c162e);container-type:inline-size
+}
+#modal .prematch .bc.pv.final{border-color:var(--t2)}
+.prematch .bc.pv:after{display:none}
+.pv-duel{
+  display:grid;grid-template-columns:minmax(0,1fr) var(--middle) minmax(0,1fr);
+  min-height:134px;align-items:stretch;position:relative
+}
+.pv-duel:before,.pv-duel:after{
+  content:"";position:absolute;inset:0 auto 0 0;width:calc((100% - var(--middle) + var(--slope))/2);
+  background:repeating-linear-gradient(116deg,#ffffff06 0 1px,transparent 1px 12px),
+    linear-gradient(90deg,color-mix(in srgb,var(--club) 58%,#0b142d),color-mix(in srgb,var(--club) 29%,#0b142d));
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--slope)) 100%,0 100%);
+  pointer-events:none;z-index:-1
+}
+.pv-duel:before{--club:var(--hcb)}
+.pv-duel:after{--club:var(--acb);transform:scaleX(-1);left:auto;right:0}
+.pv-side{
+  display:flex;align-items:center;gap:clamp(10px,1.8cqi,20px);min-width:0;
+  padding:16px calc(var(--slope)/2 + 5px) 16px var(--edge)
+}
+.pv-side.away{flex-direction:row-reverse;text-align:right;padding-inline:calc(var(--slope)/2 + 5px) var(--edge)}
+#modal .pv-side .badge.xl{flex:none;width:var(--badge-size);height:var(--badge-size)}
+.pv-club{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:6px;color:white}
+.pv-club>b{
+  font:800 clamp(18px,var(--pv-title),43px)/1.07 var(--f-display);
+  text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;letter-spacing:.012em;
+  text-shadow:0 2px 6px #0003
+}
+.pv-rank{color:#f0f3ff;font-size:13px;font-weight:600;line-height:1.28;text-shadow:0 1px 4px #0006}
+.pv-club .form{justify-self:start;min-height:18px}
+.pv-side.away .form{justify-self:end}
+.pv-centre{
+  min-width:0;display:grid;grid-template-rows:1fr auto 1fr;align-items:center;
+  text-align:center;align-content:center;gap:5px;padding:12px 0;justify-items:center
+}
+.pv-date,.pv-venue{color:#d2ddf6;font-weight:600;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.pv-date{align-self:end;font-size:clamp(10px,1.24cqi,13px);letter-spacing:.065em;text-transform:uppercase}
+.pv-versus{grid-row:2;font:800 clamp(28px,4.6cqi,45px)/1 var(--f-display);color:#fff;text-shadow:0 2px 13px #86caff3d}
+.pv-venue{align-self:start;font-size:clamp(11px,1.25cqi,13px)}
+.pv-note{
+  display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;align-items:center;
+  font-size:12px;color:#cad9f4;padding:7px 10px;background:#0a13298c;border-top:1px solid #b7c8ff23
+}
+.pv-note .derby-tag{margin:0}
+@container(max-width:870px){
+  .pv-duel{--badge-size:70px;--slope:30px;--edge:15px;min-height:114px}
+  .pv-side{padding-block:12px}
+  .pv-rank{font-size:12px}
+}
+@container(max-width:650px){
+  .pv-duel{--badge-size:54px;--slope:20px;--edge:10px;min-height:100px}
+  .pv-side{gap:7px;padding-block:10px}
+  .pv-date{letter-spacing:.025em}
+  .pv-club{gap:4px}
+  .pv-rank{font-size:11px}
+  .pv-club .form{display:none}
+}
+@container(max-width:520px){
+  .pv-duel{--badge-size:48px;--middle:24%;--edge:4px;--slope:14px}
+  .pv-duel .pv-side{flex-direction:column;text-align:center;padding:11px 6px;gap:7px}
+  .pv-duel .pv-club{flex:1;align-content:stretch;grid-template-rows:1fr auto;align-items:center;width:100%}
+  .pv-club>b{font-size:clamp(14px,var(--pv-title),21px)}
+  .pv-side.away .pv-club .form{justify-self:center}
+  .pv-centre{gap:6px}
+  .pv-date,.pv-venue{font-size:10px;max-width:90%}
+}
+@media (max-width:620px),(max-height:520px){
+  #modal .prematch>.pv-competition{min-height:42px;padding:6px 48px;gap:8px}
+  #modal .prematch>.x{width:28px;height:28px;top:7px;right:9px}
+  #modal .prematch>.d-scroll{padding:0 8px 8px}
+  .prematch .pv-competition .tchip{font-size:12px;gap:6px;letter-spacing:.04em}
+  .prematch .pv-competition .tchip .tlogo{width:22px;height:22px}
+  .prematch .pv-duel{--badge-size:50px;--slope:20px;--edge:12px;min-height:88px}
+  .prematch .pv-side{padding-block:9px}
+  .prematch .pv-club .form{display:none}
+  .prematch .pv-centre{gap:3px;padding-block:8px}
+  .pv-versus{font-size:29px}
+  .pv-note{padding:4px 8px;font-size:11px}
+}
+/* Общие строки названий, мест и формы при разном числе строк у команд. */
+@supports(grid-template-rows:subgrid){
+  @container(min-width:521px){
+    .pv-duel{grid-template-rows:minmax(var(--pv-pad,16px),1fr) auto auto auto minmax(var(--pv-pad,16px),1fr)}
+    .pv-duel .pv-centre{grid-column:2;grid-row:1/-1}
+    .pv-duel .pv-side{
+      grid-column:1;grid-row:1/-1;padding-block:0;display:grid;align-items:stretch;
+      grid-template-rows:subgrid;grid-template-columns:var(--badge-size) minmax(0,1fr);row-gap:0
+    }
+    .pv-duel .pv-side.away{grid-column:3;grid-template-columns:minmax(0,1fr) var(--badge-size)}
+    .pv-side .badge.xl{grid-area:1/1/-1/2;align-self:center}
+    .pv-side.away .badge.xl{grid-column:2}
+    .pv-duel .pv-club{grid-area:2/2/5/3;grid-template-rows:subgrid;row-gap:0}
+    .pv-duel .pv-side.away .pv-club{grid-column:1}
+    .pv-club>b{align-self:center}
+    .pv-rank,.pv-club .form{margin-top:6px}
+  }
+  @container(max-width:870px){.pv-duel{--pv-pad:11px}}
+  @media(max-height:520px){.pv-duel{--pv-pad:9px}}
+}
 /* Остановка календаря на решении */
 #modal:has(>.turn-pause){align-items:safe center;padding-block:12px}
 #modal>.turn-pause{max-width:606px;padding:0;outline:none;border:1px solid #536385;background:linear-gradient(145deg,#172e4d,#101932 75%);box-shadow:0 20px 82px #0009;overflow:hidden;color:#f5f8ff}
@@ -19657,17 +19760,35 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // Превью в стиле трансляции: заставка с командами, вероятные составы и главные игроки обеих команд
     const dRec = meetings(m);
     const row = (t) => (s.leagues[t.league] ? G.table(t.league).find((r) => r.id === t.id) : null);
-    const side = (t, away) => { const r = row(t); return `<div class="bc-team ${away ? 'away' : ''} ${t.name.length > 16 ? 'xlong' : t.name.length > 9 ? 'long' : ''}">${badge(t, 'xl')}<div class="bc-tn"><b>${esc(t.name)}</b>
-      <span>${r ? `${r.pos}-е место · ${r.pts} очк.` : esc(s.leagues[t.league].short)}</span><span class="form-s">${form(t.form.slice(-5))}</span></div></div>`; };
+    const hasForm=h.form.length||a.form.length;
+    const venue=m.neutral?'Нейтральная площадка':[h.stadium,h.city].find(v=>v?.trim()&&!/^[-—–]+$/.test(v.trim()));
+    const tag=bigTag(m);
+    const size=Math.max(h.name.length,a.name.length);
+    const titleScale=size<=9?4.4:size<=12?3.55:size<=16?2.8:size<=24?2.7:2.3;
+    const side=(t,away=false)=>{
+      const r=row(t);
+      return `<div class="pv-side${away?' away':''}">${badge(t,'xl')}
+        <div class="pv-club"><b>${esc(t.name)}</b>
+          <span class="pv-rank">${r?`${r.pos}-е место · ${r.pts} очк.`:esc(s.leagues[t.league]?.short||'')}</span>
+          ${hasForm?form(t.form.slice(-5)):''}
+        </div></div>`;
+    };
     const xiOf = (t) => G.matchLineup(t).xi.map((x) => ({ p: G.players[x.pid], slot: x.slot })).filter((x) => x.p);
     const xiList = (t) => { const xi = xiOf(t);
       return `<div class="pv-xi"><h3>${esc(t.name)} <span class="muted">· ${t.id===u.id&&sheet?sheet.shape:t.formation}</span></h3>${xi.map(({ p, slot }) => `<div class="pv-row"><span class="pv-kit">${kitSvg(t, slot === 'GK')}</span>${pos(slot)}<span class="grow ell" data-player="${p.id}">${esc(p.name)}</span>${ovrCell(p)}</div>`).join('')}</div>`; };
     const star = (t) => { const p = xiOf(t).map((x) => x.p).sort((a, b) => b.ovr - a.ovr)[0]; return p ? `<div class="pv-star"><span class="label">Главный игрок</span>${futMini(p)}</div>` : ''; };
     const fin = isFinal(m), fst = tourOf(m.comp,m.po);
     const plan=desk.clean(m.coachPlan?.team===u.id?m.coachPlan:null);
-    const el = modal(`<div class="d-scroll"><div class="bc pv ${fin ? 'final' : ''}" style="--hcb:${glow(h)};--acb:${glow(a)};${tvars(fst)}">
-        <div class="bc-head">${tchip(m)}${bigTag(m)}${dRec ? `<span class="small muted">личные встречи ${dRec[0]}–${dRec[1]}–${dRec[2]}</span>` : ''}</div>
-        <div class="bc-vs">${side(h)}<div class="bc-kick"><span class="bc-when">${esc(FM.fmtDateWd(m.date))}</span><span class="bc-v">VS</span><span class="bc-where">${m.neutral ? 'нейтральная площадка' : esc(h.stadium || '')}</span></div>${side(a, true)}</div>
+    const el = modal(`<div class="pv-competition">${tchip(m)}</div>
+      <div class="d-scroll"><div class="bc pv ${fin?'final':''}" style="--hcb:${glow(h)};--acb:${glow(a)};--pv-title:${titleScale}cqi;${tvars(fst)}">
+        <div class="pv-duel">${side(h)}
+          <div class="pv-centre">
+            <span class="pv-date">${esc(FM.fmtDateWd(m.date))}</span>
+            <b class="pv-versus">VS</b>
+            ${venue?`<span class="pv-venue">${esc(venue)}</span>`:''}
+          </div>${side(a,true)}
+        </div>
+        ${tag||dRec?`<div class="pv-note">${tag}${dRec?`<span>Личные встречи · ${dRec.join('–')}</span>`:''}</div>`:''}
       </div>
       ${fin ? finalBlock(m) : ''}
       ${extra}
