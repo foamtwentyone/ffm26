@@ -4116,6 +4116,28 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
  .rep-jump button{padding-inline:6px}
 }
 
+
+/* Почта тренера: предматчевый разбор */
+.bc-head .brief-link{display:inline-flex;align-items:center;gap:7px;position:relative;z-index:2;margin-left:auto;border:1px solid #ffffff36;border-radius:20px;padding:7px 12px;color:#edfaff;background:#071731cc;font:700 var(--fs-sm) var(--f-body)}
+.brief-link .ic{color:#85e6ff}
+.bc-head .brief-link:hover{background:#163855}
+.scout-letter{border:1px solid var(--stroke2);border-radius:var(--r-md);padding:16px;background:linear-gradient(125deg,#18334d,#101b36 70%);overflow-wrap:anywhere}
+.scout-fixture,.scout-form,.scout-system{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scout-fixture>div:not(.badge){flex:1;min-width:0}
+.scout-fixture .small{margin-top:5px;color:#c0d4ef}
+.scout-fixture .tchip{max-width:100%;letter-spacing:.03em}
+.scout-system{margin-top:14px;font-weight:700}
+.scout-system b{background:#71dcf420;border:1px solid #71dcf449;padding:3px 9px;border-radius:7px;color:#8ee9ff;font:700 var(--fs-lg) var(--f-display)}
+.scout-form{margin-top:4px;gap:10px}
+.scout-letter .gp-scout-row>div{flex:1 1 200px;min-width:0}
+.scout-letter p{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--stroke);line-height:1.55;color:#dce7ff}
+.scout-letter p b{color:#8ee9ff}
+.ib.wide:has(.scout-letter){grid-template-columns:minmax(320px,420px) minmax(0,1fr)}
+.ib:not(.wide) .ib-detail:has(.scout-letter){margin:6px 0 12px;padding:0;border:none;background:none;cursor:default}
+.scout-name{display:none}
+.ib:not(.wide) .scout-name{display:block;color:white;font:700 var(--fs-xl) var(--f-display);margin:0 0 6px}
+@media(max-width:640px),(max-height:520px){.scout-letter{padding:10px}.scout-letter .gp-scout-row{gap:9px}.bc-head .brief-link{padding:6px 9px}}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -10217,6 +10239,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       g.newSeason(true);
       const t = g.teams[teamId];
       g.msg('Добро пожаловать!', `Совет директоров клуба «${t.name}» утвердил вас главным тренером. Задача на сезон: ${g.expectText()}. Трансферное окно открыто до 7 сентября.`, 'board');
+      g.sendOpponentReport();
       return g;
     }
 
@@ -12186,6 +12209,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if(next)this.invite(this.teams[next.id]);
       }
       else this.msg('Новый сезон', `Задача на сезон ${s.season}/${String(s.season + 1).slice(2)}: ${this.expectText()}. Трансферное окно открыто до 7 сентября.`, 'board');
+      this.sendOpponentReport();
       return summary;
     }
 
@@ -12713,6 +12737,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.setExpectation();
       this.announceGoals();
       this.msg('Новый клуб', `Вы возглавили «${t.name}». Задача: ${this.expectText()}.`, 'board');
+      this.sendOpponentReport();
     }
 
     // ================== матчи ==================
@@ -12754,6 +12779,54 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if (!best || m.date < best.date) best = m;
       }
       return best;
+    }
+
+    // Одинаковая оценка для письма штаба и актуального предматчевого экрана.
+    scoutOpponent(m) {
+      const s=this.s,opp=this.teams[m.h===s.user?m.a:m.h];
+      if(!opp||opp.id===s.user||(m.h!==s.user&&m.a!==s.user))return null;
+      const style=FM.styleOf(opp);
+      const last=this.matchesFor(opp.id).filter(x=>x.played&&x.date<=s.date&&x.id!==m.id)
+        .sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+      let gf=0,ga=0;
+      const form=last.map(x=>{
+        const home=x.h===opp.id,scored=home?x.hg:x.ag,allowed=home?x.ag:x.hg;
+        gf+=scored;ga+=allowed;
+        const diff=scored-allowed||(x.pens?(home?1:-1)*(x.pens[0]-x.pens[1]):0);
+        return diff>0?'W':diff<0?'L':'D';
+      }).reverse();
+      const field=this.squad(opp).filter(p=>p.pos!=='GK'&&this.isAvailable(p)).map(p=>{
+        const a=FM.profile(p);
+        return {id:p.id,name:p.name,finish:a.finish,speed:a.speed,
+          threat:.5*a.finish+.3*this.rating(p)+.2*a.speed+(p.pos==='FW'?4:0)};
+      }).sort((a,b)=>b.threat-a.threat);
+      const top=field[0];
+      const report={opponent:opp.id,name:opp.name,formation:opp.formation,style,form,gf,ga,
+        top:top?{id:top.id,name:top.name,finish:top.finish,speed:top.speed}:null};
+      return {field,report};
+    }
+
+    opponentMail(m) {
+      const s=this.s;
+      return m && s.inbox.find(x=>x.type==='preview' && x.data?.club===s.user &&
+        x.data.season===s.season && x.data.mid===m.id);
+    }
+
+    sendOpponentReport() {
+      const s=this.s;
+      if(s.sacked||s.seasonOver)return;
+      const m=this.userMatchToday() || this.nextUserMatch();
+      if(!m || m.date<s.date || m.date>FM.addDays(s.date,2))return;
+      const existing=this.opponentMail(m);
+      if(existing?.data.day===m.date)return;
+      const snapshot=this.scoutOpponent(m);
+      if(!snapshot)return;
+      const {report}=snapshot, venue=m.neutral?'нейтральная площадка':m.h===s.user?'дома':'в гостях';
+      // После переноса пересылаем обновлённую версию, не оставляя два письма об одной игре.
+      if(existing)s.inbox.splice(s.inbox.indexOf(existing),1);
+      const text=FM.fmtDateWd(m.date)+' · '+venue+' · '+report.formation+' · '+FM.styles[report.style][0];
+      this.msg('Разбор соперника · '+report.name,text,'preview',
+        {...report,mid:m.id,day:m.date,club:s.user,season:s.season,venue,comp:m.comp,division:m.po});
     }
 
     createMatch(m, live) {
@@ -12944,6 +13017,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       this.progressEuro();
       this.setupPlayoff();
       this.progressPlayoff();
+      this.sendOpponentReport();
     }
 
     // Изредка матч чемпионата переносится (погода, перелёт, занятая арена) на будний день через 2–4 недели —
@@ -12997,6 +13071,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (this.inWindow()) this.transferDay();
       this.expireOffers();
       if (s.date.endsWith('-03-01')) this.contractReminder();
+      this.sendOpponentReport();
     }
 
     // true — остановка (матч пользователя, важное сообщение, конец сезона)
@@ -14856,7 +14931,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     let game;
     try{game=checkedGame(state);}catch{render();toast('Не удалось открыть карьеру. Проверь резервные копии в сохранениях.',4500);return false;}
     if(scheduledSave)saveNow();
-    resetViews();UI.g=game;UI.tab='home';UI.tablesLid=game.userTeam().league;render();return true;
+    resetViews();UI.g=game;game.sendOpponentReport();UI.tab='home';UI.tablesLid=game.userTeam().league;render();return true;
   }
   // Загружает более свежую из двух копий: локальную или облачную.
   // Скелетон страницы, пока загружается и распаковывается карьера
@@ -14928,7 +15003,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     } catch (e) { return null; }
   }
   function resetViews() {
-    Object.assign(UI,{tab:'home',lastTab:null,tf:{},tfPage:0,sel:null,tablesView:'table',round:null,fxMonth:null,ibSel:null});
+    Object.assign(UI,{tab:'home',lastTab:null,tf:{},tfPage:0,sel:null,tablesView:'table',round:null,fxMonth:null,ibSel:null,ibFilter:"all"});
   }
   function startClub(teamId, mgr, custom, ruEuro) {
     let db = customDb() || FM.leagues;
@@ -15136,6 +15211,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     UI.devOpen=tab==='squad'&&sub==='development';
     if(!UI.devOpen)UI.devFilter='all';
     if(UI.tab==='squad' && tab!=='squad')save();
+    if(tab==='inbox' && UI.tab!=='inbox' && sub!=='preview'){
+      if(UI.ibFilter==='preview'){UI.ibFilter='all';UI.ibSel=null;}
+      const latest=g().s.inbox[0];
+      if(latest?.type==='preview'&&!latest.read){UI.ibSel=latest.id;UI.ibFilter='all';}
+    }
     UI.tab = tab;
     UI.sel = null;
     if (tab === 'tables') { if (sub?.startsWith('cup')) UI.tablesLid=g().userTeam().league; UI.tablesView = sub?.startsWith('cup')?'cup':sub || 'table'; if (sub === 'cup') UI.cupC = null; }
@@ -15665,24 +15745,25 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   function gpOpp(m){
     return T(m.h===g().s.user?m.a:m.h);
   }
-  function gpScout(m,pre=false){
-    if(!m)return '';
-    const G=g(),u=G.userTeam(),opp=gpOpp(m);
-    if(!opp||opp.id===u.id)return '';
-    const st=FM.styleOf(opp),last=G.matchesFor(opp.id).filter(x=>x.played&&x.date<=G.s.date&&x.id!==m.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
-    let gf=0,ga=0,w=0;
-    for(const x of last){const h=x.h===opp.id,a=h?x.hg:x.ag,b=h?x.ag:x.hg;gf+=a;ga+=b;if(a>b)w++;}
-    const field=G.squad(opp).filter(p=>p.pos!=='GK'&&G.isAvailable(p));
-    const threat=p=>.5*FM.profile(p).finish+.3*G.rating(p)+.2*FM.profile(p).speed+(p.pos==='FW'?4:0);
-    const top=field.sort((a,b)=>threat(b)-threat(a))[0];
-    const scheme=G.unitSheet(u)?.units.lines[0]||u.tactics;
+  function scoutNotes(r) {
+    const results=Array.isArray(r.form)?r.form.filter(x=>['W','D','L'].includes(x)).slice(-5):[];
+    const top=r.top;
+    return `<div class="gp-scout-row"><div>
+      <div class="label">${results.length?'Последние матчи · '+results.length:'Старт сезона'}</div>
+      ${results.length?`<div class="scout-form">${form(results)} <b>Побед ${results.filter(x=>x==='W').length} · Мячи ${Number(r.gf)}:${Number(r.ga)}</b></div>`:'<b>Пока нет результатов</b>'}</div>
+      ${top?`<div><div class="label">Главная угроза</div><b>${esc(top.name)}</b> · Удар ${Number(top.finish)} · Скорость ${Number(top.speed)}</div>`:''}</div>
+      <p><b>Совет ассистента</b> · ${esc(FM.styles[r.style]?.[2]||'')}</p>`;
+  }
+  function gpScout(m){
+    const G=g(),u=G.userTeam(),scout=G.scoutOpponent(m);
+    if(!scout)return '';
+    const {field,report:r}=scout,opp=T(r.opponent),sheet=G.unitSheet(u);
+    const scheme=sheet?.units.lines[0]||u.tactics;
     const chosen=u.tactics.markMatch===m.id&&u.tactics.markClub===opp.id&&field.some(p=>p.id===u.tactics.markId)?u.tactics.markId:u.tactics.mark?-1:0;
-    return `<details class="gp-scout" ${pre?'open':''}><summary>${badge(opp,'sm')}<b>Разбор соперника · ${esc(opp.name)}</b><span>${opp.formation} · ${FM.styles[st][0]}</span></summary>
-      <div class="gp-scout-row"><div><div class="label">${last.length?'Последние матчи · '+last.length:'Старт сезона'}</div><b>${last.length?'Побед '+w+' · Мячи '+gf+':'+ga:'Пока нет результатов'}</b></div>
-      ${top?`<div><div class="label">Главная угроза</div><b>${esc(top.name)}</b> · Удар ${FM.profile(top).finish} · Скорость ${FM.profile(top).speed}</div>`:''}</div>
-      <p><b>Совет ассистента</b> · ${FM.styles[st][2]}</p>
-      ${pre?gpTactics(scheme,u,chosen,field):''}
-      ${pre?`<small class="muted">${G.unitSheet(u)?'Стиль и риск сохраняются для первой четвёрки.':'Стиль и риск сохраняются для команды.'} Именная опека действует только на этот матч.</small>`:''}</details>`;
+    return `<details class="gp-scout" open><summary>${badge(opp,'sm')}<b>Разбор соперника · ${esc(r.name)}</b><span>${esc(r.formation)} · ${esc(FM.styles[r.style][0])}</span></summary>
+      ${scoutNotes(r)}
+      ${gpTactics(scheme,u,chosen,field)}
+      <small class="muted">${sheet?'Стиль и риск сохраняются для первой четвёрки.':'Стиль и риск сохраняются для команды.'} Именная опека действует только на этот матч.</small></details>`;
   }
   function gpChange(team,sheet,key,v,m=null){
     const t=team.tactics;
@@ -15911,8 +15992,9 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const days = Math.round((FM.parseDate(nm.date) - FM.parseDate(s.date)) / 864e5);
       const duel = (label, x, y) => { const w = (v) => FM.clamp((v - 40) * 2.2, 6, 100); return `<div class="bc-duel"><b>${x}</b><div class="bc-bar l"><i style="width:${w(x)}%"></i></div><span>${label}</span><div class="bc-bar r"><i style="width:${w(y)}%"></i></div><b>${y}</b></div>`; };
       const hfin = isFinal(nm);
+      const briefing=G.opponentMail(nm);
       hero = `<section class="bc ${hfin ? 'final' : ''}" data-go="fixtures" style="--hcb:${glow(h)};--acb:${glow(a)};${tvars(tourOf(nm.comp,nm.po))}">
-        <div class="bc-head">${tchip(nm)}${hfin ? `<span class="fin-rib">${semb(tourOf(nm.comp,nm.po))}Финал</span>` : ''}${bigTag(nm)}${dRec ? `<span class="small muted">личные встречи ${dRec[0]}–${dRec[1]}–${dRec[2]}</span>` : ''}</div>
+        <div class="bc-head">${tchip(nm)}${hfin ? `<span class="fin-rib">${semb(tourOf(nm.comp,nm.po))}Финал</span>` : ''}${bigTag(nm)}${dRec ? `<span class="small muted">личные встречи ${dRec[0]}–${dRec[1]}–${dRec[2]}</span>` : ''}${briefing?`<button class="brief-link" type="button" data-brief="${Number(briefing.id)}">${icon('mail','sm')}Разбор соперника</button>`:''}</div>
         <div class="bc-vs">${side(h)}
           <div class="bc-kick"><span class="bc-when">${days === 0 ? 'сегодня' : days === 1 ? 'завтра' : esc(FM.fmtDateWd(nm.date))}</span><span class="bc-v">VS</span><span class="bc-where">${nm.neutral ? 'нейтральная площадка' : esc(h.stadium || '')}</span></div>
           ${side(a, true)}</div>
@@ -15972,7 +16054,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       lockerTile(G,u),
     ];
     const hubHtml = `<div class="hub-grid"><div class="hub">${hub.map(([tab, ic, nm, sub, cls]) => `<button class="hub-t ${cls}" data-go="${tab}" title="${nm} · ${sub}"><span class="hub-ic">${icon(ic)}</span><b>${nm}</b><span class="hub-sub">${sub}</span><span aria-hidden="true" class="hub-arrow">›</span></button>`).join('')}</div></div>`;
-    main.innerHTML = `${s.seasonOver ? '' : hero}${s.seasonOver?'':gpScout(nm)}${hubHtml}<div class="dash dash-a">
+    main.innerHTML = `${s.seasonOver ? '' : hero}${hubHtml}<div class="dash dash-a">
       ${s.seasonOver ? `<section class="tile w2 season-over" data-go="review"><header><span class="hic">${icon('trophy')}</span><span class="tt">Сезон ${seasonLabel(s)} завершён</span><span class="chev">›</span></header>
         <div class="tb"><div>Посмотрите итоги: чемпионы, кубки, лучшие игроки. Таблицы и статистика сезона ещё доступны.</div>
         <div class="row" style="margin-top:10px"><button class="btn primary" id="rv-open">Итоги сезона</button><span class="small muted">Новый сезон — кнопкой «Новый сезон» вверху</span></div></div></section>` : ''}
@@ -15990,6 +16072,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${cupRows.length ? tile('Кубки', euroMine ? 'tables:' + euroMine.id : 'tables:cup', cupRows.join(''), '', 'cup') : ''}
     </div>`;
     main.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', (e) => { if (e.target.closest('[data-team],[data-player]')) return; go(el.dataset.go); }));
+    const link=main.querySelector('[data-brief]');
+    if(link)link.onclick=e=>{
+      e.stopPropagation();
+      UI.ibSel=+link.dataset.brief;UI.ibFilter='preview';go('inbox:preview');
+    };
 
   }
 
@@ -17990,7 +18077,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${fin ? finalBlock(m) : ''}
       ${extra}
       <div class="pv-grid">${star(h)}${xiList(h)}${xiList(a)}${star(a)}</div>
-      ${gpScout(m,true)}
+      ${gpScout(m)}
       ${problems.length ? `<div class="note warn small">${problems.map(esc).join('<br>')}<br>Свободные места займут лучшие доступные игроки.</div>` : ''}
       ${u.units?.enabled?`<div class="small muted" style="text-align:center;margin-top:8px">${unitSummary(sheet,u)}</div>`:''}
       </div><div class="row pv-actions">
@@ -18754,12 +18841,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
   const SENDER = {
     board: ['Совет директоров', 'shield', '#f2c14e'], squad: ['Тренерский штаб', 'shirt', '#2ef08f'], transfer: ['Трансферный отдел', 'swap', '#3d8bff'],
+    preview: ['Ассистент тренера', 'chart', '#71dcf4'],
     offer: ['Предложение по игроку', 'coin', '#3d8bff'], job: ['Агент тренера', 'user', '#b07cff'], cup: ['Федерация', 'trophy', '#ff9f43'],
     event: ['Событие в клубе', 'alert', '#ff5a6e'], awards: ['Церемония', 'medal', '#f2c14e'], info: ['Клуб', 'mail', '#8f9bcc'],
   };
   const senderOf = (m) => SENDER[m.type] || SENDER.info;
-  const IB_FILTERS = [['all', 'Все'], ['unread', 'Непрочитанные'], ['board', 'Руководство'], ['squad', 'Команда'], ['transfer', 'Трансферы'], ['job', 'Карьера']];
-  const ibMatch = (m, f) => f === 'all' || (f === 'unread' ? !m.read || (m.data && !m.data.closed && ['offer', 'event', 'job'].includes(m.type)) : f === 'transfer' ? ['transfer', 'offer'].includes(m.type) : f === 'board' ? ['board', 'job', 'cup', 'awards'].includes(m.type) : m.type === f);
+  const IB_FILTERS = [['all', 'Все'], ['unread', 'Непрочитанные'], ['board', 'Руководство'], ['squad', 'Команда'], ['preview', 'Разборы'], ['transfer', 'Трансферы'], ['job', 'Карьера']];
+  const ibMatch = (m, f) => f === 'all' || (f === 'unread' ? !m.read || (m.data && !m.data.closed && ['offer', 'event', 'job'].includes(m.type)) : f === 'transfer' ? ['transfer', 'offer'].includes(m.type) : f === 'board' ? ['board', 'job', 'cup', 'awards'].includes(m.type) : f==='squad' ? ['squad','preview'].includes(m.type) : m.type === f);
   // Запрос на покупку нашего игрока. Сумма не списывается до финального подтверждения.
   function saleModal(id,mode='offer',draft){
     const G=g(),u=G.userTeam(),m=G.s.inbox.find(x=>x.type==='offer'&&x.id===id);
@@ -18852,6 +18940,22 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       <span>${FM.POS_NAME[p.pos]} · рейтинг <em>${p.ovr}</em> · ${p.st.apps} игр · ${p.st.g} гол.</span>
       <span>${moodLabel(p.morale)} · ${FM.money(p.wage)}/нед · контракт до лета ${p.contract+1}</span></div></div>`:''}</div>`;
   }
+  function scoutLetter(msg) {
+    const s=g().s,d=msg.data,op=T(d.opponent);
+    const m=d.season===s.season && s.matches[d.mid];
+    const current=m && d.club===s.user && ((m.h===s.user && m.a===d.opponent)||(m.a===s.user && m.h===d.opponent));
+    const game=current && m.date===d.day;
+    const title=game?tchip(m):`<b>${esc(compName(d.comp))}</b>`;
+    const actions=!current?'':m.played?`<button class="btn sm" data-match="${Number(m.id)}">Отчёт о матче</button>`
+      :!game?`<span class="muted">Новая дата матча · ${esc(FM.fmtDate(m.date))}</span>`
+      :`<button class="btn primary sm" data-brief-squad>Состав и тактика</button>`;
+    return `<section class="scout-letter">
+        <div class="scout-fixture">${op?badge(op,'lg'):''}<div><b class="scout-name">${esc(d.name)}</b>${title}
+          <div class="small">${esc(FM.fmtDateWd(d.day))} · ${esc(d.venue)}</div></div></div>
+        <div class="scout-system"><b>${esc(d.formation)}</b>${esc(FM.styles[d.style]?.[0]||'')}</div>
+        ${scoutNotes(d)}
+      </section>${actions?`<div class="row ib-acts">${actions}</div>`:''}`;
+  }
   function msgActions(m) {
     if(m.data?.devPage&&m.data.club===g().s.user){
       const scout=m.data.devPage==='scout',id=Number(m.data.devPid);
@@ -18876,11 +18980,24 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const list = s.inbox.filter((m) => ibMatch(m, f));
     let sel = s.inbox.find((m) => m.id === UI.ibSel);
     if (!sel || !list.includes(sel)) sel = list.find((m) => !m.read || msgOpen(m)) || list[0] || null;
-    if (sel) { UI.ibSel = sel.id; if (!msgOpen(sel)) sel.read = true; }
+    if(sel){
+      UI.ibSel=sel.id;
+      if(!sel.read&&!msgOpen(sel)){
+        sel.read=true;
+        const remaining=s.inbox.filter(x=>!x.read).length;
+        const chip=app.querySelector('.chip[data-tab="inbox"]');
+        if(chip)chip.innerHTML=icon('mail')+' '+remaining;
+        app.querySelectorAll('[data-tab="inbox"] .dot').forEach(el=>{if(remaining)el.textContent=remaining;else el.remove();});
+        if(sel.type==='preview'){
+          document.querySelectorAll('#toasts .toast').forEach(t=>{if(t.textContent===sel.title)t.remove();});
+          save();
+        }
+      }
+    }
     const wide = window.matchMedia('(min-width: 900px)').matches;
     const cnt = (k) => s.inbox.filter((m) => ibMatch(m, k) && (k === 'all' || k === 'unread' || !m.read || msgOpen(m))).length;
     const detail = (m) => { const [who, ic, col] = senderOf(m); return `<div class="ib-detail" style="--sc:${col}"><div class="ib-dh"><span class="ib-av">${icon(ic)}</span><div><span class="ib-from">${who}</span><h2>${esc(m.title)}</h2><span class="small muted">${FM.fmtDate(m.date, true)}</span></div></div>
-      ${['offer','job'].includes(m.type)?offerCard(m):''}<div class="ib-body">${esc(m.text)}</div>${msgActions(m)}</div>`; };
+      ${['offer','job'].includes(m.type)?offerCard(m):''}${m.type==='preview'&&m.data?scoutLetter(m):`<div class="ib-body">${esc(m.text)}</div>`}${msgActions(m)}</div>`; };
     main.innerHTML = `<div class="ib-top"><div class="ib-filters">${IB_FILTERS.map(([k, n]) => { const c = cnt(k); return `<button class="${k === f ? 'on' : ''}" data-ibf="${k}">${n}${k !== 'all' && c ? `<i>${c}</i>` : ''}</button>`; }).join('')}</div>
         <button class="btn sm" id="ib-readall">Прочитать все</button></div>
       <div class="ib ${wide ? 'wide' : ''}">
@@ -18890,6 +19007,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             ${!wide && on ? detail(m) : ''}`; }).join('') || '<div class="ib-empty">Писем нет</div>'}</div>
         ${wide ? `<div class="ib-panel card">${sel ? detail(sel) : '<div class="ib-empty">Выберите письмо</div>'}</div>` : ''}
       </div>`;
+    main.querySelectorAll('[data-brief-squad]').forEach(b=>b.onclick=e=>{e.stopPropagation();go('squad');});
     main.querySelectorAll('[data-dv-page]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.dvPage);});
     main.querySelectorAll('[data-dv-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();playerModal(+b.dataset.dvOpen,"growth");});
     main.querySelectorAll('[data-ibf]').forEach((b) => b.onclick = () => { UI.ibFilter = b.dataset.ibf; UI.ibSel = null; render(); });
