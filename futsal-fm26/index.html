@@ -5910,7 +5910,7 @@ FM.addLeague({
 Михаил Чепукин|FW|19|0|RUS|47
 Степан Разоренов|FW|17|0|RUS|35` },
 
-    { id: 'kapkan', name: 'Капкан', city: 'Балаково', stadium: '—', cap: 300, colors: ['#1d1d1b', '#fdbe01'], rep: 36, money: 15, players: `
+    { id: 'kapkan', name: 'Капкан', city: 'Балаково', stadium: 'УСК «Форум»', cap: 300, colors: ['#1d1d1b', '#fdbe01'], rep: 36, money: 15, players: `
 Глеб Епифанов|GK|18|0|RUS|43
 Денис Конкин|GK|37|0|RUS|38
 Максим Могутов|DF|35|0|RUS|44
@@ -10321,6 +10321,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       for (const id in state.players) Game.unpackPlayer(state.players[id]);
       this.players = state.players;
       this.teams = state.teams;
+      Game.restoreKapkanArena(this.teams.kapkan);
       // В старой карьере оставляем фактические рейтинги, потолки и уже освоенные навыки.
       this._curves=new WeakMap();
       if(state.devSeed==null){
@@ -10346,6 +10347,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           const original=state.board.expect;this.setExpectation();state.board.expect=original;
         }
       }
+    }
+
+    // Старые карьеры и базы редактора хранили прочерк. Своё название арены сохраняем.
+    static restoreKapkanArena(t) {
+      if (t?.id !== 'kapkan' || t.custom || t.name !== 'Капкан' || (t.stadium && t.stadium !== '—')) return;
+      const club = FM.leagues.find(l => l.id === 'pl2')?.teams.find(c => c.id === t.id);
+      if (club) t.stadium = club.stadium;
     }
 
     static unpackPlayer(p) {
@@ -15167,6 +15175,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (!raw) return null;
       // сохранённая база могла появиться до того, как в игру добавили новые лиги, — дополняем её ими
       const db = JSON.parse(raw);
+      FM.Game.restoreKapkanArena(db.find(l => l.id === 'pl2')?.teams.find(t => t.id === 'kapkan'));
       const ids = new Set(db.map((L) => L.id));
       return db.concat(FM.leagues.filter((L) => !ids.has(L.id)));
     } catch (e) { return null; }
