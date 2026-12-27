@@ -4416,6 +4416,46 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   #d3strip #d3advice{grid-column:1/-1;grid-row:2;padding:5px}
 }
 @media(max-width:480px){.d3-choices{grid-template-columns:1fr}.d3-sets>div{grid-template-columns:minmax(0,1fr) repeat(3,43px)}}
+/* Остановка календаря на решении */
+#modal:has(>.turn-pause){align-items:safe center;padding-block:12px}
+#modal>.turn-pause{max-width:606px;padding:0;outline:none;border:1px solid #536385;background:linear-gradient(145deg,#172e4d,#101932 75%);box-shadow:0 20px 82px #0009;overflow:hidden;color:#f5f8ff}
+#modal>.turn-pause>.x{z-index:2;right:14px;top:15px}
+.turn-head,.turn-who,.turn-actions,.turn-last{display:flex;align-items:center;gap:12px}
+.turn-head{padding:18px 62px 16px 21px;border-bottom:1px solid #cad9ff24;background:linear-gradient(100deg,#36699238,transparent)}
+.turn-head small{font-weight:600;color:#b9c9e6;font-size:12px}
+.turn-head h2,.turn-who h3{margin:4px 0 0;line-height:1.13}
+.turn-head h2{font-size:23px}
+.turn-who h3,.turn-pause .life-choice h3{font-size:21px;line-height:1.2}
+.turn-symbol{background:#ffcb4519;border:1px solid #ffcb4538;color:#ffd567;width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px}
+.turn-symbol svg{width:24px;height:24px}
+.turn-more{white-space:nowrap;margin-left:auto;color:#a6e2ff;background:#529fff26;border:1px solid #69b4ff33;font-size:12px;padding:6px 11px;border-radius:30px}
+.turn-last{background:#ff74641c;color:#ffb1a3;font-size:13px;font-weight:700;padding:9px 22px;gap:8px}
+.turn-last svg{width:17px;height:17px}
+.turn-pause .life-choice,.turn-letter{border-radius:0;padding:19px 22px 14px;margin:0;border:0;box-shadow:none}
+.turn-pause .life-choice h3{margin:0 0 8px}
+.turn-letter p,.turn-pause .life-choice p,.turn-confirm p{font-size:14px;line-height:1.5;color:#d4def2;margin:8px 0 15px}
+.turn-pause .rm-choice{font-size:15px;line-height:1.3}
+.turn-pause .rm-choice small{font-size:13px}
+.turn-pause .rm-choice:last-child{margin-bottom:0}
+.turn-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #cad9ff24;padding:13px 20px;background:#0a132b80}
+.turn-actions .btn{font-size:13px;white-space:normal;height:auto;min-height:36px}
+.turn-actions .turn-later{color:#ffda87}
+.turn-confirm:not([hidden]){padding:6px 20px 16px;border-top:1px solid #cad9ff24}
+@media(max-height:520px),(max-width:540px){
+ #modal:has(>.turn-pause){padding-block:5px}
+ .turn-head{padding:10px 49px 10px 13px;gap:9px}
+ #modal>.turn-pause>.x{top:9px;right:10px}
+ .turn-head h2{font-size:18px}.turn-head small,.turn-more{font-size:11px}
+ .turn-symbol{width:32px;height:32px;border-radius:10px}
+ .turn-last{padding:6px 12px}
+ .turn-pause .life-choice,.turn-letter{padding:11px 14px}
+ .turn-pause .life-tag{margin-bottom:7px}
+ .turn-pause .life-choice h3,.turn-who h3{font-size:17px}
+ .turn-pause .life-choice p,.turn-letter p{margin:6px 0 10px;font-size:13px;line-height:1.4}
+ .turn-pause .rm-choice{margin:6px 0;padding:9px 10px;font-size:14px}
+ .turn-pause .rm-choice small{margin-top:3px;font-size:12px}
+ .turn-actions{padding:9px 12px}.turn-actions .btn{flex:1;font-size:12px}
+}
 /* События раздевалки */
 .rm-action.life-choice{border-left-color:var(--life)!important;background:linear-gradient(115deg,color-mix(in srgb,var(--life) 10%,transparent),transparent 65%),#121d37}
 .life-tag{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:12px;color:#c4d2ec}
@@ -16120,7 +16160,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       bg = document.createElement('div');
       bg.className = 'modal-bg';
       bg.id = 'modal';
-      bg.addEventListener('click', (e) => { if (e.target === bg || e.target.hasAttribute('data-close')) closeModal(); });
+      bg.addEventListener('click', (e) => { if ((e.target === bg && !bg.querySelector('.turn-pause')) || e.target.hasAttribute('data-close')) closeModal(); });
       document.body.appendChild(bg);
     }
     const top = bg.scrollTop;
@@ -16511,7 +16551,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     UI.devOpen=tab==='squad'&&sub==='development';
     if(!UI.devOpen)UI.devFilter='all';
     if(UI.tab==='squad' && tab!=='squad')save();
-    if(tab==='inbox' && UI.tab!=='inbox' && sub!=='preview'){
+    if(tab==='inbox' && UI.tab!=='inbox' && sub!=='preview' && sub!=='decision'){
       if(UI.ibFilter==='preview'){UI.ibFilter='all';UI.ibSel=null;}
       const latest=g().s.inbox[0];
       if(latest?.type==='preview'&&!latest.read){UI.ibSel=latest.id;UI.ibFilter='all';}
@@ -16598,11 +16638,111 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   }
 
   // ================== ход игры ==================
+  // Решения привязаны к самой истории или заявке, а не к флагу прочтения письма.
+  function pendingStops(G){
+    const s=G.s,items=[],e=s.room?.event;
+    function add(type,record,letter){
+      const last=s.seasonOver||!record.until||record.until<=s.date;
+      if(!last&&record.remindOn===record.until)return;
+      items.push({type,record,letter,last,deadline:record.until||s.date});
+    }
+    // В ранних сохранениях у истории нет связанного письма.
+    if(e?.options?.length&&s.room.team===s.user)add('event',e,null);
+    for(const m of s.inbox){
+      if(!['offer','job'].includes(m.type)||!msgOpen(m)||m.data.until<s.date)continue;
+      if(m.type==='offer'&&(!G.teams[m.data.from]||G.players[m.data.pid]?.club!==s.user))continue;
+      if(m.type==='job'&&(!G.teams[m.data.team]||m.data.team===s.user))continue;
+      add(m.type,m.data,m);
+    }
+    return items.sort((a,b)=>a.deadline.localeCompare(b.deadline));
+  }
+  function stopForDecision(G,items){
+    const {type,record:d,letter:m,last,deadline}=items[0],s=G.s,u=G.userTeam();
+    const event=type==='event',sale=type==='offer',club=event?u:T(d.from||d.team);
+    const day=FM.fmtDate(deadline),finalText=s.seasonOver?'Ответьте до смены сезона':'Последний день для ответа';
+    const title=event?d.title:m.title;
+    const typeLabel=sale?'Предложение по игроку':'Предложение работы';
+    const detail=event?lifeCard(d,u,true):`<section class="turn-letter">
+      <div class="turn-who">${badge(club,'lg')}<div><span class="label">${typeLabel}</span><h3>${esc(title)}</h3></div></div>
+      <p>${esc(m.text)}</p>
+      <button class="btn primary" data-turn-open>${sale?(d.agreed?'Проверить условия':'Перейти к переговорам'):'Открыть предложение'} ›</button>
+    </section>`;
+    const el=modal(`<div class="turn-head">
+        <span class="turn-symbol">${icon('clock')}</span>
+        <div><small>${FM.fmtDateWd(s.date)} · Календарь на паузе</small>
+        <h2 id="turn-title">Нужно решение</h2></div>
+        ${items.length>1?`<span class="turn-more">Ещё ${items.length-1}</span>`:''}
+      </div>
+      ${last?`<div class="turn-last">${icon('alert')} ${finalText}</div>`:''}
+      ${detail}
+      <div class="turn-actions">
+        ${event||sale?`<button class="btn sm" data-turn-back>${event?'В раздевалку':'К письму'}</button>`:'<span></span>'}
+        ${last?`<button class="btn sm" data-turn-pass>${event?'Поручить штабу':'Оставить без ответа'}</button>`:
+          `<button class="btn sm turn-later" data-turn-later>Напомнить ${day}</button>`}
+      </div>
+      <div class="turn-confirm" hidden></div>`,'turn-pause');
+    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','turn-title');
+    el.tabIndex=-1;el.focus({preventScroll:true});el.parentNode.scrollTop=0;
+    el.onkeydown=ev=>{
+      if(ev.key==='Escape'){ev.preventDefault();closeModal();return;}
+      if(ev.key==='Tab'){
+        const keys=Array.from(el.querySelectorAll('button:not(:disabled)')).filter(x=>x.offsetHeight);
+        if(!keys.length)return;
+        if(ev.shiftKey&&(document.activeElement===keys[0]||document.activeElement===el)){ev.preventDefault();keys.at(-1).focus();}
+        else if(!ev.shiftKey&&document.activeElement===keys.at(-1)){ev.preventDefault();keys[0].focus();}
+      }
+    };
+    const active=()=>el.isConnected&&G===g()&&(event?s.room.event===d:!d.closed);
+    const finish=message=>{
+      closeModal();save();render();
+      const others=pendingStops(G);
+      if(others.length)return stopForDecision(G,others);
+      if(message)toast(esc(message),2600);
+    };
+    const decide=(i,automatic=false)=>{
+      if(!active())return;
+      if(!G.resolveEvent(i,automatic))return toast('Условия изменились. Выберите другой вариант.');
+      finish(d.options[i][0]);
+    };
+    el.querySelectorAll('[data-incident]').forEach(x=>x.onclick=()=>decide(+x.dataset.incident));
+    const letter=()=>{
+      if(!active())return;
+      closeModal();
+      if(event)return go('room');
+      UI.ibFilter='all';UI.ibSel=m.id;go('inbox:decision');
+    };
+    const back=el.querySelector('[data-turn-back]');
+    if(back)back.onclick=letter;
+    const open=el.querySelector('[data-turn-open]');
+    if(open)open.onclick=()=>{if(!sale)return letter();if(active()){closeModal();saleModal(m.id);}};
+    const later=el.querySelector('[data-turn-later]');
+    if(later)later.onclick=()=>{
+      if(!active())return;
+      d.remindOn=deadline;finish('Напомним '+day+' · '+title);
+    };
+    const pass=el.querySelector('[data-turn-pass]');
+    if(pass)pass.onclick=()=>{
+      const note=el.querySelector('.turn-confirm');
+      note.hidden=false;
+      note.innerHTML=`<p>${event?'Штаб выберет «'+esc(d.options[1][0])+'».':'Предложение будет закрыто. Вернуться к нему уже не получится.'}</p>
+        <button class="btn sm" data-cancel>Назад</button> <button class="btn sm danger" data-confirm>Подтвердить</button>`;
+      note.querySelector('[data-cancel]').onclick=()=>{note.hidden=true;pass.focus();};
+      note.querySelector('[data-confirm]').onclick=()=>{
+        if(!active())return;
+        if(event)return decide(1,true);
+        d.closed=true;d.result='Оставлено без ответа';m.read=true;finish(d.result);
+      };
+      note.querySelector('[data-cancel]').focus();
+      note.scrollIntoView({block:'nearest'});
+    };
+  }
   let advancing = false;
   async function goOn() {
-    if (advancing) return;
+    if (advancing||document.getElementById('modal')) return;
     const G = g();
     if (G.s.sacked) return sackedModal();
+    const pending=pendingStops(G);
+    if(pending.length)return stopForDecision(G,pending);
     // сезон окончен и итоги просмотрены — «Новый сезон» запускает переходы, контракты и календарь
     if (G.s.seasonOver) {
       seasonAwards(G);
@@ -16615,6 +16755,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       render();
       return seasonModal(sum);
     }
+    let stops=[];
     let r, guard = 0, t0 = performance.now();
     const maxDays=[1,3,7].includes(G.s.settings.step)?G.s.settings.step:3;
     const before=G.s.nextMsg, w=G.s.window;
@@ -16624,6 +16765,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     try {
       do {
         r = G.advance();
+        if(r!=='sacked'&&r!=='season_end'){
+          stops=pendingStops(G);
+          if(stops.length)break;
+        }
         // примерно каждые 60 мс отдаём кадр браузеру: экран не замирает, на кнопке видна текущая дата
         if (r === 'day' && performance.now() - t0 > 60) {
           if (btn) btn.innerHTML = `${FM.fmtDate(G.s.date).replace(/ (\S{3})\S*$/, ' $1')} <span>${icon('play')}</span>`;
@@ -16635,6 +16780,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             Object.values(G.s.nego||{}).some(n=>n.expires===G.s.date&&!n.until&&n.log.length)))break;
       } while (r==='day' && ++guard<maxDays);
     } finally { advancing = false; }
+    if(stops.length){
+      save();render();
+      return stopForDecision(G,stops);
+    }
     // трофей решился в один из прошедших дней (чужие матчи) — праздник поверх следующего окна
     setTimeout(celebrate, 0);
     if (r === 'match') { save(); render(); return preMatch(); }
@@ -16935,7 +17084,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const summary=effects(o).replace('Доверие ','Доверие совета ').replace('Мораль ','Мораль команды ');
     return summary+(extra.length?`<em>${extra.join(' · ')}</em>`:'');
   }
-  function lifeCard(e,u){
+  function lifeCard(e,u,inPause=false){
     const [label,ic,color]=lifeKinds[e.kind]||lifeKinds[e.part?'story':e.who?'personal':'team'];
     const phase=e.part===1?' · 1/2':e.part===2?(e.success?' · 2/2 · Успех':' · 2/2 · Неудача'):'';
     return `<section class="card rm-action life-choice" style="--life:${color}">
@@ -16944,7 +17093,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const short=o[4]<0&&u.money+o[4]<0;
         return `<button class="btn rm-choice" data-incident="${i}" ${short?'disabled':''}>${esc(o[0])}<small>${incidentEffects(e,i)}
           ${short?'<em>Не хватает '+FM.euros(-o[4]-u.money)+'</em>':''}</small></button>`;
-      }).join('')}<small class="muted">Если не ответить, штаб выберет второй вариант.</small></section>`;
+      }).join('')}${inPause?'':'<small class="muted">Если отложить решение, календарь остановится в последний день.</small>'}</section>`;
   }
   function lifeProgress(G,b){
     const x=b.story,notes=[];
