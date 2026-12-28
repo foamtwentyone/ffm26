@@ -4516,7 +4516,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 .ls-menu #edit-units:hover{background:#337cb496}
 .ls-focus-name,.ls-window.ls-editing #edit-units{display:none}
 .ls-editing .ls-focus-name{display:block;color:#9bdcff;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ls-editing .ls-pitch .slot{cursor:default}
+.ls-editing .ls-pitch button.slot:hover .nm,.ls-editing .ls-pitch button.slot:focus-visible .nm{background:var(--gold);color:#15213b}
 .ls-editing .ls-pitch .slot:hover{transform:translate(-50%,-50%)}
 #modal .pitch .ls-flat .slot{width:23%}
 #modal .pitch .ls-flat .nm{padding-inline:3px;text-overflow:ellipsis}
@@ -4533,10 +4533,6 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 .ls-plan .gp-choose:has(>:nth-child(3)){grid-template-columns:1.15fr 1fr .81fr}
 .ls-plan .gp-choose b{display:flex;align-items:center;padding:6px;margin-top:3px;background:#ffffff0b;border-radius:8px;height:36px;color:var(--text);font-size:13px}
 .ls-plan .gp-choose select{height:36px;font-size:14px}
-.ls-plan .gp-hint{min-height:2.7em;font-size:13px;line-height:1.35}
-.ls-plan .lc-sliders{grid-template-columns:1fr;gap:12px;padding-top:10px}
-.ls-plan .lc-group .seg button{font-size:14px;padding-block:7px}
-.ls-plan .lc-group .seg button.on{background:#faca4621;color:#fff;box-shadow:inset 0 -2px var(--gold)}
 .ls-plan .um-warning{margin-top:auto;border-radius:9px;background:#6caff215;padding:10px 11px;font-size:13px;line-height:1.35;color:#c5ddff}
 .ls-plan .um-warning.warn{color:#ffdc81;background:#efac2821}
 @media(min-width:661px) and (max-width:1020px){
@@ -4555,26 +4551,15 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   .ls-plan .q-tabs button{padding:6px 2px;font-size:13px}
   .ls-plan .gp-choose{gap:5px}
   .ls-plan .gp-choose select,.ls-plan .gp-choose b{font-size:13px;height:32px;padding:4px}
-  .ls-plan .lc-group .seg button{font-size:13px;padding-block:6px}
-  .ls-plan .lc-sliders{gap:7px}
   .ls-plan .um-title b{font-size:19px}
   .ls-plan .um-warning{font-size:12px;padding:7px}
-}
-@media(max-height:700px) and (min-width:661px){
-  .ls-plan .lc-group{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center}
-  .ls-plan .lc-group .seg{margin:0}
-  .ls-plan .lc-group .seg button{padding-inline:0;font-size:12px}
 }
 @media(max-height:600px){
   .ls-window .ls-grid{row-gap:5px}
   .ls-menu #edit-units,.ls-formation select{min-height:30px;padding-block:4px;font-size:13px}
-  .ls-plan .gp-hint,.ls-plan .um-warning:not(.warn){display:none}
   .ls-plan .q-tabs{gap:3px}
   .ls-plan .q-tabs button{padding:4px 1px}
   .ls-plan .q-tabs small{font-size:11px;display:inline;margin-left:4px}
-  .ls-plan .lc-sliders{padding-top:4px;margin-top:5px;gap:4px}
-  .ls-plan .lc-group .seg{padding:2px}
-  .ls-plan .lc-group .seg button{padding-block:5px}
   .ls-plan .gp-choose label{font-size:12px}
 }
 @media(max-width:660px){
@@ -4589,13 +4574,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   .ls-plan .gp-choose:has(>:nth-child(3)){grid-template-columns:1.04fr 1.16fr .8fr}
   .ls-plan .gp-choose label{font-size:11.5px}
   .ls-plan .gp-choose b{font-size:11px;line-height:1.1}
-  .ls-plan .lc-group{display:grid;grid-template-columns:61px minmax(0,1fr);align-items:center}
-  .ls-plan .lc-group .seg{margin:0;gap:1px}
-  .ls-plan .lc-group>span{font-size:11px}
-  .ls-plan .gp-hint{display:none}
-  .ls-plan .lc-group .seg button{font-size:clamp(10px,2.7vw,12px);padding:6px 0}
-  .ls-plan .um-warning:not(.warn){display:none}
-  .ls-plan .lc-sliders{margin-top:5px;padding-top:4px}
+ 
   .ls-plan .um-title b{font-size:17px}
   .ls-plan .um-title span{font-size:12px}
 }
@@ -4604,12 +4583,89 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 }
 @media(max-width:420px) {
   .ls-plan .gp-choose label{font-size:11px}
-  .ls-plan .lc-group{grid-template-columns:1fr}
-  .ls-plan .lc-group .seg button{font-size:11px}
 }
 @media(max-width:660px) and (max-height:600px){
   .ls-window .ls-grid{grid-template-areas:"menu" "list";grid-template-rows:auto minmax(0,1fr)}
 }
+.ls-plan{gap:10px}
+.ls-plan .q-tabs{gap:5px}
+.ls-plan .um-title{padding:0}
+.ls-plan .um-warning{padding:7px 10px}
+.ul-pickers{display:grid;gap:4px}
+.ul-player{display:grid;grid-template-columns:34px minmax(0,1fr) 91px 95px 40px;align-items:center;gap:9px;padding:4px 8px;border:1px solid #9fb6da25;background:#a2c5ff0a;border-radius:10px}
+.ul-player select,.ul-rotation select{width:100%;margin:0;min-width:0;height:32px;font-size:14px;padding:3px 6px;background:#0c162e;overflow:hidden;text-overflow:ellipsis}
+.ul-player .ul-fit,.ul-player .ul-energy{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+.ul-player .ovr,.ul-player .pos{justify-self:center}
+.ul-rotation,.ul-rotation label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ul-rotation{flex-wrap:wrap;justify-content:space-between;font-size:13px;border-top:1px solid #ffffff1a;padding-top:9px}
+.ul-rotation select{width:auto;font-size:13px}
+.ul-rotation input{accent-color:#ffc82e;margin:0}
+.ls-edit-actions [data-send]{color:#a7eaff;background:#23649555;border-color:#76bfe86e}
+@media(max-height:780px),(max-width:900px){
+ .ls-plan{gap:7px}
+ .ls-plan .um-warning{padding:6px 9px;font-size:12px}
+ .ls-plan .q-tabs button{padding-block:5px}
+ .ls-plan .gp-choose{gap:6px 9px}
+ .ul-player{grid-template-columns:34px minmax(0,1fr) 78px 43px 38px;gap:6px;padding:3px 6px}
+ .ul-player .bar{display:none!important}.ul-player .ul-fit{font-size:11px}
+ .ul-rotation{font-size:12px;padding-top:5px}
+}
+@media(max-width:850px) and (min-width:661px){
+ .ls-window .ls-edit-actions>span{display:none}
+ .ls-window .ls-edit-actions{justify-content:flex-end}
+ .ul-rotation{font-size:11px}
+ .ul-rotation select{font-size:12px;padding-inline:3px}
+}
+@media(max-width:660px),(max-height:630px){
+ .ls-edit-actions {gap:5px}
+ .ls-edit-actions .btn{font-size:12px;padding:6px 8px}
+ .ls-plan .gp-choose select{font-size:12px}
+ .ul-player{grid-template-columns:30px minmax(0,1fr) 40px 32px;gap:5px;padding:2px 4px}
+ .ul-player select{font-size:13px}
+ .ul-player .ul-fit{display:none}
+ .ul-player .ul-energy{font-size:11px}
+ .ls-plan .um-warning:not(.warn){display:block}
+}
+@media(max-width:660px){
+ .ls-window.ls-editing .ls-grid{grid-template-rows:auto minmax(0,33%) minmax(0,1fr)}
+ .ls-window .ls-edit-actions{display:grid;grid-auto-columns:minmax(0,auto);grid-auto-flow:column}
+ .ls-edit-actions .btn{font-size:12px;padding:6px;white-space:normal;line-height:1.15}
+ .ls-window .ls-edit-actions[hidden]{display:none!important}
+ .ul-rotation{font-size:12px}
+}
+@media(max-width:660px) and (max-height:600px){
+ .ls-window.ls-editing .ls-grid{grid-template-rows:auto minmax(0,1fr)}
+}
+
+@media(max-height:630px),(max-width:660px){
+ .ls-plan{gap:5px}
+ .ls-plan .um-title{padding:0}
+ .ls-plan .q-tabs{gap:3px}
+ .ls-plan .q-tabs button{padding:3px 1px}
+ .ls-plan .gp-choose{gap:3px 6px}
+ .ls-plan .gp-choose select,.ls-plan .gp-choose b{height:30px;margin-top:1px}
+ .ul-rotation{gap:4px;padding-top:4px;font-size:12px}
+ .ul-rotation label{gap:4px}
+ .ul-rotation select{height:28px;font-size:12px;padding:2px 3px}
+ .ul-player select{height:29px}
+ .ls-plan .um-warning{padding:4px 6px;font-size:11.5px}
+ .ls-plan .um-warning:empty{display:none}
+}
+@media(min-width:661px) and (max-height:630px){
+ .ul-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ls-plan .um-title b{font-size:16px}
+ .ls-plan .gp-choose label{font-size:11px}
+}
+@media(max-width:660px){
+ .ls-plan .um-title b{font-size:16px}
+ .ls-plan .um-warning:not(.warn):not(.ul-feedback){display:none}
+ .ls-plan .gp-choose label{font-size:11px}
+ .ls-plan .q-tabs small{margin-top:0}
+ .ul-rotation,.ul-rotation select{font-size:11px}
+ .ul-player{padding-block:1px}
+ .ul-pickers{gap:3px}
+}
+
 /* Предматчевое окно. Ось турнира, VS и середины составов совпадают. */
 #modal .prematch>.pv-competition{
   display:flex;align-items:center;justify-content:center;gap:16px;flex:none;
@@ -10329,6 +10385,96 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return ev;
     }
 
+    // Черновик ограничен заявкой этого матча. При открытии не включаем ротацию.
+    liveUnitPlan(){
+      const s=this.userSide;
+      if(!s||this.done||this.needUserSub)return null;
+      const r=s.rotation,field=s.onPitch.filter(o=>o.slot!=='GK');
+      const keeper=s.onPitch.find(o=>o.slot==='GK')?.p;
+      const pool=[...field.map(o=>o.p),...s.bench].filter(p=>p.pos!=='GK'&&this.game.isAvailable(p)&&!s.redCards?.includes(p.id)&&!s.injured?.[p.id]);
+      if(!keeper||keeper.pos!=='GK'||pool.length<4||field.some(o=>!pool.includes(o.p)))return null;
+      const key=r?.key??(s.short?4:this.other(s).short?3:0);
+      const src=r?.plan||this.game.draftUnits(s.team);
+      const lines=src.lines.map(l=>({...l,ids:l.ids.slice()}));
+      if(!r){
+        const t=this.rule?.base||s.tactics;
+        for(const k of ['style','risk','ment','press','tempo'])lines[key][k]=t[k];
+        if(key!==4)lines[key].shape=s.unitShape||s.team.formation;
+      }
+      const ids=pool.map(p=>p.id),used=new Set();
+      // Начинаем с тех, кто действительно на площадке, включая ручные замены.
+      for(const i of [key,...[0,1,2,3,4,5].filter(n=>n!==key)]){
+        const line=lines[i],taken=i<3?used:new Set();
+        const slots=FM.unitSlots(line,i);
+        line.ids=slots.map((slot,j)=>{
+          const id=i===key?field[j]?.p.id:line.ids[j];
+          if(!ids.includes(id)||taken.has(id))return null;
+          taken.add(id);return id;
+        });
+        for(let j=0;j<slots.length;j++){
+          if(line.ids[j])continue;
+          const p=pool.filter(x=>!taken.has(x.id)).sort((a,b)=>this.subValue(s,b,slots[j])-this.subValue(s,a,slots[j]))[0];
+          if(p){line.ids[j]=p.id;taken.add(p.id);}
+        }
+      }
+      const maxLines=lines.slice(0,3).findIndex(l=>!l.ids.every(Boolean));
+      const limit=maxLines<0?3:Math.max(1,maxLines);
+      return {key,lines,pool:ids,limit,count:Math.min(limit,src.count),auto:r?r.auto:limit>1,finish:src.finish};
+    }
+
+    applyLiveUnits(draft,launch=null){
+      const base=this.liveUnitPlan();
+      if(!base||!draft||base.key!==draft.key||draft.lines?.length!==6)return false;
+      const {lines,key,count,auto,finish}=draft;
+      const s=this.userSide,valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+      if(!valid(count,1,base.limit)||typeof auto!=='boolean'||typeof finish!=='boolean')return false;
+      if(launch!==null&&(s.short||this.other(s).short||![0,1,2,5].includes(launch)||!lines[launch].ids.every(Boolean)))return false;
+      const seen=new Set(),diff={};
+      const props=['shape','span','style','risk','ment','press','tempo'];
+      for(let i=0;i<6;i++){
+        const l=lines[i],before=base.lines[i];
+        if(!Object.hasOwn(FM.FORMATIONS,l.shape)||!valid(l.span,1,5)||!valid(l.ment,-2,2)||!valid(l.style,0,FM.styles.length-1)
+          ||!valid(l.tempo,0,2)||!valid(l.press,0,2)||!valid(l.risk,0,2)||l.ids.length!==before.ids.length)return false;
+        if(i===4&&l.shape!==before.shape||(i===3||i===4)&&l.span!==before.span)return false;
+        const group=i<3?seen:new Set();
+        for(const [j,id] of l.ids.entries()){
+          if(id===null&&before.ids[j]===null)continue;
+          if(!base.pool.includes(id)||group.has(id))return false;
+          group.add(id);
+        }
+        if(i===key)for(const k of props)if(l[k]!==before[k])diff[k]=l[k];
+      }
+      const plan={...s.rotation?.plan,lines:lines.map(l=>({...l,ids:l.ids.slice()})),squad:base.pool.slice(),auto,finish,count};
+      const first=!s.rotation;
+      if(first){
+        s.rotation={plan:{...plan,lines:base.lines},key,regular:0,elapsed:0,auto,shared:{},stats:lines.map(()=>({mins:0,gf:0,ga:0})),
+          special:key===3||key===4,resume:0,resumeTime:0,lateUsed:false};
+        s.unitShape=base.lines[key].shape;
+      }
+      const r=s.rotation;
+      if(Object.keys(diff).length)this.setUserTactics(diff,key);
+      const previous=r.plan;
+      r.plan=plan;r.auto=auto;
+      const field=s.onPitch.filter(o=>o.slot!=='GK');
+      const changed=field.some((o,j)=>o.p.id!==lines[key].ids[j]);
+      // При правке только установок разовая замена остаётся разовой.
+      if(!first&&!changed&&lines.every((l,i)=>l.ids.every((id,j)=>id===base.lines[i].ids[j]))){
+        for(let i=0;i<6;i++)plan.lines[i].ids=previous.lines[i].ids.slice();
+      }
+      if(launch!==null&&launch!==key){
+        this.changeUnit(launch);
+      }else if(changed){
+        const elapsed=r.elapsed;
+        this.useUnit(s,key);
+        r.elapsed=elapsed;
+        if(!this.minute)s.starters=new Set(s.onPitch.map(o=>o.p.id));
+        if(this.rule)this.updateScenario(this.minute+1);
+      }else{
+        this.refreshCohesion(s);s.recalc();
+      }
+      if(first)this.deskNote('Играем четвёрками · '+(auto?'автоматическая смена':'ручная смена'));
+      return true;
+    }
     unitPlayers(s,key,preview=false){
       const line=s.rotation?.plan.lines[key];
       if(!line)return [];
@@ -20230,7 +20376,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <button id="d3advice" title="Показать тактику"><b>Ассистент</b><span id="d3hint"></span></button>
         <button id="d3open">${icon('target')} План на матч</button>
         <div id="d3status" hidden></div></section>
-      ${sim.userSide?.rotation?'<div id="unit-strip"></div>':''}
+      <div id="unit-strip"></div>
       <div class="mom card"><div class="mom-h"><span class="mom-t" style="color:var(--hcb)">${esc(h.name)}</span><b>Давление</b><span class="mom-t" style="color:var(--acb)">${esc(a.name)}</span></div><div id="momc"></div></div>
 
       <div class="m-main"><div class="card" id="body"></div><div class="card m-side" id="mside"></div></div>
@@ -20618,29 +20764,30 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const openSubs=()=>{
       if(sim.done||so||!side)return;
       hold();
-      const sd=side,t=sd.team,r=sd.rotation;
+      const sd=side,t=sd.team;
+      let r=sd.rotation;
       let out=sim.needUserSub||null,inn=null,note='';
       const count=sd.onPitch.filter(o=>o.slot!=='GK').length;
       const el=modal(`${matchHeader('Замены')}
         <div class="ls-grid">
           <div class="ls-menu"><div class="ls-formation"></div><b class="ls-focus-name"></b>
-            <button type="button" class="btn sm" id="edit-units" aria-controls="ls-plan" aria-expanded="false">${icon('target')} ${r?'Тактика четвёрок':'Тактика'}</button>
+            <button type="button" class="btn sm" id="edit-units" aria-controls="ls-plan" aria-expanded="false">${icon('shirt')} Настроить четвёрки</button>
           </div>
           <div class="ls-pitch"><div class="pitch">${courtSurface('lineup')}<div class="ls-slots"></div></div></div>
           <div class="ls-list"><div class="ls-hint" aria-live="polite"></div>
             <div class="ls-row ls-cols"><span>Поз</span><span>Игрок</span><span>Рейт</span><span>Силы</span><span>Мин</span><span>Оц.</span></div>
             <div class="ls-scroll"></div></div>
           <section class="ls-plan" id="ls-plan" hidden>
-            ${r?'<div class="q-tabs" role="group" aria-label="Звено для настройки"></div>':''}
-            <div class="um-title"></div><div class="um-fields"></div><div class="um-warning"></div>
+            <div class="q-tabs" role="group" aria-label="Звено для настройки"></div>
+            <div class="um-title"></div><div class="ul-pickers"></div><div class="ul-rotation"></div><div class="um-fields"></div><div class="um-warning"></div>
           </section>
         </div>
-        <footer class="ls-foot ls-actions"><span>${r?FM.UNITS[r.key]+(r.special?'':' четвёрка')+' · Замены до смены звена':esc(t.name)+' · Замены без ограничений'}</span>
+        <footer class="ls-foot ls-actions"><span></span>
           <button class="btn" data-close>Оставить на паузе</button>
           <button class="btn primary" data-play>Продолжить · ×${lastSpeed}</button></footer>
         <footer class="ls-foot ls-edit-actions" hidden><span>Настройки действуют до конца матча</span>
           <button class="btn" data-cancel>Назад к заменам</button>
-          <button class="btn primary" data-apply>Применить</button></footer>`,'wide ls-window');
+          <button class="btn" data-send hidden>Выпустить</button><button class="btn primary" data-apply>Применить</button></footer>`,'wide ls-window');
       const find=q=>el.querySelector(q);
       const list=find('.ls-scroll');
       const fits=(slot,p)=>!r||(slot==='GK')===(p.pos==='GK');
@@ -20653,11 +20800,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const slots=find('.ls-slots'),n=players.filter(o=>o.slot!=='GK').length,preview=!locked;
         const spots=n===3?[['DF',26,64],['DF',74,64],['FW',50,27]]:n===2?[['DF',50,60],['FW',50,28]]:n===1?[['UN',50,45]]:(FM.FORMATIONS[shape]||FM.FORMATIONS['1-2-1']).slice(1);
         slots.classList.toggle('ls-flat',shape==='4-0'&&n===4);
-        slots.innerHTML=players.map(o=>{
+        slots.innerHTML=players.map((o,index)=>{
           const {p,slot}=o;
           const [,x,y]=slot==='GK'?['GK',50,89]:spots.splice(Math.max(0,spots.findIndex(c=>c[0]===slot)),1)[0]||[slot,50,45];
-          const tag=preview?'div':'button';
-          const attrs=preview?'':`type="button" data-out="${p.id}" aria-pressed="${o===leaving}" ${locked(o)?'disabled':''}`;
+          const tag=preview&&slot==='GK'?'div':'button';
+          const attrs=preview?(slot==='GK'?'':`type="button" data-spot="${index}" aria-label="Выбрать игрока · ${FM.POS_NAME[slot]} · ${esc(p.name)}"`):`type="button" data-out="${p.id}" aria-pressed="${o===leaving}" ${locked(o)?'disabled':''}`;
           return `<${tag} ${attrs} class="slot ${slot==='GK'?'ls-keeper':''} ${o===leaving?'sel':''}" style="left:${x}%;top:${y}%;--compact-y:${y>=62?y-7:y<=26?y-4:y}%" title="${esc(p.name)} · ${FM.POS_NAME[slot]} · ${Math.round(sd.fitness[p.id])}%">
             <span class="shirt kit">${kitSvg(t,slot==='GK')}<span class="kit-ovr ln-${FM.lineOf(slot,shape)}">${G.rating(p)}</span></span>
             <span class="nm">${esc(p.name.split(' ').pop())}</span></${tag}>`;
@@ -20672,6 +20819,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         el.querySelector('[data-play]').disabled=!!sim.needUserSub;
         showShape(formation(),count);
         find('#edit-units').disabled=!!sim.needUserSub;
+        find('.ls-actions span').textContent=r?FM.UNITS[r.key]+(r.special?'':' четвёрка')+' · Замены до смены звена':t.name+' · Замены без ограничений';
         const locked=o=>!!(sim.needUserSub&&o.p.id!==sim.needUserSub||joining&&!fits(o.slot,joining));
         court(sd.onPitch,formation(),leaving,locked);
         const row=(p,o)=>{
@@ -20691,56 +20839,89 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         list.innerHTML=leaving?subs+pitch:pitch+subs;
         list.scrollTop=0;
       };
-      // Оба режима используют одно окно и одну площадку. Пока открыт редактор,
-      // план каждой четвёрки остаётся черновиком, выбранная замена не теряется.
-      const fields=['shape','span','style','risk','ment','press','tempo'];
-      let draft=null,base,key;
-      const changes=i=>Object.fromEntries(fields.filter(k=>draft[i][k]!==base[i][k]).map(k=>[k,draft[i][k]]));
-      const dirty=i=>Object.keys(changes(i)).length>0;
-      const full=i=>i===r.key||base[i].ids.every(Boolean);
-      const label=i=>i===r.key&&count<4?reducedShape(count):i===4?'2–1':draft[i].shape;
+      // Изменения вносятся только в черновик, пока тренер не подтвердит их.
+      let draft=null,base,key,feedback='';
+      const props=['shape','span','style','risk','ment','press','tempo'];
+      const dirty=i=>props.some(k=>draft.lines[i][k]!==base.lines[i][k])||
+        draft.lines[i].ids.some((id,j)=>id!==base.lines[i].ids[j]);
+      const full=i=>draft.lines[i].ids.every(Boolean);
+      const nfield=i=>i===draft.key?count:i===4?3:4;
+      const label=i=>nfield(i)<4?reducedShape(nfield(i)):draft.lines[i].shape;
       const show=()=>{
-        const line=draft[key],now=!r||r.key===key,special=key===3||key===4;
-        const focus=document.activeElement,was=el.contains(focus)?focus.dataset:{};
-        if(r)find('.q-tabs').innerHTML=draft.map((l,i)=>`<button data-edit-unit="${i}" class="${i===key?'active':''}" aria-pressed="${i===key}" ${full(i)?'':'disabled'}><b>${FM.UNITS[i]}${dirty(i)?'<i title="Есть изменения"></i>':''}</b>
-          <small>${full(i)?(i===r.key?'На поле · ':'')+label(i):'Неполная'}</small></button>`).join('');
+        const {lines,pool}=draft;
+        const line=lines[key],now=draft.key===key,special=key===3||key===4;
+        const was=el.contains(document.activeElement)?document.activeElement.dataset:{};
+        find('.q-tabs').innerHTML=lines.map((l,i)=>`<button data-edit-unit="${i}" class="${i===key?'active':''}" aria-pressed="${i===key}" ${full(i)?'':'disabled'}><b>${FM.UNITS[i]}${dirty(i)?'<i title="Есть изменения"></i>':''}</b>
+          <small>${full(i)?(i===draft.key?'На поле · ':'')+label(i):l.ids.filter(Boolean).length+' из '+l.ids.length}</small></button>`).join('');
         const keeper=sd.onPitch.find(o=>o.slot==='GK');
-        const group=sim.linePlayers(r?key:undefined,line.shape);
+        const slots=FM.unitSlots(line,key);
+        const group=line.ids.slice(0,nfield(key)).map((id,i)=>({p:G.players[id],slot:slots[i]}));
         showShape(line.shape,group.length);
-        court([...group,keeper].filter(Boolean),line.shape);
-        const state=now?'На площадке':key===3?'При удалении соперника':key===4?'При нашем удалении':key===5?'Для концовки матча':key>=r.plan.count||!r.auto?'По команде тренера':'В ротации';
-        const title=r?FM.UNITS[key]+(special?'':' четвёрка'):esc(t.name);
-        find('.ls-focus-name').textContent=r?FM.UNITS[key]:t.name;
-        find('.um-title').innerHTML=`<b>${title}</b><span>${state}</span>`;
+        court([...group,keeper],line.shape);
+        const title=FM.UNITS[key]+(special?'':' четвёрка');
+        find('.ls-focus-name').textContent=FM.UNITS[key];
+        find('.um-title').innerHTML=`<b>${title}</b><span>Сыгранность ${FM.cohesion(t,group.map(o=>o.p.id))}%</span>`;
+        const owner=id=>lines.slice(0,3).findIndex(l=>l.ids.includes(id));
+        const poolPlayers=pool.map(id=>G.players[id]);
+        const energy=p=>Math.round(sd.fitness[p.id]??p.fit);
+        find('.ul-pickers').innerHTML=group.map(({p,slot},i)=>{
+          const fit=Math.round(FM.pfit(p,slot)*100);
+          const options=poolPlayers.slice().sort((x,y)=>sim.subValue(sd,y,slot)-sim.subValue(sd,x,slot));
+          return `<div class="ul-player">${pos(slot)}<select aria-label="${FM.POS_NAME[slot]} · ${i+1}" data-qplayer="${i}">
+            ${options.map(a=>{
+              const unit=owner(a.id),selected=a.id===p.id;
+              const info=selected?'':` · ${FM.POS_RU[a.pos]} ${G.rating(a)} · ${energy(a)}% · ${unit<0?'Запас':(unit+1)+'-я'}`;
+              return `<option value="${a.id}" ${selected?'selected':''}>${esc(a.name)}${info}</option>`;
+            }).join('')}</select>
+            <span class="ul-fit ${fit===100?'good':'warn'}" title="Соответствие позиции">${fit===100?'Своя позиция':fit+'% позиции'}</span>
+            <span class="ul-energy" title="Остаток сил">${fitBar(energy(p))} ${energy(p)}%</span>${ovr(G.rating(p))}</div>`;
+        }).join('');
         const select=(k,title,items)=>gpSelect(k,title,items,line[k]);
+        const levels=['Низкий','Средний','Высокий'].map((name,i)=>[i,name]);
         find('.um-fields').innerHTML=`<div class="gp-choose">
           ${select('style','Стиль игры',FM.styles.map(([name],i)=>[i,name]))}
+          ${select('ment','Настрой',['Автобус','Оборона','Баланс','Атака','Штурм'].map((name,i)=>[i-2,name]))}
+          ${special?'<label>Смена<b>До восстановления</b></label>':select('span','Длина смены',[1,2,3,4,5].map(i=>[i,i+' мин']))}
           ${select('risk','Риск пятого полевого',FM.risks.map((name,i)=>[i,name]))}
-          ${!r?'':special?'<label>Смена<b>До восстановления</b></label>':select('span','Длина смены',[1,2,3,4,5].map(i=>[i,i+' мин']))}
-          </div><div class="gp-hint">${FM.styles[line.style][1]}</div>${tacticSliders(line)}`;
-        const change=changes(r?.key??0);
-        const override=(sim.plan.lead||sim.plan.draw||sim.plan.trail)&&['style','ment','press','tempo'].some(k=>k in change);
+          ${select('press','Прессинг',levels)}${select('tempo','Темп',levels)}
+        </div>`;
+        find('.ul-rotation').innerHTML=`<label>Ротация <select data-rotate="count" ${draft.limit===1?'disabled':''}>
+          ${(draft.limit===1?[1]:draft.limit===2?[2]:[2,3]).map(i=>`<option value="${i}" ${i===draft.count?'selected':''}>${i} ${i===1?'звено':'звена'}</option>`).join('')}</select></label>
+          <label><input type="checkbox" data-rotate="auto" ${draft.auto?'checked':''}>Автосмена</label>
+          <label title="За три минуты до конца, если не ведём"><input type="checkbox" data-rotate="finish" ${draft.finish?'checked':''} ${draft.auto?'':'disabled'}>Ударная в концовке</label>`;
+        const override=(sim.plan.lead||sim.plan.draw||sim.plan.trail)&&['style','ment','press','tempo'].some(k=>draft.lines[draft.key][k]!==base.lines[draft.key][k]);
         const hint=find('.um-warning');
         hint.classList.toggle('warn',!!override);
-        hint.textContent=override?'Ручная настройка играющего звена отключит автоматические сценарии счёта.':
-          group.length<4?'В меньшинстве схема зависит от числа полевых игроков.':
-          now?'Схема изменит позиции игроков на площадке без замен.':'Настройки вступят в силу при выходе звена. Состав на площадке останется прежним.';
-        const changed=draft.some((_,i)=>dirty(i));
-        find('[data-apply]').disabled=!changed;
-        find('[data-cancel]').textContent=changed?'Отменить изменения':'Назад к заменам';
-        if(was.gp)find('[data-gp="'+was.gp+'"]')?.focus({preventScroll:true});
-        else if(was.mt)find('[data-mt="'+was.mt+'"].on')?.focus({preventScroll:true});
-        else if(was.editUnit)find('[data-edit-unit="'+key+'"]')?.focus({preventScroll:true});
+        hint.classList.toggle('ul-feedback',!!feedback);
+        hint.textContent=override?'Ручные установки играющего звена отключат сценарии по счёту.':
+          feedback||(special||key===5?'Спецсостав не меняет обычные четвёрки.':!r?'Нажми «Играть четвёрками», чтобы включить ротацию на этот матч.':'Выбери игрока на площадке или в списке. При выборе игрока из другого звена они поменяются местами.');
+        const changed=lines.some((_,i)=>dirty(i))||['count','auto','finish'].some(k=>draft[k]!==base[k]);
+        find('[data-send]').hidden=now||special||!!sd.short||!!sim.other(sd).short;
+        find('[data-send]').textContent=key===5?'Выпустить ударную':'Выпустить '+(key+1)+'-ю';
+        find('[data-apply]').disabled=!!r&&!changed;
+        find('[data-apply]').textContent=r?'Применить':'Играть четвёрками';
+        find('[data-cancel]').textContent=changed?'Отменить':'К заменам';
+        for(const k of ['gp','qplayer','rotate','editUnit']){
+          if(was[k]===undefined)continue;
+          const name=k==='editUnit'?'edit-unit':k;
+          find('[data-'+name+'="'+was[k]+'"]')?.focus({preventScroll:true});
+        }
       };
       const mode=editing=>{
+        if(editing){
+          base=sim.liveUnitPlan();
+          if(!base){
+            find('.ls-hint').textContent='Для четвёрок нужны вратарь в воротах и минимум четыре доступных полевых игрока.';
+            return;
+          }
+          draft={...base,lines:base.lines.map(l=>({...l,ids:l.ids.slice()}))};
+          key=draft.key;feedback='';
+        }
         el.classList.toggle('ls-editing',editing);
         find('.ls-list').hidden=find('.ls-actions').hidden=editing;
         find('.ls-plan').hidden=find('.ls-edit-actions').hidden=!editing;
         find('#edit-units').setAttribute('aria-expanded',String(editing));
         if(editing){
-          base=r?r.plan.lines:[{...sd.tactics,shape:formation()}];
-          draft=base.map(l=>({...l}));
-          key=r?.key??0;
           show();
           find('.ls-plan').scrollTop=0;
         }else{
@@ -20749,33 +20930,62 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         }
       };
       el.onchange=e=>{
-        const k=e.target.dataset.gp;
-        if(!k)return;
-        const value=k==='shape'?e.target.value:+e.target.value;
-        if(draft){
-          draft[key][k]=value;
-          show();
-        }else if(k==='shape'){
-          commitDecision(()=>sim.setUserTactics({shape:value}));
-          note='Схема '+formation()+' · Игроки перестроились без замен.';
-          renderSubs();
-          find('.ls-formation select').focus({preventScroll:true});
+        const target=e.target,{gp:k,qplayer,rotate}=target.dataset;
+        if(!draft){
+          if(k==='shape'){
+            commitDecision(()=>sim.setUserTactics({shape:target.value}));
+            note='Схема '+formation()+' · Игроки перестроились без замен.';
+            renderSubs();
+            find('.ls-formation select').focus({preventScroll:true});
+          }
+          return;
         }
+        const line=draft.lines[key];
+        feedback='';
+        if(qplayer!==undefined){
+          const index=+qplayer,id=+target.value,old=line.ids[index];
+          if(!draft.pool.includes(id)||id===old)return;
+          const source=(key<3?draft.lines.slice(0,3):[line]).find(l=>l.ids.includes(id));
+          if(source)source.ids[source.ids.indexOf(id)]=old;
+          line.ids[index]=id;
+          feedback=G.players[id].name+' · '+FM.POS_NAME[FM.unitSlots(line,key)[index]]+
+            (source&&source!==line?' · '+G.players[old].name+' переходит в '+(draft.lines.indexOf(source)+1)+'-ю четвёрку.':'');
+        }else if(rotate){
+          draft[rotate]=rotate==='count'?+target.value:target.checked;
+        }else if(k==='shape'){
+          const slots=FM.unitSlots(line,key);
+          const rows=line.ids.map((id,i)=>({p:G.players[id],slot:slots[i]}));
+          line.ids=sim.shapeOrder(rows,line.shape,target.value).map(o=>o.p.id);
+          line.shape=target.value;
+        }else if(k)line[k]=+target.value;
+        else return;
+        show();
       };
       el.onclick=e=>{
         const b=e.target.closest('button');
         if(!b||b.disabled)return;
         if(b.id==='edit-units'){if(!draft)mode(true);return;}
         if(!draft)return;
-        if(b.dataset.editUnit!=null){key=+b.dataset.editUnit;show();return;}
-        if(b.dataset.mt){draft[key][b.dataset.mt]=+b.dataset.v;show();return;}
-        if(b.hasAttribute('data-apply')){
-          commitDecision(()=>draft.forEach((_,i)=>{if(dirty(i))sim.setUserTactics(changes(i),r?i:undefined);}));
-          note='Тактика сохранена до конца матча.';
+        if(b.dataset.editUnit!=null){key=+b.dataset.editUnit;feedback='';show();return;}
+        if(b.dataset.spot!=null){
+          const sel=find('[data-qplayer="'+b.dataset.spot+'"]');
+          sel.focus();
+          try{sel.showPicker?.();}catch{}
+          return;
+        }
+        const send=b.hasAttribute('data-send');
+        if(b.hasAttribute('data-apply')||send){
+          let ok;
+          commitDecision(()=>{ok=sim.applyLiveUnits(draft,send?key:null);});
+          if(!ok){find('.um-warning').textContent='Проверь составы звеньев и доступность игроков.';return;}
+          r=sd.rotation;
+          if(send||!sd.onPitch.some(o=>o.p.id===out))out=null;
+          if(send||!sd.bench.some(p=>p.id===inn))inn=null;
+          note=send?'На площадке · '+FM.UNITS[key]+' четвёрка.':'Четвёрки сохранены до конца матча.';
         }else if(!b.hasAttribute('data-cancel'))return;
         mode(false);
       };
-      el.querySelector('[data-play]').onclick=playOn;
+      find('[data-play]').onclick=playOn;
       el.addEventListener('click',e=>{
         const b=e.target.closest('[data-out],[data-in],[data-reset]');
         if(!b||b.disabled)return;
