@@ -5002,6 +5002,107 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
  .wl-fav .badge{width:48px;height:50px}
 }
 
+/* Новая карьера — профиль тренера */
+#modal:has(>.mc-window){align-items:safe center;padding-block:12px}
+#modal>.mc-window{container:mc / inline-size;max-width:730px;padding:0;overflow:hidden;border:1px solid #aebfe943;background:linear-gradient(135deg,#18294a,#101a35 60%,#0b142d);color:#f3f7ff}
+.mc-head,.mc-strip{display:flex;align-items:center;gap:18px;background:repeating-linear-gradient(116deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(112deg,#10546b,#153252 55%,#122240);border-bottom:1px solid #b6d6ff36}
+.mc-head{padding:21px 55px 21px 24px}
+.mc-head small,.mc-step{display:block;color:#86f4df;font:800 12px/1.2 var(--f-head);letter-spacing:.11em;text-transform:uppercase}
+#mc-title{margin:4px 0 0;font:800 34px/1 var(--f-display);text-transform:uppercase;letter-spacing:.015em}
+.mc-avatar{display:grid;place-items:center;position:relative;width:56px;height:56px;flex-shrink:0;border:1px solid #a0ffeb80;border-radius:16px;background:linear-gradient(125deg,#2c8e96,#0d374e);box-shadow:0 6px 12px #08163340;font:800 28px/1 var(--f-display);color:#eafffc}
+.mc-avatar svg.ic{width:53%;height:53%;stroke-width:1.75}
+.mc-avatar .flag,.mc-avatar .flag-code{position:absolute;bottom:-3px;right:-5px;width:23px;height:23px;border:2px solid #143553;box-shadow:none;border-radius:50%;background:#10294a;font:700 9px/20px var(--f-head);text-align:center}
+.mc-body{display:grid;gap:20px;padding:22px 24px}
+.mc-fields,.mc-style{display:grid;gap:14px;grid-template-columns:minmax(0,1.3fr) 100px minmax(0,1fr)}
+.mc-body label,.mc-body legend{display:grid;gap:7px;min-width:0;color:#cedaf1;font:700 14px/1.25 var(--f-head)}
+.mc-body label input:not([type=radio]),.mc-body select{margin:0;width:100%;min-width:0;min-height:44px;background-color:#080f23b8;color:#f5f8ff;border:1px solid #abcbfa42;border-radius:10px;padding-block:9px;padding-left:12px;font:650 16px/1.2 var(--f-head)}
+.mc-body input::placeholder{color:#92a3c5}
+.mc-body label input:not([type=radio]):focus,.mc-body select:focus{border-color:#65edd6;outline:2px solid #65edd629}
+.mc-body input[aria-invalid=true]{border-color:#ff8592!important}
+#mc-error{font-size:14px;color:#ffa5a8;margin-top:-10px}
+.mc-body fieldset{margin:0;border:0;padding:0;min-width:0}
+.mc-body legend{padding:0 0 7px}
+.mc-shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.mc-shapes label{position:relative;cursor:pointer}
+.mc-shapes input[type=radio]{position:absolute;width:1px;height:1px;opacity:0}
+.mc-shapes span{display:grid;place-items:center;gap:5px;border:1px solid #c1d9ff33;background:#090f24b0;border-radius:12px;padding:10px 0;color:#bdcbe4;transition:background .15s,border-color .15s}
+.mc-shapes svg{width:100%;height:56px;color:inherit}
+.mc-shapes svg.ic{padding:11px;stroke-width:1.5}
+.mc-shapes b{font:800 16px/1.25 var(--f-head)}
+.mc-shapes label:hover span{background-color:#223658}
+.mc-shapes input:checked+span{color:#78ffe4;border-color:#50e4cf;background:linear-gradient(150deg,#1b615f,#0c3043);box-shadow:inset 0 0 0 1px #50e4cf40}
+.mc-shapes input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+.mc-style{grid-template-columns:minmax(215px,37%) 1fr;align-items:center}
+#mc-hint{font:500 14px/1.4 var(--f-body);color:#c0cfe7;padding-left:15px;border-left:2px solid #61cdcc82}
+.mc-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #aac2f02b;background:#07112a78;padding:15px 24px}
+.mc-actions .btn{min-height:44px}
+#mc-next{padding-inline:24px;color:#041c25;background:linear-gradient(116deg,#7df5db,#41cfcc);border-color:#88f5eb}
+#mc-next:hover{filter:brightness(1.09)}
+.mc-strip{gap:20px;border-radius:16px;border:1px solid #b6d6ff36;padding:15px 20px;margin:0 0 14px}
+.mc-strip .mc-avatar{width:48px;height:48px;font-size:25px;border-radius:13px}
+.mc-person{flex:1;min-width:0}
+.mc-person b{display:block;font:800 24px/1.15 var(--f-display);text-transform:uppercase;overflow-wrap:anywhere}
+.mc-person span,.mc-choice span{display:block;color:#bdd2e7;font:550 14px/1.4 var(--f-head)}
+.mc-choice{padding-left:20px;border-left:1px solid #aac2f039}
+.mc-choice b{display:block;font:750 16px/1.45 var(--f-head)}
+.mc-rules{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.mc-rules label{cursor:pointer}
+@media(max-width:700px),(max-height:590px){
+  #modal:has(>.mc-window){padding:6px}
+  .mc-head{padding:12px 45px 12px 16px;gap:14px}
+  #mc-title{font-size:27px}
+  .mc-avatar,.mc-strip .mc-avatar{width:43px;height:43px;border-radius:12px;font-size:22px}
+  .mc-avatar .flag,.mc-avatar .flag-code{width:19px;height:19px}
+  .mc-body{padding:14px 16px;gap:13px}
+  .mc-fields{grid-template-columns:minmax(0,1.2fr) 80px minmax(0,1fr);gap:10px}
+  .mc-shapes{gap:6px}
+  .mc-shapes span{gap:3px;padding:6px 0}
+  .mc-shapes svg{height:42px}
+  .mc-shapes svg.ic{padding:8px}
+  .mc-actions{padding:10px 16px}
+  .mc-strip{padding:12px;gap:13px}
+  .mc-choice{padding-left:12px}
+  .mc-person b{font-size:21px}
+}
+@container mc (max-width:530px){
+  .mc-fields{grid-template-columns:minmax(0,1fr) 78px}
+  .mc-fields label:last-child{grid-column:1/-1}
+  .mc-body{padding:14px}
+  .mc-style{grid-template-columns:minmax(0,1fr);gap:9px}
+  #mc-hint{padding-left:10px;font-size:13px}
+  .mc-shapes b{font-size:14px}
+  .mc-shapes svg{height:36px}
+  .mc-shapes svg.ic{padding:6px}
+  .mc-actions{padding:10px 12px;gap:6px}
+  #mc-next{padding-inline:12px}
+  .mc-actions .btn{font-size:14px}
+  .mc-head small{font-size:10px}
+  #mc-title{font-size:clamp(20px,6.6vw,27px)}
+}
+@media(max-width:570px){
+  .mc-step{display:none}
+  .mc-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px}
+  .mc-person{grid-column:2/-1}
+  .mc-strip:has(#mc-edit) .mc-person{grid-column:2}
+  #mc-edit{grid-row:1;grid-column:3;padding:6px 8px;font-size:13px}
+  .mc-strip .mc-choice{padding:0;border:0}
+  .mc-strip .mc-choice+.mc-choice{grid-column:2/-1}
+  .mc-strip .mc-choice b{font-size:14px}
+  .mc-strip .mc-choice span,.mc-person span{font-size:12px}
+}
+@media(max-height:460px),(max-width:460px) and (orientation:portrait) and (pointer:coarse){
+  .mc-head{padding-block:7px}
+  #mc-title{font-size:23px}
+  .mc-body{gap:9px;padding-block:10px}
+  .mc-body label,.mc-body legend{font-size:13px;gap:4px}
+  .mc-body label input:not([type=radio]),.mc-body select,.mc-actions .btn{min-height:34px;padding-block:6px}
+  .mc-shapes svg{height:33px}
+  .mc-shapes svg.ic{padding:5px}
+  .mc-shapes b{font-size:14px}
+  .mc-actions{padding-block:7px}
+  #mc-hint{font-size:13px}
+}
+
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -11498,6 +11599,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       };
       const g = new Game(s);
       g.buildWorld(db || FM.leagues);
+      if(opts.coachProfile){
+        const {age,nat,shape,style}=opts.coachProfile,team=g.userTeam();
+        // Применяем предпочтения один раз, до первого отчёта и расчёта целей.
+        if(Object.hasOwn(FM.FORMATIONS,shape)){
+          team.formation=shape;
+          const {lineup,bench}=g.autoPick(team,shape);
+          team.lineup=lineup;team.bench=bench;
+        }
+        if(Number.isInteger(style)&&FM.styles[style])team.tactics.style=style;
+        s.coachProfile={age,nat,season:s.season,shape:team.formation,style:FM.styleOf(team)};
+      }
       s.academy = Game.parseAcademy(FM.ACADEMY || {}, s.season);
       g.newSeason(true);
       const t = g.teams[teamId];
@@ -16938,14 +17050,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
   function resetViews() {
     Object.assign(UI,{tab:'home',journal:null,lastTab:null,tf:{},tfPage:0,sel:null,tablesView:'table',round:null,fxMonth:null,ibSel:null,ibFilter:"all"});
   }
-  function startClub(teamId, mgr, custom, ruEuro) {
+  function startClub(teamId, coachProfile, custom, ruEuro) {
     let db = customDb() || FM.leagues;
     if (custom) db = db.map(L => L.id !== custom.league ? L : { ...L, teams:L.teams.map(t => t.id !== teamId ? t : {
       ...t, name:custom.name, city:custom.city, stadium:custom.stadium, cap:custom.cap, colors:custom.colors, rep:custom.rep,
       logoData:custom.logoData, custom:true, players:custom.keep ? t.players : '', money:null
     })});
     resetViews();
-    const G=FM.Game.newGame(teamId,mgr,db,{ruEuro});
+    const G=FM.Game.newGame(teamId,coachProfile.name,db,{ruEuro,coachProfile});
     if (custom) {
       G.userTeam().custom=true;
       if (!custom.keep) {
@@ -17009,6 +17121,85 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     };
   }
 
+  // Профиль создаётся только при старте карьеры. Старые сохранения используют s.manager.
+  function coachIdentity(name,nat){
+    const words=name.trim().split(/\s+/).filter(Boolean);
+    const letters=words.length?[...words[0]][0]+(words.length>1?[...words.at(-1)][0]:''):'';
+    return `<span class="mc-avatar" aria-hidden="true">${letters?esc(letters.toUpperCase()):icon('user')}${flag(nat)}</span>`;
+  }
+  function coachStrip(name,p,season){
+    const nat=Object.hasOwn(FM.NAT,p.nat)?p.nat:'RUS',age=+p.age+(season?season-p.season:0);
+    const years=age%100>=11&&age%100<=14?'лет':age%10===1?'год':[2,3,4].includes(age%10)?'года':'лет';
+    const shape=Object.hasOwn(FM.FORMATIONS,p.shape)?p.shape:'Авто';
+    const style=Number.isInteger(p.style)&&FM.styles[p.style]?FM.styles[p.style][0]:'Авто';
+    return `<section class="mc-strip">
+      ${coachIdentity(name,nat)}
+      <div class="mc-person"><b>${esc(name)}</b><span>${esc(FM.NAT[nat])} · ${age} ${years}</span></div>
+      <div class="mc-choice"><span>${season?'Стартовая схема':'Схема'}</span><b>${esc(shape)}</b></div>
+      <div class="mc-choice"><span>${season?'Стартовый стиль':'Стиль игры'}</span><b>${style}</b></div>
+      ${season?'':'<button class="btn sm" id="mc-edit" aria-label="Изменить настройки тренера">Изменить</button>'}
+    </section>`;
+  }
+  function coachSetup(draft,editing,accept){
+    const nations=[...new Map(Object.entries(FM.NAT).map(([code,n])=>[n,code]))].sort(([a],[b])=>a.localeCompare(b,'ru'));
+    const pitch=shape=>!shape?icon('gear'):`<svg viewBox="0 0 100 80" aria-hidden="true">
+      <g fill="none" stroke="currentColor" opacity=".34" stroke-width="1.8">
+        <rect x="3" y="3" width="94" height="74" rx="5"/><path d="M3 40H97M30 77a20 13 0 0 1 40 0M30 3a20 13 0 0 0 40 0"/><circle cx="50" cy="40" r="10"/>
+      </g>
+      ${FM.FORMATIONS[shape].map(([pos,x,y])=>`<circle cx="${x}" cy="${y*.75+2}" r="5.6" stroke="#0a1730" stroke-width="1.6" fill="${pos==='GK'?'#ffcd53':'currentColor'}"/>`).join('')}
+    </svg>`;
+    const el=modal(`<form id="mc-form" autocomplete="off" novalidate>
+      <div class="mc-head"><div id="mc-badge"></div><div><small>Новая карьера · Шаг 1 из 2</small><h2 id="mc-title">Настройки тренера</h2></div></div>
+      <div class="mc-body">
+        <div class="mc-fields">
+          <label>Имя тренера<input id="mgr" maxlength="40" value="${esc(draft.name)}" placeholder="Тренер" spellcheck="false"></label>
+          <label>Возраст<input id="mc-age" type="number" inputmode="numeric" min="18" max="90" value="${draft.age}" required aria-describedby="mc-error"></label>
+          <label>Гражданство<select id="mc-nat">${nations.map(([n,c])=>`<option value="${c}" ${c===draft.nat?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+        </div>
+        <div role="alert" id="mc-error" hidden></div>
+        <fieldset><legend>Стартовая схема</legend>
+          <div class="mc-shapes">${['',...Object.keys(FM.FORMATIONS)].map(f=>`<label>
+            <input type="radio" name="shape" value="${f}" ${f===draft.shape?'checked':''}>
+            <span>${pitch(f)}<b>${f||'Авто'}</b></span></label>`).join('')}</div>
+        </fieldset>
+        <div class="mc-style">
+          <label>Стиль игры<select id="mc-style"><option value="-1">Авто</option>${FM.styles.map(([n],i)=>`<option value="${i}" ${i===draft.style?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+          <div id="mc-hint" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="mc-actions"><button type="button" class="btn" data-close>${editing?'Отмена':'Назад'}</button>
+        <button type="submit" class="btn primary" id="mc-next">${editing?'Применить':'Выбрать клуб'} ${icon(editing?'check':'out')}</button></div>
+    </form>`,'mc-window');
+    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','mc-title');
+    const $=q=>el.querySelector(q),form=$('#mc-form'),age=$('#mc-age'),name=$('#mgr'),nat=$('#mc-nat'),style=$('#mc-style');
+    const badge=()=>$('#mc-badge').innerHTML=coachIdentity(name.value,nat.value);
+    const explain=()=>$('#mc-hint').textContent=FM.styles[+style.value]?.[1]||
+      (form.elements.shape.value?'Игра подберёт стиль под клуб и выбранную схему.':'Игра подберёт схему и стиль под состав клуба.');
+    name.oninput=nat.onchange=badge;
+    form.onchange=explain;
+    age.oninput=()=>{age.removeAttribute('aria-invalid');$('#mc-error').hidden=true;};
+    badge();explain();
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(!age.validity.valid){
+        const err=$('#mc-error');err.textContent='Укажи возраст от 18 до 90 лет целым числом.';err.hidden=false;
+        age.setAttribute('aria-invalid','true');age.focus();return;
+      }
+      const result={name:name.value.trim().replace(/\s+/g,' ')||'Тренер',nat:nat.value,age:age.valueAsNumber,style:+style.value,shape:form.elements.shape.value};
+      closeModal();accept(result);
+    };
+    const close=$('.x'),next=$('#mc-next');
+    const focusBack=()=>app.querySelector(editing?'#mc-edit':'#mm-new')?.focus({preventScroll:true});
+    el.parentElement.addEventListener('click',()=>{if(!el.isConnected)focusBack();});
+    el.onkeydown=e=>{
+      if(e.key==='Escape'){e.preventDefault();close.click();}
+      if(e.key==='Tab'&&e.shiftKey&&document.activeElement===close){e.preventDefault();next.focus();}
+      if(e.key==='Tab'&&!e.shiftKey&&document.activeElement===next){e.preventDefault();close.focus();}
+    };
+    if(matchMedia('(pointer:fine)').matches){name.focus({preventScroll:true});name.select();}
+    else {el.tabIndex=-1;el.focus({preventScroll:true});}
+  }
+
   // ================== стартовый экран ==================
   // репутация клуба из базы: задана явно или считается по стоимости состава, как при создании мира
   const repOf = (t) => t.rep ?? FM.repFromValue((t.players || '').split('\n').reduce((a, l) => a + (+l.split('|')[3] || 0), 0));
@@ -17022,6 +17213,21 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // Стартовый экран и продолжение карьеры.
     // «Новая карьера» и «Сохранения» открываются отдельными экранами с кнопкой «Назад».
     let view = 'menu';
+    let draft={name:(ls.get('futsal26_mgr')||'').slice(0,40),nat:'RUS',age:35,shape:'',style:-1};
+    const setup=editing=>coachSetup(draft,editing,result=>{
+      draft=result;
+      if(editing){
+        drawCoach();
+        app.querySelector('#mc-edit').focus({preventScroll:true});
+      }else{
+        view='new';draw();scrollTop(0);
+      }
+    });
+    const drawCoach=()=>{
+      const strip=app.querySelector('#mc-summary');
+      strip.innerHTML=coachStrip(draft.name,draft);
+      strip.querySelector('#mc-edit').onclick=()=>setup(true);
+    };
     const draw = () => {
       const auto = metas[SAVE_AUTO];
       const anyTeam = auto && auto.club ? FM.leagues.flatMap((L) => L.teams).find((x) => x.id === auto.club) : null;
@@ -17036,14 +17242,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
               ${auto ? `<button class="mm-t big" id="cont" style="--sc:${anyTeam ? glow({ ...anyTeam, colors: auto.colors || anyTeam.colors }) : 'var(--accent)'}"><span class="mm-k">Продолжить карьеру</span>
                 <div class="mm-cont">${anyTeam ? badge({ ...anyTeam, name:auto.clubName || anyTeam.name, colors:auto.colors || anyTeam.colors, custom:auto.custom, logoData:auto.logo }, 'xl') : ''}<div><b>${esc(auto.clubName || (auto.info || '').split(' · ')[1] || '')}</b>
                 <span>${esc(auto.mgr || '')}${auto.date ? ` · ${FM.fmtDate(auto.date)}` : ''}${auto.pos ? ` · ${auto.pos}-е место` : ''}</span></div></div><span class="mm-go">${icon('play')}</span></button>` : ''}
-              <button class="mm-t ${auto ? '' : 'big'}" id="mm-new" style="--sc:#00c4bd"><span class="mm-k">Новая карьера</span><b>Выбрать клуб</b><span>${(FM.leagues || []).length} лиг · 5 на 5 · свой клуб</span><span class="mm-go">${icon('play')}</span></button>
+              <button class="mm-t ${auto ? '' : 'big'}" id="mm-new" style="--sc:#00c4bd"><span class="mm-k">Новая карьера</span><b>Создать тренера</b><span>${(FM.leagues || []).length} лиг · 5 на 5 · свой клуб</span><span class="mm-go">${icon('play')}</span></button>
               <button class="mm-t" id="mm-saves" style="--sc:#5b8cff"><span class="mm-k">Сохранения</span><b>${nSlots + (auto ? 1 : 0)} из 4</b><span>Загрузить или перенести игру</span><span class="mm-go">${icon('play')}</span></button>
             </div>
             <div class="mm-foot">${UI.cloud ? 'Сохранения синхронизируются между устройствами' : 'Россия · Испания · Португалия · Италия · Бразилия · Казахстан · Беларусь'}</div>
           </div></div>`;
         const c = app.querySelector('#cont');
         if (c) c.onclick = () => loadSlot(SAVE_AUTO);
-        app.querySelector('#mm-new').onclick = () => { view = 'new'; draw(); scrollTop(0); };
+        app.querySelector('#mm-new').onclick = () => setup(false);
         app.querySelector('#mm-saves').onclick = () => { view = 'saves'; draw(); scrollTop(0); };
         return;
       }
@@ -17053,19 +17259,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         savesPanel(app.querySelector('#sv-root'), false);
         return;
       }
-      app.innerHTML = `<div class="mm-page"><div class="mm-pagehead">${back}<h1>Новая карьера</h1></div>
+      app.innerHTML = `<div class="mm-page"><div class="mm-pagehead">${back}<h1>Выбор клуба</h1><span class="mc-step">Шаг 2 из 2</span></div>
       <main>
-        <div class="card" style="margin-bottom:14px">
-          <div class="row">
-            <label class="grow">Имя тренера<br><input id="mgr" value="${esc(ls.get('futsal26_mgr') || 'Тренер')}" style="width:100%"></label>
+        <div id="mc-summary"></div>
+        <div class="mc-rules">
             <label class="row small" style="gap:8px"><input type="checkbox" id="ru-euro" ${ls.get('futsal26_ru_euro') === '0' ? '' : 'checked'}> Российские клубы в еврокубках</label>
-          </div>
-          ${customDb() ? '<div class="note small">Используется ваша отредактированная база (Меню → Редактор базы).</div>' : ''}
+          ${customDb() ? '<div class="small muted">Используется ваша отредактированная база</div>' : ''}
         </div>
-        <h2>Выберите команду</h2>
         <div id="pick-area"></div>
       </main></div>`;
       app.querySelector('#mm-back').onclick = () => { view = 'menu'; draw(); };
+      drawCoach();
       drawPick();
     };
     // смена лиги перерисовывает только выбор лиги и список клубов — без перезагрузки всего экрана и анимаций
@@ -17084,13 +17288,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       area.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => start(b.dataset.pick));
     };
     const start = (teamId, custom) => {
-        const mgr = app.querySelector('#mgr').value.trim() || 'Тренер';
-        ls.set('futsal26_mgr', mgr);
+        ls.set('futsal26_mgr', draft.name);
         const ruEuro = app.querySelector('#ru-euro').checked;
         ls.set('futsal26_ru_euro', ruEuro ? '1' : '0');
         closeModal();
         forceSnapshot=true;
-        UI.g = startClub(teamId, mgr, custom, ruEuro);
+        UI.g = startClub(teamId, draft, custom, ruEuro);
         UI.tab = 'home';
         UI.tablesLid = UI.g.userTeam().national ? null : UI.g.userTeam().league;
         UI.tablesView = UI.g.userTeam().national ? 'nat' : 'table';
@@ -21672,7 +21875,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const titles = s.history.filter((h) => h.pos === 1 && s.leagues[h.league] && s.leagues[h.league].tier === 1).length;
     const cups = s.history.filter((h) => h.cup).length;
     const euros = s.history.reduce((a, h) => a + (h.euro ? h.euro.length : 0), 0);
-    main.innerHTML = `${coachMarketCard()}<div class="card coach-total"><h3>Всего за карьеру · ${esc(s.manager)}</h3><div class="coach-cols"><div>
+    main.innerHTML = `${s.coachProfile?coachStrip(s.manager,s.coachProfile,s.season):''}${coachMarketCard()}<div class="card coach-total"><h3>Всего за карьеру · ${esc(s.manager)}</h3><div class="coach-cols"><div>
         <div class="kvl"><span>Клубы</span><b>${clubs.map(esc).join(', ')}</b></div>
         <div class="kvl"><span>Сезонов</span><b>${seasons.length}</b></div>
         <div class="kvl"><span>Трофеи</span><b>${titles + cups + euros ? [titles ? `чемпионств: ${titles}` : '', cups ? `кубков: ${cups}` : '', euros ? `еврокубков: ${euros}` : ''].filter(Boolean).join(' · ') : 'пока нет'}</b></div></div><div>
