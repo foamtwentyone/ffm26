@@ -15111,8 +15111,8 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if(group.length)b.peaceUntil=FM.addDays(s.date,56);
         if(group.length)this.msg('Забастовка • игроки вне заявки',group.map(p=>p.name).join(', ')+' отказываются играть неделю. Обсудите игровое время в раздевалке.','squad');
       }
-      if(!b.event&&!b.story&&!(b.nextStory>s.date)&&FM.chance(.42)&&this.storyStart())return;
-      if(!b.event&&(!b.story||b.story.due>FM.addDays(s.date,6))&&FM.chance(.36))this.rollLifeEvent();
+      if(!b.event&&!b.story&&!(b.nextStory>s.date)&&FM.chance(.35)&&this.storyStart())return;
+      if(!b.event&&(!b.story||b.story.due>FM.addDays(s.date,6))&&FM.chance(.30))this.rollLifeEvent();
     }
     notifyLife(){
       const e=this.room().event;
