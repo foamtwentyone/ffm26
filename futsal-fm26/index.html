@@ -4537,7 +4537,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 .ls-plan .um-warning.warn{color:#ffdc81;background:#efac2821}
 @media(min-width:661px) and (max-width:1020px){
   .ls-formation label{gap:4px;font-size:12px}
-  .ls-formation select{width:74px;padding-inline:5px;font-size:14px}
+  .ls-formation select{width:96px;padding-inline:5px;font-size:14px}
   .ls-menu #edit-units{padding-inline:6px;font-size:13px}
   .ls-menu #edit-units .ic{display:none}
 }
@@ -4564,7 +4564,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 }
 @media(max-width:660px){
   .ls-window .ls-grid{display:grid;grid-template-areas:"menu" "pitch" "list";grid-template-rows:auto minmax(0,38%) minmax(0,1fr);row-gap:6px}
-  .ls-formation select{width:80px;padding-inline:6px;font-size:14px}
+  .ls-formation select{width:96px;padding-inline:6px;font-size:14px}
   .ls-menu #edit-units{font-size:13px;padding-inline:7px}
   .ls-menu #edit-units .ic{display:none}
   .ls-plan{padding:0 2px 0 0;gap:6px}
@@ -5004,7 +5004,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 
 /* Новая карьера — профиль тренера */
 #modal:has(>.mc-window){align-items:safe center;padding-block:12px}
-#modal>.mc-window{container:mc / inline-size;max-width:730px;padding:0;overflow:hidden;border:1px solid #aebfe943;background:linear-gradient(135deg,#18294a,#101a35 60%,#0b142d);color:#f3f7ff}
+#modal>.mc-window{container:mc / inline-size;max-width:878px;padding:0;overflow:hidden;border:1px solid #aebfe943;background:linear-gradient(135deg,#18294a,#101a35 60%,#0b142d);color:#f3f7ff}
 .mc-head,.mc-strip{display:flex;align-items:center;gap:18px;background:repeating-linear-gradient(116deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(112deg,#10546b,#153252 55%,#122240);border-bottom:1px solid #b6d6ff36}
 .mc-head{padding:21px 55px 21px 24px}
 .mc-head small,.mc-step{display:block;color:#86f4df;font:800 12px/1.2 var(--f-head);letter-spacing:.11em;text-transform:uppercase}
@@ -5022,7 +5022,7 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 #mc-error{font-size:14px;color:#ffa5a8;margin-top:-10px}
 .mc-body fieldset{margin:0;border:0;padding:0;min-width:0}
 .mc-body legend{padding:0 0 7px}
-.mc-shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.mc-shapes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
 .mc-shapes label{position:relative;cursor:pointer}
 .mc-shapes input[type=radio]{position:absolute;width:1px;height:1px;opacity:0}
 .mc-shapes span{display:grid;place-items:center;gap:5px;border:1px solid #c1d9ff33;background:#090f24b0;border-radius:12px;padding:10px 0;color:#bdcbe4;transition:background .15s,border-color .15s}
@@ -5103,6 +5103,82 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   #mc-hint{font-size:13px}
 }
 
+/* Схемы полевых игроков */
+.shape-note{font:500 14px/1.35 var(--f-body);color:#bfcee5;overflow-wrap:anywhere}
+.shape-note b{font:800 14px/1.35 var(--f-head);color:#81e7d4;margin-right:5px}
+#mc-plan{margin-top:9px;min-height:2.7em}
+#squad-shape{border-top:1px solid #ffffff20;margin-top:10px;padding-top:10px}
+.q-left .shape-note,.q-left .shape-note b{font-size:13px}
+.q-left .shape-note{margin-block:2px 6px}
+.q-set [data-qset=shape]{padding-inline:4px}
+.mc-shapes span{min-width:0}
+.mc-shapes svg{height:48px;max-width:100%}
+.mc-shapes b{white-space:nowrap;letter-spacing:.01em}
+.mc-shapes svg.ic{padding:8px}
+@container mc (min-width:790px){
+  .mc-shapes{gap:8px}
+  .mc-shapes svg{height:60px}
+  .mc-shapes svg.ic{padding:13px}
+  #mc-plan{min-height:1.35em}
+}
+@container mc (max-width:640px){
+  .mc-shapes{gap:4px}
+  .mc-shapes b{font-size:14px}
+  .mc-shapes svg{height:40px}
+}
+@container mc (max-width:530px){
+  .mc-shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mc-shapes span{grid-template-columns:1fr 1fr;padding:6px;gap:3px}
+  .mc-shapes svg{height:33px}
+  .mc-shapes svg.ic{padding:6px}
+  .mc-shapes b{font-size:13px}
+  #mc-plan{min-height:4.05em}
+}
+@container mc (max-width:350px){
+  .mc-shapes span{padding:4px 2px}
+  .mc-shapes b{font-size:12px}
+}
+@media(max-height:590px),(max-width:700px){
+  #mc-plan,#mc-plan b{font-size:13px}
+  #mc-plan{margin-top:6px}
+}
+@media(max-height:460px),(max-width:460px) and (orientation:portrait) and (pointer:coarse){
+  .mc-shapes span{padding-block:3px;gap:1px}
+  .mc-shapes svg{height:29px}
+  .mc-shapes svg.ic{padding:4px}
+  .mc-body{gap:6px;padding-block:7px}
+  #mc-plan{margin-top:4px;min-height:0}
+  #mc-plan,#mc-plan b{font-size:12px;line-height:1.25}
+  .mc-body legend{padding-bottom:4px}
+}
+
+@media(max-height:630px){
+  @container mc (max-width:530px){
+    .mc-head{padding-block:8px}
+    .mc-body{padding-block:9px;gap:8px}
+    .mc-fields,.mc-body label,.mc-style{gap:5px}
+    .mc-shapes{gap:4px}
+    .mc-shapes span{padding-block:3px}
+    .mc-shapes svg{height:28px}
+    #mc-plan{min-height:0}
+    .mc-actions{padding-block:7px}
+  }
+}
+#modal .ls-pitch .slot .nm{max-width:100%}
+.ls-formation select{font-variant-numeric:tabular-nums}
+.ls-hint b{color:#81e7d4;margin-right:4px}
+/* На повёрнутом телефоне ширина игровой области равна длинной стороне экрана. */
+@media(max-width:660px) and (min-height:530px) and (orientation:portrait) and (pointer:coarse),
+       (min-width:550px) and (max-width:660px) and (max-height:600px){
+  .ls-window .ls-grid{display:grid;grid-template-columns:minmax(210px,33%) minmax(0,1fr);grid-template-areas:"menu list" "pitch list";grid-template-rows:auto minmax(0,1fr);padding:4px 7px;gap:4px 8px}
+  .ls-window .ls-pitch{display:flex}
+  .ls-window .ls-formation label{gap:0;font-size:0}
+  .ls-window .ls-formation select{width:85px;min-height:30px;font-size:13px;padding:4px}
+  .ls-window .ls-menu{gap:4px}
+  .ls-window #edit-units{white-space:normal;line-height:1.05;font-size:12px;min-height:30px;padding:3px}
+  .ls-window .ls-foot{padding-block:4px}
+  .ls-window .ls-pitch .slot .shirt.kit{width:21px;height:21px}
+}
 </style>
 <script>
   // Телефон вертикально → игра повёрнута на 90° (всегда горизонтальный вид). Подсказка «Поверните телефон» — один раз при входе.
@@ -5222,6 +5298,22 @@ FM.FORMATIONS = {
   '3-1': [['GK', 50, 92], ['UN', 80, 66], ['DF', 50, 72], ['UN', 20, 66], ['FW', 50, 22]],
   '2-2': [['GK', 50, 92], ['DF', 70, 70], ['DF', 30, 70], ['FW', 72, 26], ['FW', 28, 26]],
   '4-0': [['GK', 50, 92], ['UN', 86, 42], ['UN', 62, 56], ['UN', 38, 56], ['UN', 14, 42]],
+  '2-1-1': [['GK', 50, 92], ['DF', 72, 69], ['DF', 28, 69], ['UN', 50, 43], ['FW', 50, 17]],
+  '1-1-2': [['GK', 50, 92], ['DF', 50, 68], ['UN', 50, 39], ['FW', 74, 19], ['FW', 26, 19]],
+  '1-3': [['GK', 50, 92], ['DF', 50, 65], ['UN', 83, 26], ['UN', 17, 26], ['FW', 50, 16]],
+  '1-1-1-1': [['GK', 50, 92], ['DF', 31, 69], ['UN', 69, 52], ['UN', 31, 35], ['FW', 69, 18]],
+};
+FM.shapes=Object.keys(FM.FORMATIONS);
+// Поправки к силе линий работают для полной четвёрки. Суммарную силу не повышают.
+FM.shapeInfo={
+  '1-2-1':{name:'Ромб',hint:'Два игрока на флангах связывают защитника с пивотом. При потере сзади остаётся один.'},
+  '3-1':{name:'Тройка сзади',hint:'Трое помогают выйти из обороны, но пивот может остаться без поддержки.'},
+  '2-2':{name:'Квадрат',hint:'Две пары растягивают оборону. Между линиями остаётся свободное место.'},
+  '4-0':{name:'Без пивота',hint:'Четыре универсала контролируют центр. Для ударов нужны рывки за спины защитников.'},
+  '2-1-1':{name:'Двойная страховка',hint:'Два защитника прикрывают тыл, но впереди остаётся один пивот.',def:1.03,mid:1,att:.97},
+  '1-1-2':{name:'Два пивота',hint:'Два нападающих открываются под пас. Связь с защитой держит один универсал.',def:.99,mid:.98,att:1.03},
+  '1-3':{name:'Тройка впереди',hint:'Оба фланга идут в атаку. При потере один защитник встречает контратаку.',def:.96,mid:.99,att:1.05},
+  '1-1-1-1':{name:'Лесенка',hint:'Диагонали помогают пройти центр. На острие меньше поддержки.',def:.99,mid:1.03,att:.98}
 };
 
 // Gameplay 2.0. Профиль игрока вычисляется из постоянного идентификатора.
@@ -5296,8 +5388,31 @@ FM.retrainWeeks = (p, to) => {
   return Math.round(base * (p.age >= 31 ? 1.5 : p.age <= 23 ? 0.8 : 1));
 };
 
-// Линия позиции в конкретной схеме определяется её высотой на поле: вингеры в 4-2-3-1 и 4-4-2 —
-// полузащита, в 4-3-3 и 3-4-3 — атака; крайние защитники в 3-5-2 — полузащита. 'G' | 'D' | 'M' | 'F'.
+// Сохраняем тех же четырёх игроков. Среди 24 перестановок выбираем лучшую
+// по амплуа, при равенстве оставляем привычные роли и сторону площадки.
+FM.shapeOrder=(rows,from,shape)=>{
+  const spots=FM.FORMATIONS[shape].slice(1);
+  const old=FM.FORMATIONS[from].slice(1);
+  if(rows.length!==4||from===shape)return rows;
+  let best,score=-Infinity;
+  const visit=(group,remaining,total)=>{
+    const i=group.length;
+    if(!remaining.length){
+      if(total>score){best=group;score=total;}
+      return;
+    }
+    const [slot,x]=spots[i];
+    for(const idx of remaining){
+      const row=rows[idx];
+      const v=10000*(row.p?FM.pfit(row.p,slot):0)+(row.slot===slot?10:0)-Math.abs(old[idx][1]-x)/100;
+      visit([...group,{p:row.p,slot}],remaining.filter(j=>j!==idx),total+v);
+    }
+  };
+  visit([],[0,1,2,3],0);
+  return best;
+};
+
+// Вратарь и три линии четвёрки. Оба фланга одной роли играют в одной линии.
 FM.lineOf = (slot, formation) => {
   if (slot === 'GK') return 'G';
   const f = FM.FORMATIONS[formation];
@@ -10372,6 +10487,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(t.style===4)this.mid*=1.052;
       if(t.style===2||t.style===3)this.mid*=.961;
       this.att = (wa?a/wa:30) * lack * (1 + 0.05 * t.ment) * (this.pp ? (1.16+.12*t.risk) : 1);
+      const shape=FM.shapeInfo[this.unitShape||this.team.formation];
+      if(field===4&&shape?.def){
+        this.def*=shape.def;
+        this.mid*=shape.mid;
+        this.att*=shape.att;
+      }
     }
 
     gkPlayer() {
@@ -11283,29 +11404,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       return this.doSub(s, this.game.players[outId], this.game.players[inId]);
     }
 
-    // Сохраняем тех же четырёх игроков. Среди 24 перестановок выбираем лучшую
-    // по амплуа, при равенстве оставляем привычные роли и сторону площадки.
-    shapeOrder(rows,from,shape){
-      const spots=FM.FORMATIONS[shape].slice(1);
-      const old=FM.FORMATIONS[from].slice(1);
-      if(rows.length!==4||from===shape)return rows;
-      let best,score=-Infinity;
-      const visit=(group,remaining,total)=>{
-        const i=group.length;
-        if(!remaining.length){
-          if(total>score){best=group;score=total;}
-          return;
-        }
-        const [slot,x]=spots[i];
-        for(const idx of remaining){
-          const row=rows[idx];
-          const v=10000*FM.pfit(row.p,slot)+(row.slot===slot?10:0)-Math.abs(old[idx][1]-x)/100;
-          visit([...group,{p:row.p,slot}],remaining.filter(j=>j!==idx),total+v);
-        }
-      };
-      visit([],[0,1,2,3],0);
-      return best;
-    }
+    shapeOrder(rows,from,shape){return FM.shapeOrder(rows,from,shape);}
     // Для предпросмотра и смены схемы берём фактический состав со всеми заменами.
     linePlayers(key,shape){
       const s=this.userSide,r=s.rotation;
@@ -12646,12 +12745,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     // ================== составы ==================
     autoPick(team, formation, opts = {}) {
       const slots = FM.FORMATIONS[formation];
-      const pool = this.squad(team).filter((p) => this.isAvailable(p));
+      const pool = opts.pool || this.squad(team).filter((p) => this.isAvailable(p));
       const res = new Array(slots.length).fill(null);
       const order = slots.map((s, i) => i).sort((a, b) => SLOT_ORDER.indexOf(slots[a][0]) - SLOT_ORDER.indexOf(slots[b][0]));
       const used = new Set();
       const cond = (p) => (opts.ignoreFitness ? 1 : 0.7 + 0.3 * Math.min(p.fit, 100) / 100);
-      const ratings=new Map(pool.map(p=>[p,this.rating(p)]));
+      const ratings=opts.ratings||new Map(pool.map(p=>[p,this.rating(p)]));
       for (const i of order) {
         const slot = slots[i][0];
         let best = null, bv = -1;
@@ -12662,23 +12761,28 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         }
         if (best) { res[i] = best.id; used.add(best.id); }
       }
+      const total=res.reduce((sum,id,i)=>sum+(id?ratings.get(this.players[id])*FM.pfit(this.players[id],slots[i][0]):0),0);
+      if(opts.scoreOnly)return {total};
       const rest = pool.filter((p) => !used.has(p.id)).sort((a, b) => ratings.get(b) * cond(b) - ratings.get(a) * cond(a));
       const bench = [];
       const gk = rest.find((p) => p.pos === 'GK');
       if (gk) bench.push(gk.id);
       for (const p of rest) if (bench.length < 9 && p.pos !== 'GK' && !bench.includes(p.id)) bench.push(p.id);
-      const total = res.reduce((a, id, i) => a + (id ? ratings.get(this.players[id]) * FM.pfit(this.players[id], slots[i][0]) : 0), 0);
-      return { lineup: res, bench, total };
+      return {lineup:res,bench,total};
     }
 
     pickFormation(team) {
       let best = null, bv = -1;
-      for (const f of Object.keys(FM.FORMATIONS)) {
-        const v = this.autoPick(team, f, { ignoreFitness: true }).total * (1 + Math.random() * 0.015)*(this.s.staff?.people[this.s.staff.seats[team.id]]?.formation===f?1.013:1);
+      // При сравнении схем оцениваем каждого доступного игрока лишь один раз.
+      const pool=this.squad(team).filter(p=>this.isAvailable(p)),ratings=new Map(pool.map(p=>[p,this.rating(p)]));
+      const pref=this.s.staff?.people[this.s.staff.seats[team.id]]?.formation;
+      for(const f of FM.shapes){
+        const score=this.autoPick(team,f,{pool,ratings,ignoreFitness:true,scoreOnly:true}).total;
+        const v=score*(1+Math.random()*.015)*(pref===f?1.013:1);
         if (v > bv) { bv = v; best = f; }
       }
       team.formation = best;
-      const r = this.autoPick(team, best);
+      const r = this.autoPick(team,best,{pool,ratings});
       team.lineup = r.lineup;
       team.bench = r.bench;
     }
@@ -14242,7 +14346,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       let name=FM.staffName(nat,s.devSeed,id);
       for(let k=1;k<=12&&Object.values(f.people).some(c=>c.name===name);k++)name=FM.staffName(nat,s.devSeed,id+k*1009);
       const c=f.people[id]={id,name,nat,age:34+Math.floor(r(6)*24),rep:FM.clamp(t.rep+Math.round(r(7)*12)-(appointed?6:9),25,95),
-        style:['academy','result','economy','defence'][Math.floor(r(8)*4)],formation:Object.keys(FM.FORMATIONS)[Math.floor(r(9)*4)],
+        style:['academy','result','economy','defence'][Math.floor(r(8)*4)],formation:FM.shapes[Math.floor(r(9)*FM.shapes.length)],
         club:appointed?t.id:null,until:s.season+Math.floor(r(10)*3),since:s.date,record:[],wins:0};
       if(appointed)f.seats[t.id]=id;
       return c;
@@ -17140,6 +17244,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       ${season?'':'<button class="btn sm" id="mc-edit" aria-label="Изменить настройки тренера">Изменить</button>'}
     </section>`;
   }
+  function shapeHint(f){
+    const summary=FM.shapeInfo[f];
+    return summary?`<b>${summary.name}</b> ${summary.hint}`:'Схему подберёт тренерский штаб с учётом амплуа и рейтинга игроков.';
+  }
   function coachSetup(draft,editing,accept){
     const nations=[...new Map(Object.entries(FM.NAT).map(([code,n])=>[n,code]))].sort(([a],[b])=>a.localeCompare(b,'ru'));
     const pitch=shape=>!shape?icon('gear'):`<svg viewBox="0 0 100 80" aria-hidden="true">
@@ -17158,9 +17266,10 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         </div>
         <div role="alert" id="mc-error" hidden></div>
         <fieldset><legend>Стартовая схема</legend>
-          <div class="mc-shapes">${['',...Object.keys(FM.FORMATIONS)].map(f=>`<label>
-            <input type="radio" name="shape" value="${f}" ${f===draft.shape?'checked':''}>
+          <div class="mc-shapes">${['',...FM.shapes].map(f=>`<label title="${f?FM.shapeInfo[f].name:'Автоподбор'}">
+            <input type="radio" name="shape" aria-describedby="mc-plan" value="${f}" ${f===draft.shape?'checked':''}>
             <span>${pitch(f)}<b>${f||'Авто'}</b></span></label>`).join('')}</div>
+          <div class="shape-note" id="mc-plan" aria-live="polite"></div>
         </fieldset>
         <div class="mc-style">
           <label>Стиль игры<select id="mc-style"><option value="-1">Авто</option>${FM.styles.map(([n],i)=>`<option value="${i}" ${i===draft.style?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
@@ -17173,8 +17282,11 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','mc-title');
     const $=q=>el.querySelector(q),form=$('#mc-form'),age=$('#mc-age'),name=$('#mgr'),nat=$('#mc-nat'),style=$('#mc-style');
     const badge=()=>$('#mc-badge').innerHTML=coachIdentity(name.value,nat.value);
-    const explain=()=>$('#mc-hint').textContent=FM.styles[+style.value]?.[1]||
-      (form.elements.shape.value?'Игра подберёт стиль под клуб и выбранную схему.':'Игра подберёт схему и стиль под состав клуба.');
+    const explain=()=>{
+      const f=form.elements.shape.value;
+      $('#mc-plan').innerHTML=shapeHint(f);
+      $('#mc-hint').textContent=FM.styles[+style.value]?.[1]||'Игра подберёт стиль под клуб и выбранную схему.';
+    };
     name.oninput=nat.onchange=badge;
     form.onchange=explain;
     age.oninput=()=>{age.removeAttribute('aria-invalid');$('#mc-error').hidden=true;};
@@ -18479,7 +18591,9 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       W[line].forEach((w, k) => { acc[k][0] += w * e; acc[k][1] += w; });
     });
     const avg = (k) => (acc[k][1] ? acc[k][0] / acc[k][1] : 0);
-    return { def: avg(0), mid: avg(1), att: avg(2) };
+    const shape=FM.shapeInfo[t.formation];
+    if(shape?.def&&lineup.filter(Boolean).length===5)return {def:avg(0)*shape.def,mid:avg(1)*shape.mid,att:avg(2)*shape.att};
+    return {def:avg(0),mid:avg(1),att:avg(2)};
   }
 
 
@@ -19022,11 +19136,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
                 <span class="shirt kit">${kitSvg(u,sp==='GK',!id)}<span class="kit-ovr ln-${FM.lineOf(sp,line.shape)}">${id?G.rating(P(id)):'+'}</span></span>
                 <span class="nm">${id?short(id):FM.POS_RU[sp]}</span></button>`;
             }).join('')}</div>
+            ${key===4?'':`<div class="shape-note">${shapeHint(line.shape)}</div>`}
             <div class="q-link"><div class="row"><b>Сыгранность ${chemistry(actual)}%</b><span class="grow"></span><span>Сила ${power||'—'}</span></div><div><i style="width:${chemistry(actual)}%"></i></div>
             <small>Каждая пара набирает 100% за 240 минут вместе. Бонус звена до 2%.</small></div>
           </div>
           <div class="q-right">
-            <div class="q-set">${key===4?'<label>Схема<b>2–1</b></label>':setting('shape','Схема',Object.keys(FM.FORMATIONS).map(f=>[f,f]))}
+            <div class="q-set">${key===4?'<label>Схема<b>2–1</b></label>':setting('shape','Схема',FM.shapes.map(f=>[f,f]))}
             ${special?'<label>Смена<b>До возврата</b></label>':setting('span','Смена',[1,2,3,4,5].map(n=>[n,n+' мин']))}
             ${setting('ment','Настрой',[[-2,'Автобус'],[-1,'Оборона'],[0,'Баланс'],[1,'Атака'],[2,'Штурм']])}
             ${setting('press','Прессинг',intensity)}${setting('tempo','Темп',intensity)}</div>
@@ -19053,7 +19168,12 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       el.querySelectorAll('[data-qspot]').forEach(b=>b.onclick=()=>focusPlayer(b.dataset.qspot));
       el.querySelectorAll('[data-qset]').forEach(b=>b.onchange=()=>{
         const k=b.dataset.qset;
-        line[k]=k==='shape'?b.value:+b.value;
+        if(k==='shape'){
+          const slots=FM.unitSlots(line,key);
+          const rows=line.ids.map((id,i)=>({p:G.players[id],slot:slots[i]}));
+          line.ids=FM.shapeOrder(rows,line.shape,b.value).map(o=>o.p?.id||null);
+          line.shape=b.value;
+        }else line[k]=+b.value;
         draw();
       });
       el.querySelectorAll('[data-qplayer]').forEach(b=>b.onchange=()=>{
@@ -19118,7 +19238,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     main.innerHTML = `<div class="q-entry row" style="--qc:${glow(u)}">${badge(u,'md')}<div class="grow"><b>Игровые четвёрки${sheet?' · '+FM.cohesion(u,sheet.units.lines[0].ids)+'% сыгранности первой':''}</b><div class="small muted">${unitSummary(sheet,club)}</div></div><button class="btn" data-go="squad:development" id="dv-entry">Развитие</button><button id="unit-open" class="btn ${sheet?'':'primary'}">${sheet?'Настроить четвёрки':'Игровые четвёрки'}</button></div><div class="squad-layout">
       <div>
         <div class="card" style="margin-bottom:14px">
-          <div class="row" style="margin-bottom:10px"><select id="formation" ${sheet?"disabled":""}>${Object.keys(FM.FORMATIONS).map((f) => `<option ${f === u.formation ? 'selected' : ''}>${f}</option>`).join('')}</select>
+          <div class="row" style="margin-bottom:10px"><select id="formation" aria-label="Схема" aria-describedby="squad-shape" ${sheet?"disabled":""}>${FM.shapes.map((f) => `<option title="${FM.shapeInfo[f].name}" ${f === u.formation ? 'selected' : ''}>${f}</option>`).join('')}</select>
             <button class="btn sm" id="auto">${club.units?.enabled?'Обычный состав':u.manualLineup?'Автосостав':'Автосостав ✓'}</button><span class="grow"></span><span class="small ${UI.sel ? 'pick-hint' : 'muted'}">${UI.sel ? (selSlot ? `Кого поставить на позицию «${FM.POS_NAME[selSlot]}»? Подходящие подсвечены` : 'Выберите игрока для скамейки') : sheet?'Стартует первая четвёрка':'Нажмите на позицию'}</span></div>
           <div class="pitch">${courtSurface('lineup')}
             ${slots.map(([sp, x, y], i) => {
@@ -19132,6 +19252,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
             }).join('')}
           </div>
           <div class="legend"><span class="ln-G">Вратарь</span><span class="ln-D">Защита</span><span class="ln-M">Центр</span><span class="ln-F">Атака</span></div>
+          <div class="shape-note" id="squad-shape">${shapeHint(u.formation)}</div>
           <h3 style="margin-top:12px">Запасные</h3>
           <div class="row">${Array.from({ length: 9 }, (_, i) => {
             const p = P(u.bench[i]);
@@ -19177,7 +19298,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const xi = new Set(u.lineup.filter(Boolean));
       u.bench = old.filter(Boolean).concat(u.bench).filter((id, i, a) => !xi.has(id) && a.indexOf(id) === i).slice(0, 9);
       UI.sel = null;
-      render();
+      save();render();
     };
     main.querySelector('#auto').onclick = () => {
       if(club.units?.enabled){club.units.enabled=false;UI.sel=null;save();render();return;}
@@ -21033,7 +21154,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const matchHeader=title=>`<header class="ls-top">${badge(side.team,'md')}<h2>${title}</h2>
       <div class="ls-score"><span>${esc(h.name)}</span><b>${sim.home.goals} : ${sim.away.goals}</b><span>${esc(a.name)}</span></div>
       <strong>${icon('pause')} ${sim.minuteLabel()}′</strong></header>`;
-    const shapes=Object.keys(FM.FORMATIONS).map(f=>[f,f]);
+    const shapes=FM.shapes.map(f=>[f,f]);
     const reducedShape=n=>n===3?'2–1':n===2?'1–1':'Меньшинство';
     const tacticSliders=t=>{
       const seg=(key,label,names,offset=0)=>`<div class="lc-group"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${names.map((n,i)=>{
@@ -21123,6 +21244,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const showShape=(shape,n)=>{
         find('.ls-formation').innerHTML=n===4?gpSelect('shape','Схема',shapes,shape):
           `<label>Схема<select aria-label="Схема" disabled title="Состав сокращён"><option>${reducedShape(n)}</option></select></label>`;
+        if(n===4)find('.ls-formation select').title=FM.shapeInfo[shape].name+' · '+FM.shapeInfo[shape].hint;
       };
       const court=(players,shape,leaving,locked)=>{
         const slots=find('.ls-slots'),n=players.filter(o=>o.slot!=='GK').length,preview=!locked;
@@ -21262,7 +21384,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         if(!draft){
           if(k==='shape'){
             commitDecision(()=>sim.setUserTactics({shape:target.value}));
-            note='Схема '+formation()+' · Игроки перестроились без замен.';
+            note='<span>'+shapeHint(formation())+'</span>';
             renderSubs();
             find('.ls-formation select').focus({preventScroll:true});
           }
@@ -21285,6 +21407,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
           const rows=line.ids.map((id,i)=>({p:G.players[id],slot:slots[i]}));
           line.ids=sim.shapeOrder(rows,line.shape,target.value).map(o=>o.p.id);
           line.shape=target.value;
+          feedback=FM.shapeInfo[line.shape].name+' · '+FM.shapeInfo[line.shape].hint;
         }else if(k)line[k]=+target.value;
         else return;
         show();
