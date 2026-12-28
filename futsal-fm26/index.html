@@ -4666,6 +4666,72 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
  .ul-pickers{gap:3px}
 }
 
+/* Нижняя строка живого табло */
+.match .board:has(#foul-bar:not([hidden])){padding:16px 18px 0;row-gap:12px}
+#foul-bar{position:relative;grid-row:2;grid-column:1/-1;min-width:0;margin-inline:-18px;border-top:1px solid #d5e6ff30;
+  background:linear-gradient(90deg,#050c1dc7,#090f23f2 40% 60%,#050c1dc7);
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+  padding:0 12px;min-height:40px;column-gap:8px;font:700 13px/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+#foul-bar[hidden]{display:none}
+.fd-team,.fd-mid,.fd-marks,.fd-strength,.fd-clock{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.fd-team{gap:9px;color:#cad5eb}
+.fd-team>span:first-child,.fd-phase{font-size:12px;letter-spacing:.075em;text-transform:uppercase}
+.fd-team>b{font:800 19px/1 var(--f-display);color:#fff;min-width:1ch;text-align:center}
+.fd-marks{gap:5px}
+.fd-marks i{height:9px;width:9px;border-radius:50%;background:#c9d9ff22;box-shadow:inset 0 0 0 1px #dae8ff36}
+.fd-marks i.hit{background:#ffcf53;box-shadow:0 0 6px #ffc9383b}
+.fd-team.warned>b{color:#ffd960}
+.fd-team.limit>b{color:#ff858e}
+.fd-team.limit .hit{background:#ff616e;box-shadow:0 0 6px #ff5f7452}
+.fd-team strong{font:800 12px/1 var(--f-head);background:#ad203e54;border:1px solid #ff748b85;color:#ffb6ba;padding:4px 6px;border-radius:6px}
+.fd-a,.fd-a .fd-marks{flex-direction:row-reverse}
+.fd-mid{gap:11px;color:#bdcae5}
+.fd-strength{font:800 18px/1 var(--f-display);color:#f4f7ff;gap:4px}
+.fd-strength i{font:600 14px/1 var(--f-body);color:#93a9ca}
+.fd-phase{padding-right:11px;border-right:1px solid #99b4dc52}
+.fd-clock{min-width:5.7ch;color:#ffe58e;background:#020714b3;border:1px solid #ffd15a52;padding:4px 7px;border-radius:7px;
+  font:800 16px/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+.fd-role{font-size:13px;font-weight:800;letter-spacing:.01em}
+.fd-role.plus{color:#54ecae}
+.fd-role.minus{color:#ff8592}
+@media(max-height:540px),(max-width:620px){
+  .match .board:has(#foul-bar:not([hidden])){padding:7px 10px 0;row-gap:6px}
+  #foul-bar{min-height:31px;margin-inline:-10px;padding:0 7px}
+}
+@media(max-width:900px),(max-height:540px){
+  #foul-bar{column-gap:5px}
+  .fd-team,.fd-mid{gap:6px}
+  .fd-team>b,.fd-strength{font-size:17px}
+  .fd-team>span:first-child,.fd-phase,.fd-team strong{font-size:11px;letter-spacing:.03em}
+  .fd-marks{gap:4px}
+  .fd-marks i{width:7px;height:7px}
+  .fd-role{font-size:12px}
+  .fd-clock{font-size:14px;padding:3px 4px}
+  .fd-team strong{padding:3px 4px}
+}
+@media(max-width:775px){
+  .has-clock .fd-team>span:first-child{display:none}
+}
+@media(max-width:710px){
+  #foul-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding-block:5px}
+  .fd-team{justify-content:flex-start}
+  .fd-mid{grid-row:1;grid-column:1/-1;position:absolute;justify-self:center;gap:6px}
+  .fd-phase{display:none}
+  .has-clock .fd-mid{grid-row:2;position:static;border-top:1px solid #ffffff20;padding-top:4px;width:100%}
+  .has-clock .fd-team>span:first-child{display:inline}
+  .fd-team{gap:5px}
+  .fd-role{font-size:11px}
+  .fd-marks{gap:3px}
+  .fd-marks i{width:6px;height:6px}
+}
+@media(max-width:365px){
+  .fd-team{gap:3px}
+  .fd-team>span:first-child,.fd-team strong{font-size:10px}
+  .fd-role{font-size:10px}
+  .fd-mid{gap:3px}
+  .fd-mid:has(.fd-clock ~ .fd-clock ~ .fd-clock) .fd-clock{font-size:12px;min-width:5.1ch;padding:3px}
+}
+
 /* Предматчевое окно. Ось турнира, VS и середины составов совпадают. */
 #modal .prematch>.pv-competition{
   display:flex;align-items:center;justify-content:center;gap:16px;flex:none;
@@ -10365,7 +10431,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(this.needUserSub)return 'Игрок травмирован. Нужна замена.';
       if(s.short)return 'Играем в меньшинстве. Прикрой центр и не спеши с отбором.';
       if(o.short)return 'Численное преимущество. Растяни оборону передачами на дальнюю штангу.';
-      if(s.fouls>=5)return 'Уже пять фолов. Сбавь прессинг, следующий фол грозит 10-метровым.';
+      if(s.fouls>=5)return 'У нас уже '+s.fouls+' фолов. Сбавь прессинг, следующий фол грозит 10-метровым.';
       if(o.pp)return 'Соперник снял вратаря. Ищи быстрый удар сразу после отбора.';
       if(tired&&s.fitness[tired.id]<70)return tired.name+' · осталось '+Math.round(s.fitness[tired.id])+'% сил. Освежи звено.';
       if(against.filter(x=>x[3]>=340).length>=2)return 'Соперник дважды бил с шести метров или ближе за пять минут. Закрой центр.';
@@ -10375,7 +10441,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(this.minute>=35&&this.margin(s)<0&&!s.pp)return 'Уступаем в концовке. Пятый полевой добавит вариант для передачи.';
       if(ours.length>=3&&ours.every(x=>x[3]<295))return 'Бьём только издали. Попробуй довести мяч до пивота.';
       if(this.minute>=5&&!ours.length)return 'Пять минут без ударов. Попробуй поднять темп.';
-      if(o.fouls>=5)return 'У соперника пять фолов. Иди в обыгрыш на чужой половине.';
+      if(o.fouls>=5)return 'У соперника уже '+o.fouls+' фолов. Иди в обыгрыш на чужой половине.';
       return FM.styles[o.tactics.style][2];
     }
 
@@ -10894,7 +10960,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const taker = s.assigned(ten?'ten':'pen') || s.onPitch.filter((x) => x.slot !== 'GK').sort((a, b) => (SHOOT_W[b.slot] || 0) * this.game.rating(b.p) - (SHOOT_W[a.slot] || 0) * this.game.rating(a.p))[0]?.p || s.onPitch[0].p;
       if (!fouler) fouler = FM.weighted(o.onPitch, (x) => FM.disciplineWeight(x.p)*({ DF: 3, UN: 1.5 }[x.slot] || 0.4)).p;
       const pr = ten ? 0.55 : 0.75;
-      if (ten) this.log('pen', `${o.team.name} — шестой фол в тайме! 10-метровый удар. К мячу подходит ${taker.name}…`, s);
+      if (ten) this.log('pen', `${o.team.name} — ${o.fouls}-й фол в тайме! 10-метровый удар. К мячу подходит ${taker.name}…`, s);
       else {
         this.log('pen', `Пенальти! ${fouler.name} фолит в своей штрафной. 6-метровый бьёт ${taker.name}…`, s);
         if (Math.random() < 0.2) this.card(o, fouler, false);
@@ -20363,6 +20429,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     root.innerHTML = `<div class="d-match-scroll"><div class="inner">
       <div class="board"><div class="tm">${badge(h, 'lg')}<b>${esc(h.name)}</b><div class="scorers" id="sh"></div></div>
         <div><div class="tm-board-brand" title="${esc(compName(m.comp))}">${markImage(tourOf(m.comp,m.po))}</div><div class="sc" id="sc">0:0</div><div class="min" id="mn">0'</div>${m.firstLeg ? '<div class="agg" id="agg"></div>' : ''}<div id="so" class="so hidden"></div></div>
+        <div id="foul-bar" aria-label="Командные фолы и численный состав"></div>
         <div class="tm">${badge(a, 'lg')}<b>${esc(a.name)}</b><div class="scorers" id="sa"></div></div></div>
           ${(() => { const c = G.matchContext(m); return c ? `<div class="center small muted" style="margin-top:8px">${esc(c)}</div>` : ''; })()}
         <div class="prog"><i id="pg" style="transform:scaleX(0)"></i></div>
@@ -20587,6 +20654,60 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     $('#d3time').onclick=()=>sim.halfTime?showBreak():showTimeout();
     $('#d3open').onclick=showGamePlan;
     $('#d3advice').onclick=()=>showTactics(true,true);
+    // Состояние табло берём из матча. Между минутными шагами плавно
+    // показываем остаток времени, не меняя момент возврата игрока.
+    const foulBar=$('#foul-bar');
+    let barState='',clocks=[],clockFrame=0,clockStart=0,clockPart=0;
+    const minutePart=now=>timer&&speed?clockPart+(1-clockPart)*Math.min(.999,Math.max(0,now-clockStart)/delays[speed]):clockPart;
+    const haltClocks=()=>{
+      if(clockFrame)cancelAnimationFrame(clockFrame);
+      clockFrame=0;
+    };
+    const paintClocks=()=>{
+      clockFrame=0;
+      if(!clocks.length||so||sim.done||!root.isConnected)return;
+      const elapsed=minutePart(performance.now());
+      for(const clock of clocks){
+        const left=Math.max(1,Math.ceil(60*(clock.until-sim.minute-elapsed)));
+        if(left===clock.seconds)continue;
+        clock.seconds=left;
+        clock.node.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+      }
+      if(timer&&speed)clockFrame=requestAnimationFrame(paintClocks);
+    };
+    const drawFouls=()=>{
+      if(so||sim.done){
+        haltClocks();clocks=[];if(!foulBar.hidden)foulBar.replaceChildren();foulBar.hidden=true;return;
+      }
+      const H=sim.home,A=sim.away;
+      const penalties=s=>s.short?[s.short,...(s.short.queue||[])].map(p=>p.until):[];
+      const home=penalties(H),away=penalties(A),left=H.onPitch.length,right=A.onPitch.length;
+      const phase=sim.halfTime?'Перерыв':sim.phase==='et'?'Овертайм':sim.phase==='first'?'1-й тайм':'2-й тайм';
+      const state=[phase,H.fouls,A.fouls,left,right,home.join(','),away.join(',')].join('/');
+      if(state!==barState){
+        barState=state;
+        const fouls=(s,id)=>{
+          const n=s.fouls;
+          const tip=s.team.name+' · Фолы в тайме — '+n+(n>=5?' · Следующий фол грозит 10-метровым ударом.':'');
+          return `<div class="fd-team fd-${id} ${n>=5?'limit':n===4?'warned':''}" role="group" title="${esc(tip)}" aria-label="${esc(tip)}">
+            <span>Фолы</span><b>${n}</b>
+            <span class="fd-marks" aria-hidden="true">${Array.from({length:5},(_,i)=>`<i class="${n>i?'hit':''}"></i>`).join('')}</span>
+            ${n>=5?'<strong>10 м</strong>':''}</div>`;
+        };
+        const strength=`<b class="fd-strength" aria-label="${left} против ${right}">${left}<i>×</i>${right}</b>`;
+        const live=home.length+away.length>0;
+        const times=(ends,s)=>ends.map(t=>`<span class="fd-clock" data-until="${t}" role="timer" title="${esc(s.team.name)} · До окончания удаления" aria-label="${esc(s.team.name)} · До окончания удаления">02:00</span>`).join('');
+        const edge=(team,n)=>!n?'':`<span class="fd-role ${n>0?'plus':'minus'}" title="${esc(team.name)}">${n>0?'Большинство':'Меньшинство'}</span>`;
+        const both=home.length&&away.length;
+        const mid=!live?`<span class="fd-phase">${phase}</span>${strength}`:
+          edge(h,left-right)+(both?times(home,H):'')+strength+
+          (both?times(away,A):times(home,H)+times(away,A))+edge(a,right-left);
+        foulBar.classList.toggle('has-clock',live);
+        foulBar.innerHTML=fouls(H,'h')+`<div class="fd-mid">${mid}</div>`+fouls(A,'a');
+        clocks=Array.from(foulBar.querySelectorAll('[data-until]'),node=>({node,until:+node.dataset.until}));
+      }
+      if(clocks.length||clockFrame){haltClocks();paintClocks();}
+    };
     let lastGoals='', lastEventCount=-1;
     const draw = () => {
       const score=`${sim.home.goals}:${sim.away.goals}`;
@@ -20601,6 +20722,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       const soLive = so && soQueue.length;
       $('#mn').textContent = so ? `6-м. ${so.h}:${so.a}${soLive ? '' : ''}` : sim.done ? 'Конец' : `${sim.minuteLabel()}'`;
       $('#mn').classList.toggle('live', !sim.done || !!soLive);
+      drawFouls();
       drawUnits();
       drawDesk();
       drawTactics();
@@ -20652,7 +20774,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         body.innerHTML = `<div class="grid" style="grid-template-columns:1fr 1fr">${side(sim.home)}${side(sim.away)}</div>`;
       }
     };
-    const stop = () => { if (timer) clearInterval(timer); timer = null; };
+    const stop = () => { haltClocks(); if (timer) clearInterval(timer); timer = null; };
     // показываем удары серии по одному, с паузой «для интриги»
     const soStep = () => {
       const e = soQueue.shift();
@@ -20663,6 +20785,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       soTimer = setTimeout(soStep, e.type === 'penkick' ? ({ 1: 1600, 2: 1000, 4: 550 }[speed] || 1600) : 700);
     };
     const tick = () => {
+      clockStart=performance.now();clockPart=0;
       const evs = sim.step().map(e => e.type==='pk' ? {...e, type:'penkick',ok:e.pk.ok,ph:e.pk.h,pa:e.pk.a} : e);
       goalsFx.show(evs,speed);
       const si = evs.findIndex((e) => e.type === 'pens');
@@ -20688,11 +20811,13 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if(sim.halfTime&&!sim.needUserSub)showBreak();
     };
     const setSpeed = (v) => {
+      clockPart=clocks.length?minutePart(performance.now()):0;clockStart=performance.now();
       speed = v;
       if(v>0)lastSpeed=v;
 
       stop();
       if (v > 0 && !sim.done && !soTimer) timer = setInterval(tick, delays[v]);
+      if(clocks.length)paintClocks();
       root.querySelectorAll('#spd button').forEach((b) => b.classList.toggle('on', +b.dataset.s === v));
     };
     const finish = () => {
