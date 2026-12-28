@@ -1736,7 +1736,7 @@ body:has(> #app > .mm) > .fx-bg{animation:fxDrift 26s ease-in-out infinite alter
 .fx-txt b { font: 800 clamp(64px, 14vw, 150px)/.9 var(--f-display); color: #fff; letter-spacing: .02em; text-shadow: 0 6px 0 rgba(0,0,0,.25), 0 0 40px rgba(255,255,255,.4); animation: fxSlam .5s .1s cubic-bezier(.3,1.5,.5,1) both; }
 .fx-txt span { font: 800 clamp(16px, 2.6vw, 24px) var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: #fff; background: rgba(0,0,0,.35); padding: 4px 14px; border-radius: var(--r-xs); animation: fxIn .4s .35s both; }
 @keyframes fxSlam { from { opacity: 0; transform: scale(3) rotate(-4deg); } }
-
+.fx-splash.theirs .fx-txt b { font-size: clamp(44px, 9vw, 96px); opacity: .9; }
 .fx-splash.loss .fx-band, .fx-splash.draw .fx-band { height: 120px; }
 .fx-splash.out { animation: fxOut .35s forwards; }
 @keyframes fxOut { to { opacity: 0; transform: scale(1.06); } }
@@ -4228,61 +4228,16 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
 }
 
 
-/* Заставка гола в пределах окна матча. При серии голов движение продолжается без перезапуска ленты. */
-.goal-flash {
-  position:absolute; inset:0; z-index:95; overflow:hidden; pointer-events:none; display:grid;
-  place-items:center; container-type:size; contain:layout paint; isolation:isolate;
+.match .live-goal{position:absolute;overflow:hidden;contain:layout paint}
+.match .live-goal .fx-txt{max-width:96%;text-align:center}
+.match .live-goal .fx-txt span{max-width:100%;overflow-wrap:anywhere;line-height:1.28}
+.match .fx-confetti{position:absolute}
+@media(max-height:500px){
+ .match .live-goal .fx-band{height:128px}
+ .match .live-goal .fx-txt b{font-size:92px}
+ .match .live-goal.theirs .fx-txt b{font-size:68px}
+ .match .live-goal .fx-txt span{font-size:16px}
 }
-.goal-ribbon {
-  position:relative; width:100%; min-width:0; height:clamp(110px,29cqh,212px);
-  display:grid; place-items:center; transform:skewY(-5deg); transition:opacity .16s ease-out;
-}
-.goal-flash.out .goal-ribbon { opacity:0; }
-.goal-stripe, .goal-stripe::before, .goal-stripe::after { position:absolute; inset:0; }
-.goal-stripe { background:var(--hcb); box-shadow:0 6px 16px #02082845; animation:goalRibbonIn .22s cubic-bezier(.15,.82,.22,1); }
-.goal-stripe::before { content:""; background:var(--acb); opacity:0; transition:opacity .12s ease-out; }
-.goal-flash.away .goal-stripe::before { opacity:1; }
-.goal-stripe::after {
-  content:""; background:repeating-linear-gradient(115deg,#ffffff18 0 3px,transparent 3px 16px),
-  linear-gradient(90deg,#03082154,#0308211a 33%,#0308211a 67%,#03082154);
-}
-.goal-copy { position:relative; display:grid; justify-items:center; gap:clamp(5px,1.3cqh,10px); max-width:94cqw; min-width:0; color:#fff; }
-.goal-copy strong {
-  font:800 clamp(56px,min(16cqh,24cqw),124px)/1 var(--f-display); letter-spacing:.025em;
-  text-shadow:0 4px 0 #03112744,0 1px 5px #03112777; animation:goalWordIn .22s .02s cubic-bezier(.2,.8,.25,1.15) backwards;
-}
-.goal-info {
-  background:#060f27bf; border-radius:var(--r-xs); display:flex; align-items:center; max-width:92cqw;
-  min-width:0; padding:4px 14px; gap:.7em; text-transform:uppercase; letter-spacing:.04em;
-  font:700 clamp(14px,min(3cqh,4cqw),23px)/1.25 var(--f-display);
-}
-.goal-info span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.goal-info b { font-variant-numeric:tabular-nums; border-left:1px solid #ffffff70; padding-left:.7em; flex:none; }
-@keyframes goalRibbonIn { from { opacity:0; transform:scaleX(.65); } }
-@keyframes goalWordIn { from { opacity:0; transform:scale(1.16); } }
-.goal-paper { display:none; position:absolute; inset:0; }
-.goal-flash.mine .goal-paper { display:block; }
-.goal-paper i {
-  display:block; position:absolute; top:43%; left:50%; width:7px; height:4px; background:var(--paper); opacity:0;
-  animation:goalToss .96s linear var(--delay) backwards;
-}
-.goal-paper i:nth-child(3n) { background:#ffd166; }
-.goal-paper i:nth-child(3n+1) { background:#fff; }
-/* На ×4 три кусочка летят вместе, браузер двигает только восемь групп. */
-.goal-flash.fast .goal-paper i { animation-duration:.56s; box-shadow:15px -21px 0 -.5px #fff,-26px 6px 0 #ffdd88; }
-.goal-flash.fast .goal-paper i:nth-child(n+9) { display:none; animation:none; }
-@container (max-width:760px) or (max-height:480px) {
-  .goal-flash .goal-paper i:nth-child(n+17) { display:none; animation:none; }
-}
-@keyframes goalToss {
-  0% { opacity:0; transform:translate(0,0) rotate(0deg); }
-  10% { opacity:1; }
-  22% { transform:translate(calc(var(--dx) * .32),calc(var(--dy) * .82)) rotate(calc(var(--spin) * .22)); }
-  37% { transform:translate(calc(var(--dx) * .49),var(--dy)) rotate(calc(var(--spin) * .37)); }
-  62% { transform:translate(calc(var(--dx) * .74),calc(var(--dy) * .51 + 5cqh)) rotate(calc(var(--spin) * .62)); opacity:1; }
-  100% { opacity:0; transform:translate(var(--dx),57cqh) rotate(var(--spin)); }
-}
-@media (prefers-reduced-motion:reduce) { .goal-flash { display:none; } }
 
 .match .prog > #pg { transform-origin:0 50%; transition:transform .24s var(--ease); }
 .match #mside .ms-b i { transition:none; }
@@ -4398,6 +4353,156 @@ body:has(> #modal, > .match) #app .next-btn::after{animation-play-state:paused}
   #d3strip #d3advice{grid-column:1/-1;grid-row:2;padding:5px}
 }
 @media(max-width:480px){.d3-choices{grid-template-columns:1fr}.d3-sets>div{grid-template-columns:minmax(0,1fr) repeat(3,43px)}}
+/* Управление матчем сразу под счётом */
+#mgrPanel[hidden]{display:none!important}
+.match .mtabs{gap:7px;margin:10px 0}
+.match .mtabs .btn,.match .mtabs .seg button{padding-inline:clamp(7px,1vw,12px);font-size:14px}
+.match #live-tactics[aria-expanded=true]{border-color:#77c7ff70;background:#397ebe45;color:#d9f3ff}
+.match #mng{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.match #mng .ic{color:#7ed4ff}
+.match .lc-tactics{background:linear-gradient(112deg,#192c48,#141e38 58%,#121a31);padding:11px 14px 13px;margin:0 0 10px;border:1px solid #82bfff38}
+.match .lc-tactics .gp-tactic{margin:0;padding:0;background:none}
+.lc-tactics .gp-choose{grid-template-columns:1.04fr .96fr 1.18fr minmax(124px,.64fr);gap:10px}
+.lc-tactics .gp-choose label,.lc-group>span{display:block;color:#bed0e9;font:600 13px/1.4 var(--f-body);min-width:0}
+.lc-tactics .gp-choose select,.lc-fifth #pp{height:36px;margin-top:4px;width:100%;font-size:14px;font-weight:600;min-width:0}
+.lc-fifth #pp{display:flex;align-items:center;justify-content:center;gap:8px}
+.lc-fifth #pp i{width:24px;height:14px;border:1px solid #afbddc54;background:#050d20;border-radius:20px;position:relative}
+.lc-fifth #pp i:after{content:'';position:absolute;inset:1px auto auto 1px;width:10px;height:10px;background:#a0b0c9;border-radius:50%}
+.lc-fifth #pp.on{background:#ffcb3820;color:var(--gold);border-color:#ffcb3875}
+.lc-fifth #pp.on i:after{background:var(--gold);left:11px}
+.match .board .tm .scorers{max-height:5.4em;overflow:auto;scrollbar-width:thin}
+@media(max-height:540px),(max-width:620px){
+  .match .board .tm .scorers{max-height:3.98em}
+}
+.lc-tactics .gp-hint{margin:8px 0 1px;font-size:13px}
+.lc-tactics .gp-tactic small{display:block;font-size:12px}
+.lc-sliders{display:grid;grid-template-columns:1.48fr 1fr 1fr;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff16}
+.lc-group{min-width:0}
+.lc-group .seg{width:100%;margin-top:4px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px}
+.lc-group .seg button{padding:7px 3px;white-space:nowrap;min-width:0;font-size:14px}
+@media(max-width:940px){
+  .match .mtabs .btn,.match .mtabs .seg button,.lc-group .seg button{font-size:13px;padding-inline:5px}
+  .match .mtabs,.lc-sliders,.lc-tactics .gp-choose{gap:6px}
+}
+@media(max-width:810px){
+  .match .mtabs #tabs{order:5;flex:1 0 100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .lc-sliders{grid-template-columns:1fr 1fr}.lc-sliders .lc-group:first-child{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .lc-tactics .gp-choose{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .match .mtabs #mng .ic,.match .mtabs>.grow{display:none}
+  .match .mtabs .btn,.match .mtabs #spd,.match .mtabs #spd button{flex:auto}
+  .match .mtabs #spd{flex-wrap:nowrap}
+  .lc-tactics .gp-choose select,.lc-fifth #pp{font-size:13px;padding-inline:5px}
+}
+@media(max-width:490px){
+  .match .mtabs #spd{flex-basis:100%}
+  .match .mtabs .seg button,.lc-group .seg button{font-size:12px;padding-inline:1px}
+  .lc-sliders{grid-template-columns:1fr}
+  .lc-tactics .gp-choose label,.lc-group>span{font-size:12px}
+}
+@media(max-height:560px),(max-width:680px){
+  .match:not(.match-over) .board{position:sticky;top:0;z-index:5;background-color:#101931}
+  .match .mtabs{margin:5px 0}
+  .match .lc-tactics{padding:7px 9px;margin-bottom:6px}
+  .lc-sliders{margin-top:6px;padding-top:5px}
+  .lc-tactics .gp-hint,.lc-tactics .gp-tactic small{display:none}
+  .lc-tactics .gp-choose select,.lc-fifth #pp{height:32px;margin-top:2px;padding-block:4px}
+  .lc-group .seg{margin-top:2px}
+}
+/* Состав на паузе */
+#modal:has(.ls-window){align-items:safe center;padding-block:10px}
+#modal .modal.ls-window{display:flex;flex-direction:column;max-width:1060px;height:min(788px,100%);overflow:hidden;padding:0;background:linear-gradient(145deg,#172748,#111a37 48%,#0b1329)}
+.ls-window .x{z-index:1}
+.ls-top,.ls-foot,.ls-line,.ls-hint{display:flex;align-items:center;gap:10px}
+.ls-top,.ls-foot{background:#08142b85;padding:12px 18px}
+.ls-top{border-bottom:1px solid var(--stroke);padding-right:64px}
+.ls-top h2{margin:0;font:800 26px/1.2 var(--f-display);text-transform:uppercase}
+.ls-score{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;font:700 16px var(--f-head)}
+.ls-score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-score span:first-child{text-align:right}
+.ls-score b{font:800 23px/1.2 var(--f-display);letter-spacing:.04em;border:1px solid #ffffff26;background:#050c1f;border-radius:9px;padding:3px 14px}
+.ls-top strong{display:flex;gap:5px;align-items:center;color:var(--gold);font-variant-numeric:tabular-nums}
+.ls-grid{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:18px;padding:14px 18px;flex:1;min-height:0}
+.ls-pitch,.ls-list{min-height:0;display:flex;flex-direction:column;min-width:0}
+.ls-line{justify-content:space-between;font:700 16px var(--f-head);margin:0 0 10px}
+.ls-line span{color:#90dafe}
+#modal .ls-pitch .pitch{max-width:100%;flex:auto;min-height:0;width:100%;aspect-ratio:auto}
+.ls-pitch .slot{border:0;background:none;padding:0;width:29%;font:inherit}
+.ls-pitch .slot .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-pitch .slot.sel .nm{background:var(--gold);color:#0a1226}
+.ls-pitch .slot:disabled{opacity:.42}
+.ls-hint{font-size:14px;min-height:42px;padding:5px 10px;background:#53aaff12;color:#d2e6ff;border:1px solid #53aaff42;border-radius:10px;justify-content:space-between;line-height:1.3}
+.ls-hint .btn{flex:none;padding:4px 7px;font-size:12px}
+.ls-list{font-variant-numeric:tabular-nums;container-type:size}
+@container (height < 619px) and (height > 440px){
+  .ls-list .ls-row{min-height:clamp(28px,calc((100cqh - 117px) / 14),35px);padding-block:2px}
+  .ls-list .ls-cols{min-height:28px}
+  .ls-list .ls-hint{min-height:36px;padding-block:2px}
+  .ls-list .ls-scroll h4{padding-block:4px}
+}
+.ls-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50607f transparent;flex:1;min-height:0}
+.ls-scroll h4{margin:0;padding:5px 9px;color:#90dafe;font:700 13px/1.2 var(--f-head);background:#599afe14}
+.ls-row{display:grid;width:100%;grid-template-columns:38px minmax(0,1fr) 52px 96px 42px 38px;gap:4px;align-items:center;justify-items:center;min-height:35px;padding:4px 7px;border:0;border-bottom:1px solid #cfe0ff13;background:none;color:var(--text);font:500 14px/1.2 var(--f-body);font-variant-numeric:tabular-nums}
+.ls-row>:nth-child(2){justify-self:stretch;text-align:left}
+.ls-cols{color:var(--muted);font:700 14px var(--f-display);letter-spacing:.055em;text-transform:uppercase}
+.ls-scroll .ls-row:enabled:hover{background:#7ac4ff17}
+.ls-scroll .ls-row[aria-pressed=true]{background:#ffd13d1a;box-shadow:inset 3px 0 var(--gold)}
+.ls-scroll .ls-row:disabled{opacity:.5}
+.ls-fit,.ls-name{display:flex;gap:6px;min-width:0;align-items:center}
+.ls-fit{font-size:12px;width:100%;justify-content:space-between}
+.ls-name{justify-content:space-between}
+.ls-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-name small{font-weight:600;white-space:nowrap;font-size:11px}
+.ls-name .opt-best{color:var(--good)}.ls-name .opt-poor{color:var(--gold)}
+.ls-foot{border-top:1px solid var(--stroke)}
+.ls-foot>span{color:var(--muted);margin-right:auto;font-size:13px}
+@media(max-width:900px),(max-height:620px){
+  .ls-grid{padding:9px;gap:10px;grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+  .ls-row{grid-template-columns:32px minmax(0,1fr) 38px 48px 32px 32px;gap:2px;padding-inline:2px;font-size:13px}
+  .ls-fit .bar{display:none!important}.ls-fit{justify-content:center}
+  .ls-pitch .slot .nm{font-size:11px;padding:2px 3px}
+  .ls-list .ls-name{margin-left:4px}
+  .ls-top,.ls-foot{padding-block:7px}.ls-window>.x{top:8px}
+  .ls-score{font-size:14px;gap:7px}
+  .ls-top h2{font-size:21px}
+}
+@media(max-height:600px){
+  #modal:has(.ls-window){padding:3px}
+  .ls-pitch .slot .shirt.kit{width:clamp(22px,6.8vh,38px);height:clamp(22px,6.8vh,38px);margin-bottom:3px}
+  .ls-pitch .pitch .slot.ls-keeper{top:87%!important}
+  .ls-pitch .slot .kit-ovr{font-size:10px;min-width:18px;line-height:13px}
+  .ls-pitch .slot{gap:1px}
+  .ls-line{display:none}
+  .ls-grid{padding:5px 9px}
+  .ls-hint{min-height:32px;font-size:13px}
+  .ls-top,.ls-foot{padding-block:4px}
+  .ls-foot .btn,.ls-hint .btn{padding:5px 9px;font-size:13px}
+  .ls-cols{min-height:26px}
+}
+@media(max-width:660px){
+  #modal:has(.ls-window){padding:5px}
+  .ls-top{padding:6px 45px 6px 10px;gap:5px}
+  .ls-top .badge,.ls-top h2,.ls-foot>span,.ls-row>:nth-child(5),.ls-line{display:none}
+  .ls-foot{justify-content:center;gap:6px;padding:7px}
+  .ls-foot .btn{padding-inline:7px;font-size:13px}
+  .ls-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,40%) minmax(0,1fr);gap:6px;padding:7px}
+  .ls-row{grid-template-columns:30px minmax(0,1fr) 36px 40px 30px}
+  .ls-pitch .slot .shirt.kit{width:24px;height:24px;margin-bottom:4px}
+  .ls-pitch .slot{max-width:24%}
+  .ls-pitch .slot .nm{font-size:10px;padding-block:1px}
+  .ls-pitch .pitch .slot.ls-keeper{top:87%!important}
+  .ls-pitch .slot .kit-ovr{font-size:10px;line-height:14px}
+  .ls-pitch .slot{gap:1px}
+  .ls-hint{font-size:12px;min-height:36px}
+  .ls-window>.x{right:6px;top:6px}
+  .ls-name .opt-best{display:none}
+  .ls-name{flex-wrap:wrap;gap:2px}
+}
+@media(max-width:660px) and (max-height:600px){
+  .ls-grid{display:block}.ls-pitch{display:none}.ls-list{height:100%}
+}
+
 /* Предматчевое окно. Ось турнира, VS и середины составов совпадают. */
 #modal .prematch>.pv-competition{
   display:flex;align-items:center;justify-content:center;gap:16px;flex:none;
@@ -19837,79 +19942,60 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
 
   const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // конфетти на canvas поверх экрана (трофеи, победы в дерби и финалах)
-  function confetti(colors, ms = 2600) {
+  function confetti(colors, ms = 2600, host = document.body) {
     if (reduceMotion()) return;
     const c = document.createElement('canvas');
     c.className = 'fx-confetti';
-    document.body.appendChild(c);
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
+    host.appendChild(c);
+    const match=host!==document.body;
+    const dpr=match?1:Math.min(2,window.devicePixelRatio||1);
+    const W=c.width=(match?host.clientWidth:innerWidth)*dpr,H=c.height=(match?host.clientHeight:innerHeight)*dpr;
     const ctx = c.getContext('2d');
-    const parts = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.35, vx: (Math.random() - 0.5) * 18 * dpr, vy: (-Math.random() * 16 - 6) * dpr,
+    const parts = Array.from({ length: match&&W<900?76:140 }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.35, vx: (Math.random() - 0.5) * 18 * dpr, vy: (-Math.random() * 16 - 6) * dpr,
       s: (4 + Math.random() * 6) * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, col: colors[Math.floor(Math.random() * colors.length)] }));
     const t0 = performance.now();
+    let raf=0;
     const frame = (t) => {
       ctx.clearRect(0, 0, W, H);
       for (const p of parts) { p.vy += 0.45 * dpr; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
-      if (t - t0 < ms) requestAnimationFrame(frame); else c.remove();
+      if (t - t0 < ms) raf=requestAnimationFrame(frame); else c.remove();
     };
-    requestAnimationFrame(frame);
+    raf=requestAnimationFrame(frame);
+    return ()=>{cancelAnimationFrame(raf);c.remove();};
   }
-  // Одна заставка на матч. При новом голе обновляем данные, не наслаивая полноэкранные эффекты.
+  // Один слой для всей серии. Цвет берём из того же источника, что у табло.
   function goalFlash(root,sim,G) {
-    const layer=document.createElement('div');
-    layer.className='goal-flash';
+    const layer=document.createElement('div'),home=sim.userSide===sim.home;
     layer.setAttribute('aria-hidden','true');
-    layer.innerHTML='<div class="goal-ribbon"><div class="goal-stripe"></div><div class="goal-copy"><strong>ГОЛ!</strong><div class="goal-info"><span></span><b></b></div></div></div><div class="goal-paper"></div>';
-    const info=layer.querySelector('.goal-info'),names=info.firstElementChild,score=info.lastElementChild;
-    const paper=layer.querySelector('.goal-paper'),mySide=sim.userSide===sim.home?'h':'a';
-    paper.style.setProperty('--paper',mySide==='h'?'var(--hcb)':'var(--acb)');
-    // Траектории считаются один раз. Движение и затухание выполняет браузер.
-    for(let i=0;i<32;i++){
-      const piece=document.createElement('i'),dir=i%2?-1:1;
-      piece.style.setProperty('--dx',dir*(6+(i*17)%40)+'cqw');
-      piece.style.setProperty('--dy',-(12+(i*11)%34)+'cqh');
-      piece.style.setProperty('--spin',dir*(260+(i*173)%640)+'deg');
-      piece.style.setProperty('--delay',(i*43)%96+'ms');
-      paper.appendChild(piece);
-    }
-    let timer=0,accent=null;
+    layer.innerHTML='<div class="fx-band"></div><div class="fx-txt"><b>ГОЛ!</b><span></span></div>';
+    const caption=layer.querySelector('.fx-txt span');
+    let timer=0,stopPaper=null,lastAt=0;
     const clear=()=>{
-      clearTimeout(timer);
-      timer=0;
-      accent?.cancel();
-      accent=null;
-      layer.remove();
-      layer.className='goal-flash';
+      clearTimeout(timer);stopPaper?.();stopPaper=null;layer.remove();
     };
     const hide=()=>{if(document.hidden)clear();};
     document.addEventListener('visibilitychange',hide);
-    const dispose=()=>{clear();document.removeEventListener('visibilitychange',hide);};
     const show=(events,speed)=>{
-      const goals=events.filter(e=>e.type==='goal' && e.side);
+      const goals=events.filter(e=>e.type==='goal'&&e.side);
       if(!goals.length)return;
       if(reduceMotion()||document.hidden||!root.isConnected){clear();return;}
-      clearTimeout(timer);
-      const side=goals[goals.length-1].side, own=side===mySide;
-      const repeat=layer.isConnected;
-      layer.classList.remove('out');
-      layer.classList.toggle('away',side==='a');
-      layer.classList.toggle('mine',own);
-      layer.classList.toggle('fast',speed===4);
-      names.textContent=goals.map(e=>G.players[e.scorer]?.name||(e.side==='h'?sim.home:sim.away).team.name).filter(Boolean).join(' · ');
-      score.textContent=sim.home.goals+':'+sim.away.goals;
-      // При серии голов плашка остаётся на экране, акцент меняется только у подписи.
+      const side=goals.at(-1).side,mine=(side==='h')===home;
+      const color=root.style.getPropertyValue(side==='h'?'--hcb':'--acb');
+      const now=performance.now(),repeat=layer.isConnected&&now-lastAt<500;
+      if(!repeat)clear();
+      else clearTimeout(timer);
+      lastAt=now;
+      layer.className='fx-splash live-goal '+(mine?'mine':'theirs');
+      layer.style.setProperty('--sc',color);
+      caption.textContent=goals.map(e=>G.players[e.scorer]?.name||(e.side==='h'?sim.home:sim.away).team.name).join(' · ')+' · '+sim.home.goals+':'+sim.away.goals;
       if(!repeat)root.appendChild(layer);
-      else if(info.animate&&accent?.playState!=='running'){
-        accent?.cancel();
-        accent=info.animate([{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:105,easing:'ease-out'});
-      }
+      if(!mine){stopPaper?.();stopPaper=null;}
+      else if(!stopPaper)stopPaper=confetti([color,'#ffffff','#ffd166'],1400,root);
       timer=setTimeout(()=>{
-        layer.classList.add('out');
-        timer=setTimeout(clear,180);
-      },speed===4?570:speed===2?880:1300);
+        layer.classList.add('out');timer=setTimeout(clear,350);
+      },speed===4?600:speed===2?875:1150);
     };
-    return {show,clear,dispose};
+    return {show,clear,dispose(){clear();document.removeEventListener('visibilitychange',hide);}};
   }
   // Итог матча.
   function splash(big, small, color, cls = '', ms = 1700) {
@@ -19950,7 +20036,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     root.style.setProperty('--board-away', boardColor(ac));
     document.body.appendChild(root);
     const goalsFx=goalFlash(root,sim,G);
-    let speed = 1, timer = null, tab = 'feed', subSel = null;
+    let speed = 1, timer = null, tab = 'feed';
     // серия пенальти показывается по одному удару: so — показанные удары, soQueue — ещё не показанные события
     let so = null, soQueue = [], soTimer = null;
     const delays = { 1: 650, 2: 280, 4: 90 };
@@ -19963,15 +20049,17 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         <div class="prog"><i id="pg" style="transform:scaleX(0)"></i></div>
       <div class="row mtabs"><div class="seg" id="spd">${[['0', icon('pause')], ['1', '×1'], ['2', '×2'], ['4', '×4']].map(([v, n]) => `<button data-s="${v}" class="${+v === speed ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div class="seg" id="tabs">${[['feed', 'Ход матча'], ['stats', 'Статистика'], ['analysis', 'Разбор'], ['lu', 'Составы']].map(([v, n]) => `<button data-tab="${v}" class="${v === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <span class="grow"></span><button class="btn" id="mng">Замены и тактика</button><button class="btn" id="fin">До конца</button></div>
+        <span class="grow"></span><button class="btn" id="live-tactics" aria-controls="mgrPanel" aria-expanded="true">Тактика</button>
+        <button class="btn" id="mng">${icon('swap')} Замены</button><button class="btn" id="fin">До конца</button></div>
+      <section id="mgrPanel" class="card lc-tactics" aria-label="Тактика в матче"></section>
       <section id="d3strip">
         <button id="d3time">${icon('clock')}<span>Тайм-аут</span></button>
-        <button id="d3advice" title="Открыть замены и тактику"><b>Ассистент</b><span id="d3hint"></span></button>
+        <button id="d3advice" title="Показать тактику"><b>Ассистент</b><span id="d3hint"></span></button>
         <button id="d3open">${icon('target')} План на матч</button>
         <div id="d3status" hidden></div></section>
       ${sim.userSide?.rotation?'<div id="unit-strip"></div>':''}
       <div class="mom card"><div class="mom-h"><span class="mom-t" style="color:var(--hcb)">${esc(h.name)}</span><b>Давление</b><span class="mom-t" style="color:var(--acb)">${esc(a.name)}</span></div><div id="momc"></div></div>
-      <div id="mgrPanel" class="card hidden" style="margin-bottom:12px"></div>
+
       <div class="m-main"><div class="card" id="body"></div><div class="card m-side" id="mside"></div></div>
       </div></div><footer class="d-end hidden"><button class="btn primary" id="done">Завершить</button></footer>`;
     const $ = (q) => root.querySelector(q);
@@ -20077,8 +20165,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
         const start=sim.events.length;
         if(!sim.changeUnit(+b.dataset.unitNow))return;
         feed.push(...sim.events.slice(start));
-        subSel=null;draw();
-        if(!$('#mgrPanel').classList.contains('hidden'))openMgr();
+        draw();
       });
       strip.querySelector('#q-auto').onclick=()=>{r.auto=!r.auto;drawUnits();};
     };
@@ -20114,7 +20201,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       $('#d3status').hidden=!summary&&!active;
     };
     const hold=()=>{setSpeed(0);goalsFx.clear();};
-    const playOn=()=>{closeModal();if(sim.needUserSub){openMgr();return;}setSpeed(lastSpeed);};
+    const playOn=()=>{closeModal();if(sim.needUserSub){openSubs();return;}setSpeed(lastSpeed);};
     const dialogHeader=(title,tag)=>`<header class="d3-top">${badge(side.team,'md')}<div><div class="label">${esc(side.team.name)} · ${tag}</div><h2>${title}</h2></div>
         <b>${sim.home.goals} : ${sim.away.goals}</b></header>`;
     const commitDecision=fn=>{
@@ -20133,13 +20220,14 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       bindMatchPlan(el,p);
       el.querySelector('[data-cancel]').onclick=closeModal;
       el.querySelector('[data-apply]').onclick=()=>{
-        commitDecision(()=>sim.revisePlan(p));closeModal();if(resume)setSpeed(resume);else if(!$('#mgrPanel').classList.contains('hidden'))openMgr();
+        commitDecision(()=>sim.revisePlan(p));closeModal();if(resume)setSpeed(resume);
       };
     };
-    const continueRow=label=>`<div class="d3-foot"><button class="btn" data-coach>Замены и тактика</button><button class="btn primary" data-play>${label} · ×${lastSpeed}</button></div>`;
+    const continueRow=label=>`<div class="d3-foot"><button class="btn" data-coach>Тактика</button><button class="btn" data-subs>Замены</button><button class="btn primary" data-play>${label} · ×${lastSpeed}</button></div>`;
     const continueButtons=el=>{
       el.querySelector('[data-play]').onclick=playOn;
-      el.querySelector('[data-coach]').onclick=()=>{closeModal();openMgr();$('#mgrPanel').scrollIntoView({block:'nearest'});};
+      el.querySelector('[data-coach]').onclick=()=>{closeModal();showTactics(true,true);};
+      el.querySelector('[data-subs]').onclick=()=>{closeModal();openSubs();};
     };
     const choices=list=>`<div class="d3-choices">${list.map(([name,body],i)=>`<button data-decision="${i}"><strong>${name}</strong><span>${body}</span></button>`).join('')}</div>`;
     const showTimeout=()=>{
@@ -20179,7 +20267,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     };
     $('#d3time').onclick=()=>sim.halfTime?showBreak():showTimeout();
     $('#d3open').onclick=showGamePlan;
-    $('#d3advice').onclick=()=>{openMgr();$('#mgrPanel').scrollIntoView({block:'nearest'});};
+    $('#d3advice').onclick=()=>showTactics(true,true);
     let lastGoals='', lastEventCount=-1;
     const draw = () => {
       const score=`${sim.home.goals}:${sim.away.goals}`;
@@ -20196,6 +20284,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       $('#mn').classList.toggle('live', !sim.done || !!soLive);
       drawUnits();
       drawDesk();
+      drawTactics();
       const soEl = $('#so');
       if (so) {
         // кружки ударов: зелёный — забил, красный — нет, пустые — оставшиеся из основных пяти
@@ -20274,7 +20363,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       if (sim.done) { stop(); finish(); }
       else if (sim.halfTime || sim.needUserSub) {
         setSpeed(0);
-        if (sim.needUserSub) { tab = 'lu'; openMgr(); }
+        if(sim.needUserSub)openSubs();
       }
       draw();
       if(sim.halfTime&&!sim.needUserSub)showBreak();
@@ -20282,7 +20371,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
     const setSpeed = (v) => {
       speed = v;
       if(v>0)lastSpeed=v;
-      if(v>0&&sim.userSide?.rotation){subSel=null;$('#mgrPanel').classList.add('hidden');}
+
       stop();
       if (v > 0 && !sim.done && !soTimer) timer = setInterval(tick, delays[v]);
       root.querySelectorAll('#spd button').forEach((b) => b.classList.toggle('on', +b.dataset.s === v));
@@ -20292,45 +20381,130 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       $('.d-end').classList.remove('hidden');
       $('#fin').disabled = true;
       $('#mng').disabled = true;
-      $('#mgrPanel').classList.add('hidden');
+      tacticPanel.hidden=true;$('#live-tactics').disabled=true;
     };
-    const openMgr = () => {
-      const panel = $('#mgrPanel');
-      const sd = sim.userSide;
-      if (!sd) return;
+    const tacticPanel=$('#mgrPanel');
+    let tacticState='';
+    const showTactics=(on,focus=false)=>{
+      if(sim.done||so)return;
+      tacticPanel.hidden=!on;
+      $('#live-tactics').setAttribute('aria-expanded',String(on));
+      if(on&&focus)root.querySelector('.d-match-scroll').scrollTop=0;
+    };
+    const drawTactics=()=>{
+      if(sim.done||so||!side){
+        tacticPanel.hidden=true;$('#live-tactics').disabled=true;$('#mng').disabled=true;return;
+      }
+      const other=sim.other(side),t=side.tactics;
+      // Игрок остаётся в списке опеки при обычной ротации четвёрок.
+      const targets=[...other.onPitch.map(o=>o.p),...other.bench].filter(p=>p.pos!=='GK'&&!other.injured?.[p.id]&&!other.redCards?.includes(p.id)).sort((a,b)=>a.id-b.id);
+      const mark=side.mark>0&&!targets.some(p=>p.id===side.mark)?0:side.mark;
+      const key=[t.style,t.risk,t.ment,t.press,t.tempo,mark,side.pp,!!side.short,...targets.map(p=>p.id)].join('/');
+      if(tacticState===key)return;
+      tacticState=key;
+      const focused=document.activeElement,field=tacticPanel.contains(focused)?focused.dataset.gp:null;
+      const seg=(key,label,names,offset=0)=>`<div class="lc-group"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${names.map((n,i)=>{
+        const v=offset+i,on=t[key]===v;
+        return `<button data-mt="${key}" data-v="${v}" aria-pressed="${on}" class="${on?'on':''}">${n}</button>`;
+      }).join('')}</div></div>`;
+      tacticPanel.innerHTML=gpTactics(t,side.team,mark,targets)+
+        `<div class="lc-sliders">${seg('ment','Настрой',['Автобус','Оборона','Баланс','Атака','Штурм'],-2)}
+         ${seg('press','Прессинг',['Низкий','Средний','Высокий'])}
+         ${seg('tempo','Темп',['Низкий','Средний','Высокий'])}</div>`;
+      tacticPanel.querySelector('.gp-choose').insertAdjacentHTML('beforeend',`<div class="lc-group lc-fifth"><span>Пятый полевой</span>
+        <button id="pp" class="btn sm ${side.pp?'on':''}" aria-pressed="${!!side.pp}" ${side.short?'disabled':''} title="${side.short?'Недоступно в меньшинстве':'Вратарь подключается к атакам. Ворота остаются пустыми.'}">
+        <i></i>${side.short?'Недоступен':side.pp?'Включён':'Выключен'}</button></div>`);
+      if(field)tacticPanel.querySelector('[data-gp="'+field+'"]')?.focus({preventScroll:true});
+      else if(focused?.dataset.mt)tacticPanel.querySelector('[data-mt="'+focused.dataset.mt+'"].on')?.focus({preventScroll:true});
+      else if(focused?.id==='pp')$('#pp').focus({preventScroll:true});
+    };
+    const changeTactics=(key,value)=>{
+      if(sim.done||so)return;
       goalsFx.clear();
-      setSpeed(0);
-      const t = sd.tactics;
-      const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button data-mt="${key}" data-v="${v}" class="${t[key] === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-      const benchAvail = sd.bench.filter((p) => sim.canEnter(sd, p));
-      const outO = subSel && sd.onPitch.find((o) => o.p.id === subSel);
-      const outSlot = outO ? outO.slot : null;
-      panel.classList.remove('hidden');
-      panel.innerHTML = `<div class="row"><b class="grow">${sd.rotation?FM.UNITS[sd.rotation.key]+' · Изменения действуют до смены звена':'Замены без ограничений'}</b><button class="btn sm" id="closeMgr">Скрыть</button></div>
-        ${sim.needUserSub ? `<div class="note bad small">${esc(G.players[sim.needUserSub].name)} травмирован — замените его.</div>` : ''}
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-          <div><div class="small muted">На поле — кого заменить</div>${sd.onPitch.slice().sort((x, y) => (y.p.id === sim.needUserSub) - (x.p.id === sim.needUserSub)).map((o) => `<button class="btn sm ${subSel === o.p.id ? 'on' : ''} ${o.p.id === sim.needUserSub ? 'injured' : ''}" style="display:block;width:100%;text-align:left;margin:3px 0" data-out="${o.p.id}">${o.p.id === sim.needUserSub ? icon('medic', 'red') + ' ' : ''}${FM.POS_RU[o.slot]} · ${esc(o.p.name)} · ${Math.round(sd.fitness[o.p.id])}% · ${sd.rating[o.p.id].toFixed(1)}${o.p.id === sim.needUserSub ? ' · <b>травма</b>' : ''}</button>`).join('')}</div>
-          <div><div class="small muted">${outSlot ? `Кто выйдет на позицию «${FM.POS_NAME[outSlot]}»` : 'Запасные — сначала выберите, кого заменить'}</div>${(outSlot ? benchAvail.slice().sort((a, b) => FM.pfit(b, outSlot) - FM.pfit(a, outSlot) || b.ovr - a.ovr) : benchAvail).map((p) => { const mk = outSlot ? fitMark(p, outSlot) : null; return `<button class="btn sm sub-btn ${mk ? mk.cls : ''}" data-in="${p.id}" ${subSel && sim.canEnter(sd,p) && (!sd.rotation||(outSlot==='GK')===(p.pos==='GK')) ? '' : 'disabled'}>${pos(p.pos)}<span class="grow">${esc(p.name)}</span>${mk ? `<span class="fit-tag">${mk.tag}</span>` : ''}<b>${g().rating(p)}</b></button>`; }).join('') || '<div class="small muted">Никого не осталось</div>'}</div></div>
-        ${gpTactics(t,sd.team,sd.mark,sim.other(sd).onPitch.map(o=>o.p).concat(sim.other(sd).bench).filter(p=>p.pos!=='GK'&&!sim.other(sd).injured?.[p.id]))}
-        <div class="row" style="margin-top:10px"><span class="small muted">Настрой</span>${seg('ment', [[-2, 'Автобус'], [-1, 'Оборона'], [0, 'Баланс'], [1, 'Атака'], [2, 'Штурм']])}
-          <span class="small muted">Прессинг</span>${seg('press', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
-          <span class="small muted">Темп</span>${seg('tempo', [[0, 'Низкий'], [1, 'Средний'], [2, 'Высокий']])}
-          <button class="btn sm ${sd.pp ? 'on' : ''}" id="pp" ${sd.short ? 'disabled' : ''} title="Вместо вратаря — пятый полевой: сильнее атака, но ворота пустые">Пятый полевой · ${sd.pp ? 'вкл' : 'выкл'}</button></div>`;
-      panel.querySelectorAll('[data-gp]').forEach(x=>x.onchange=()=>{
-        commitDecision(()=>sim.setUserTactics({[x.dataset.gp]:+x.value}));openMgr();
+      commitDecision(()=>sim.setUserTactics({[key]:value}));
+    };
+    tacticPanel.onchange=e=>{
+      const key=e.target.dataset.gp;
+      if(key)changeTactics(key,+e.target.value);
+    };
+    tacticPanel.onclick=e=>{
+      const btn=e.target.closest('button');
+      if(!btn||btn.disabled)return;
+      if(btn.id==='pp')changeTactics('pp',!side.pp);
+      else if(btn.dataset.mt&&!btn.classList.contains('on'))changeTactics(btn.dataset.mt,+btn.dataset.v);
+    };
+    $('#live-tactics').onclick=()=>showTactics(tacticPanel.hidden,true);
+    // Состав текущего матча. Редактор стартовой пятёрки и заявка клуба не меняются.
+    const openSubs=()=>{
+      if(sim.done||so||!side)return;
+      hold();
+      const sd=side,t=sd.team,shape=sd.unitShape||t.formation;
+      let out=sim.needUserSub||null,inn=null,note='';
+      const count=sd.onPitch.filter(o=>o.slot!=='GK').length;
+      const el=modal(`<header class="ls-top">${badge(t,'md')}<h2>Замены</h2>
+          <div class="ls-score"><span>${esc(h.name)}</span><b>${sim.home.goals} : ${sim.away.goals}</b><span>${esc(a.name)}</span></div>
+          <strong>${icon('pause')} ${sim.minuteLabel()}′</strong></header>
+        <div class="ls-grid"><div class="ls-pitch"><div class="ls-line"><b>${esc(t.name)}</b><span>${count===3?'2-1':count===2?'1-1':count<2?'Меньшинство':esc(shape)}</span></div>
+          <div class="pitch">${courtSurface('lineup')}<div class="ls-slots"></div></div></div>
+          <div class="ls-list"><div class="ls-hint" aria-live="polite"></div>
+            <div class="ls-row ls-cols"><span>Поз</span><span>Игрок</span><span>Рейт</span><span>Силы</span><span>Мин</span><span>Оц.</span></div>
+            <div class="ls-scroll"></div></div></div>
+        <footer class="ls-foot"><span>${sd.rotation?FM.UNITS[sd.rotation.key]+' · До смены звена':'Замены без ограничений'}</span>
+          <button class="btn" data-close>Оставить на паузе</button>
+          <button class="btn primary" data-play>Продолжить · ×${lastSpeed}</button></footer>`,'wide ls-window');
+      const list=el.querySelector('.ls-scroll');
+      const fits=(slot,p)=>!sd.rotation||(slot==='GK')===(p.pos==='GK');
+      const renderSubs=()=>{
+        const leaving=sd.onPitch.find(o=>o.p.id===out),joining=sd.bench.find(p=>p.id===inn);
+        const hint=el.querySelector('.ls-hint');
+        hint.innerHTML=leaving||joining
+          ?`<span><b>${esc((leaving?.p||joining).name)}</b> · ${sim.needUserSub?'Травма. ':''}${leaving?'Выбери замену на позицию «'+FM.POS_NAME[leaving.slot]+'»':'Кого заменить на площадке?'}</span>${sim.needUserSub?'':'<button class="btn sm" data-reset>Отмена</button>'}`
+          :note||'Выбери игрока на площадке и запасного в списке.';
+        el.querySelector('[data-play]').disabled=!!sim.needUserSub;
+        const n=count;
+        const spots=n===3?[['DF',26,64],['DF',74,64],['FW',50,27]]:n===2?[['DF',50,60],['FW',50,28]]:n===1?[['UN',50,45]]:(FM.FORMATIONS[shape]||FM.FORMATIONS['1-2-1']).slice(1);
+        const locked=o=>!!(sim.needUserSub&&o.p.id!==sim.needUserSub||joining&&!fits(o.slot,joining));
+        el.querySelector('.ls-slots').innerHTML=sd.onPitch.map(o=>{
+          const {p,slot}=o;
+          const [,x,y]=slot==='GK'?['GK',50,89]:spots.splice(Math.max(0,spots.findIndex(c=>c[0]===slot)),1)[0]||[slot,50,45];
+          return `<button type="button" class="slot ${slot==='GK'?'ls-keeper':''} ${o===leaving?'sel':''}" data-out="${p.id}" style="left:${x}%;top:${y}%" title="${esc(p.name)} · ${Math.round(sd.fitness[p.id])}%" aria-pressed="${o===leaving}" ${locked(o)?'disabled':''}>
+            <span class="shirt kit">${kitSvg(t,slot==='GK')}<span class="kit-ovr ln-${FM.lineOf(slot,shape)}">${G.rating(p)}</span></span>
+            <span class="nm">${esc(p.name.split(' ').pop())}</span></button>`;
+        }).join('');
+        const row=(p,o)=>{
+          const id=p.id,fit=Math.round(sd.fitness[id]??p.fit),grade=sd.rating[id];
+          const blocked=o?locked(o):!sim.canEnter(sd,p)||leaving&&!fits(leaving.slot,p);
+          const mk=!o&&leaving?fitMark(p,leaving.slot):null;
+          const tag=sd.injured?.[id]?'Травма':sd.redCards?.includes(id)?'Удалён':blocked&&!o&&!sim.canEnter(sd,p)?'Недоступен':blocked?'':mk?.tag;
+          const sel=o?o===leaving:p===joining;
+          return `<button class="ls-row" data-${o?'out':'in'}="${id}" aria-pressed="${sel}" ${blocked?'disabled':''}>
+            ${pos(o?o.slot:p.pos)}<span class="ls-name"><span title="${esc(p.name)}">${esc(p.name)}</span>${tag?`<small class="${blocked?'bad':mk?.cls||''}">${tag}</small>`:''}</span>
+            ${ovr(G.rating(p))}<span class="ls-fit">${fitBar(fit)}${fit}%</span><span>${sd.mins[id]||'–'}</span><b class="${grade>=7?'good':grade<6?'bad':''}">${grade?.toFixed(1)||'–'}</b></button>`;
+        };
+        const pitch=`<h4>На площадке</h4>`+sd.onPitch.map(o=>row(o.p,o)).join('');
+        const bench=sd.bench.slice();
+        if(leaving)bench.sort((a,b)=>Number(sim.canEnter(sd,b)&&fits(leaving.slot,b))-Number(sim.canEnter(sd,a)&&fits(leaving.slot,a))||FM.pfit(b,leaving.slot)-FM.pfit(a,leaving.slot)||sim.subValue(sd,b,leaving.slot)-sim.subValue(sd,a,leaving.slot));
+        const subs=`<h4>Запасные</h4>`+(bench.map(p=>row(p)).join('')||'<p class="muted small">Нет запасных</p>');
+        list.innerHTML=leaving?subs+pitch:pitch+subs;
+        list.scrollTop=0;
+      };
+      el.querySelector('[data-play]').onclick=playOn;
+      el.addEventListener('click',e=>{
+        const b=e.target.closest('[data-out],[data-in],[data-reset]');
+        if(!b||b.disabled)return;
+        note='';
+        if(b.hasAttribute('data-reset'))out=inn=null;
+        if(b.dataset.out)out=out===+b.dataset.out&&!sim.needUserSub?null:+b.dataset.out;
+        if(b.dataset.in)inn=inn===+b.dataset.in?null:+b.dataset.in;
+        if(out&&inn){
+          let ok;
+          commitDecision(()=>{ok=sim.userSub(out,inn);});
+          note=ok?`<span><b class="good">↑ ${esc(G.players[inn].name)}</b> &nbsp; <b class="bad">↓ ${esc(G.players[out].name)}</b></span>`:'Замена недоступна. Выбери другого игрока.';
+          out=sim.needUserSub||null;inn=null;
+        }
+        renderSubs();
       });
-      panel.querySelector('#pp').onclick=()=>{commitDecision(()=>sim.setUserTactics({pp:!sd.pp}));openMgr();};
-      panel.querySelector('#closeMgr').onclick = () => panel.classList.add('hidden');
-      panel.querySelectorAll('[data-out]').forEach((b) => b.onclick = () => { subSel = +b.dataset.out; openMgr(); });
-      panel.querySelectorAll('[data-in]').forEach((b) => b.onclick = () => {
-        if (sim.userSub(subSel, +b.dataset.in)) { feed.push(sim.events[sim.events.length - 1]); subSel = null; openMgr(); draw(); }
-      });
-      panel.querySelectorAll('[data-mt]').forEach((b) => b.onclick = () => {
-        const v = {};
-        v[b.dataset.mt] = +b.dataset.v;
-        commitDecision(()=>sim.setUserTactics(v));
-        openMgr();
-      });
+      renderSubs();
     };
     root.querySelectorAll('#spd button').forEach((b) => b.onclick = () => setSpeed(+b.dataset.s));
     root.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => {
@@ -20340,7 +20514,7 @@ FM.FLAGS = new Set(Object.keys(FM.FLAG_IMG));
       root.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
       draw();
     });
-    $('#mng').onclick = openMgr;
+    $('#mng').onclick = openSubs;
     $('#fin').onclick = () => {
       stop();
       if(document.querySelector('#modal .d3-window'))closeModal();
